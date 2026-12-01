@@ -62,6 +62,10 @@
     var g = m && DEX[m[1]] ? m[1] : (state.gen || GENS[0]);
     var v = m && m[2] ? "tracker" : "guide";
     var genChanged = g !== state.gen || !$("guide").innerHTML;
+    // Guide and Tracker each keep their own scroll position (per gen).
+    var prevKey = state.gen ? state.gen + "/" + state.view : null;
+    if (prevKey) scrollPos[prevKey] = window.scrollY;
+    var viewChanged = v !== state.view;
     state.gen = g; state.view = v;
     $("gen").value = g;
     $("games").textContent = DEX[g].games;
@@ -70,9 +74,18 @@
     $("tab-tracker").setAttribute("aria-selected", v === "tracker");
     $("view-guide").hidden = v !== "guide";
     $("view-tracker").hidden = v !== "tracker";
-    if (genChanged) { renderGuide(); fillCarts(); renderBoxes(); window.scrollTo(0, 0); }
+    if (genChanged) { renderGuide(); fillCarts(); renderBoxes(); }
     renderTracker();
+    if (genChanged || viewChanged) {
+      var y = scrollPos[g + "/" + v];
+      if (y == null) {  // first visit: start at the top of this view, below the boxes, if already scrolled past them
+        var top = $("view-" + v).getBoundingClientRect().top + window.scrollY - 120;
+        y = !genChanged && window.scrollY > top ? top : 0;
+      }
+      window.scrollTo(0, y);
+    }
   }
+  var scrollPos = {};
   window.addEventListener("hashchange", fromHash);
 
   // ---------- guide ----------
