@@ -115,6 +115,15 @@
     return html;
   }
 
+  // How the row's Pokémon evolves from its pre-evolution (evolutions.js), by form when the form evolves differently.
+  var EVO = window.EVOLUTIONS || {};
+  function evoCell(r) {
+    var f = r[7] && r[7].f, t = (f && EVO[+r[0] + "|" + f]) || EVO[+r[0]];
+    if (!t) return '<td class="evo empty" data-k="Evolution"></td>';
+    var i = t.indexOf(": ");
+    return '<td class="evo" data-k="Evolution">' + (i > 0 ? '<span class="evo-from">' + esc(t.slice(0, i)) + "</span> " + esc(t.slice(i + 2)) : esc(t)) + "</td>";
+  }
+
   // Wild encounter rates in the row's suggested places (encounters.js; Gens 3–8 Sword/Shield only).
   var ENC = window.ENCOUNTERS || {};
   function encCell(id) {
@@ -329,6 +338,7 @@
         '<td data-k="Form"' + (r[2] === "—" ? ' class="empty"' : "") + ">" + esc(r[2]) + "</td>" +
         '<td class="gender" data-k="Gender ratio">' + genderCell(r) + "</td>" +
         '<td data-k="Box">' + esc(r[3]) + "</td>" +
+        evoCell(r) +
         '<td data-k="Where">' + esc(r[4]) + (map ? ' <a class="map" href="' + map + '" target="_blank" rel="noopener" title="Location page on Serebii PokéArth">map ↗</a>' : "") + "</td>" +
         encCell(id) +
         '<td class="cart" data-k="Cart">' + esc(r[5]) + "</td>" +
@@ -336,7 +346,7 @@
       );
     });
     $("rows").innerHTML = html.join("") ||
-      '<tr><td colspan="10" class="muted">Nothing matches.</td></tr>';
+      '<tr><td colspan="11" class="muted">Nothing matches.</td></tr>';
     $("unob").innerHTML = d.unob.map(function (r) {
       return '<tr><td class="num">#' + dexNo(r[0]) + '</td><td><a href="' + bulba(r[1]) + '" target="_blank" rel="noopener">' + esc(r[1]) +
         "</a></td><td>" + esc(r[2]) + "</td><td>" + esc(r[4]) + "</td><td>" + esc(r[5]) + "</td></tr>";

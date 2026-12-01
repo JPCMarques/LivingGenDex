@@ -8,6 +8,9 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - `encounters.js`: generated `window.ENCOUNTERS = {rowId: ["Place: method rate", ...]}` for the tracker's
   "Encounter rate" column (PokeAPI data, Gens 3–8 Sword/Shield; SV and LA have none). Rebuild with
   `tools/encounter-rates/` (see its README) after editing rows or Where cells.
+- `evolutions.js`: generated `window.EVOLUTIONS = {"num" or "num|pokeapiForm": "From X: method"}` for the tracker's
+  "Evolution" column (PokeAPI evolution chains, current default method; regional forms name their game).
+  Rebuild by pasting `tools/evolutions/browser.js` into a console on pokeapi.co.
 - `data.js`: generated data. `window.DEX[gen] = {region, label, games, guide (HTML), rows, unob}`.
   - Row: `[num, name, form, box, where, cart, note, {f: pokeapiFormSlug|null, fem: bool}]`.
   - Row id (used for progress) = `num|name|form|box`. Don't change these casually: saved ticks depend on them.

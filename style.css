@@ -63,6 +63,8 @@ button{cursor:pointer}
 .tracker .gender{white-space:nowrap;font-size:.85rem;font-variant-numeric:tabular-nums}
 .tracker .g-box{display:block;color:var(--muted);font-size:.8rem}
 .tracker .enc{font-size:.82rem;min-width:12rem}
+.tracker .evo{font-size:.85rem;min-width:9rem}
+.tracker .evo-from{display:block;color:var(--muted);font-size:.8rem}
 .tracker .enc-line{display:block}
 .tracker .enc-line+.enc-line{margin-top:2px}
 .tracker .enc b{font-weight:600}
@@ -79,7 +81,7 @@ button{cursor:pointer}
   .tracker,.tracker tbody,.tracker tr,.tracker td{display:block;width:100%}
   .tracker tr{display:grid;grid-template-columns:2.6rem 1fr;border-bottom:1px solid var(--line);padding:8px 4px}
   .tracker td{border:0;padding:2px 6px}
-  .tracker td.c-done{grid-row:span 9;width:auto;text-align:left;padding-top:4px}
+  .tracker td.c-done{grid-row:span 10;width:auto;text-align:left;padding-top:4px}
   .tracker:not(.unob) td.num{display:none}
   .tracker .dexno{display:inline}
   .tracker td[data-k]:not(.mon)::before{content:attr(data-k) ": ";color:var(--muted);font-size:.8rem}
@@ -87,6 +89,8 @@ button{cursor:pointer}
   .tracker .gender{white-space:normal}
   .tracker .g-box{display:inline;margin-left:6px}
   .tracker .enc{min-width:0}
+  .tracker .evo{min-width:0}
+  .tracker .evo-from{display:inline;margin-right:4px}
   .tracker .enc-line{display:block;padding-left:8px}
   .unob tr{grid-template-columns:1fr}
 }
