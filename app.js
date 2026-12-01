@@ -126,6 +126,8 @@
     }).join("") + "</td>";
   }
 
+  function dexNo(n) { n = String(+n); return n.length < 4 ? ("000" + n).slice(-4) : n; }
+
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
@@ -154,9 +156,8 @@
     var g = m && DEX[m[1]] ? m[1] : (state.gen || GENS[0]);
     var v = m && m[2] ? "tracker" : "guide";
     var genChanged = g !== state.gen || !$("guide").innerHTML;
-    // Guide and Tracker each keep their own scroll position (per gen).
-    var prevKey = state.gen ? state.gen + "/" + state.view : null;
-    if (prevKey) scrollPos[prevKey] = window.scrollY;
+    // Guide and Tracker each keep their own scroll position (per gen), saved across reloads.
+    if (booted) rememberScroll();
     var viewChanged = v !== state.view;
     state.gen = g; state.view = v;
     $("gen").value = g;
@@ -168,16 +169,81 @@
     $("view-tracker").hidden = v !== "tracker";
     if (genChanged) { renderGuide(); fillCarts(); renderBoxes(); }
     renderTracker();
-    if (genChanged || viewChanged) {
-      var y = scrollPos[g + "/" + v];
-      if (y == null) {  // first visit: start at the top of this view, below the boxes, if already scrolled past them
+    if (genChanged || viewChanged || !booted) {
+      if (!restoreScroll(g + "/" + v)) {
+        // first visit: start at the top of this view, below the boxes, if already scrolled past them
         var top = $("view-" + v).getBoundingClientRect().top + window.scrollY - 120;
-        y = !genChanged && window.scrollY > top ? top : 0;
+        window.scrollTo(0, !genChanged && window.scrollY > top ? top : 0);
       }
-      window.scrollTo(0, y);
     }
+    booted = true;
+    saveScroll();
   }
-  var scrollPos = {};
+
+  // ---------- scroll memory ----------
+  // livingdex:scroll = {last: "gen/view", pos: {"gen/view": {y, a: anchor, o: offset}}}.
+  // The anchor is the tracker row (by row id) or guide block (by index) at the top of the screen, so the
+  // spot survives layout changes like collapsed boxes or a different window width; y is the fallback.
+  var booted = false, userScrolled = false;
+  var scrollMem = (function () {
+    try { var x = JSON.parse(localStorage.getItem("livingdex:scroll") || "{}"); x.pos = x.pos || {}; return x; }
+    catch (e) { return { pos: {} }; }
+  })();
+  function headerBottom() { var t = document.querySelector(".top"); return t ? Math.max(0, t.getBoundingClientRect().bottom) : 0; }
+  function anchorEls(view) {
+    return view === "tracker" ? $("rows").querySelectorAll("tr") : $("guide").children;
+  }
+  function anchorKey(view, el, i) {
+    if (view === "tracker") { var c = el.querySelector("input[data-id]"); return c ? "r:" + c.dataset.id : null; }
+    return "g:" + i;
+  }
+  function rememberScroll() {
+    var view = state.view, els = anchorEls(view), hb = headerBottom(), pos = { y: window.scrollY };
+    for (var i = 0; i < els.length; i++) {
+      var r = els[i].getBoundingClientRect();
+      if (r.height && r.bottom > hb + 1) {
+        var k = anchorKey(view, els[i], i);
+        if (k) { pos.a = k; pos.o = Math.round(r.top - hb); }
+        break;
+      }
+    }
+    if (window.scrollY < 40) delete pos.a;  // at the very top: just come back to the top
+    scrollMem.pos[state.gen + "/" + view] = pos;
+    scrollMem.last = state.gen + "/" + view;
+  }
+  function saveScroll() {
+    try { localStorage.setItem("livingdex:scroll", JSON.stringify(scrollMem)); } catch (e) { /* ignore */ }
+  }
+  function restoreScroll(key) {
+    var pos = scrollMem.pos[key];
+    if (!pos) return false;
+    var view = key.split("/")[1], el = null;
+    if (pos.a) {
+      var els = anchorEls(view);
+      for (var i = 0; i < els.length && !el; i++) if (anchorKey(view, els[i], i) === pos.a) el = els[i];
+    }
+    if (el && el.getBoundingClientRect().height) {
+      window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - headerBottom() - (pos.o || 0));
+    } else {
+      window.scrollTo(0, pos.y || 0);
+    }
+    return true;
+  }
+  var scrollTimer = null;
+  window.addEventListener("scroll", function () {
+    if (!booted) return;
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(function () { rememberScroll(); saveScroll(); }, 200);
+  }, { passive: true });
+  window.addEventListener("pagehide", function () { if (booted) { rememberScroll(); saveScroll(); } });
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (t) {
+    window.addEventListener(t, function () { userScrolled = true; }, { passive: true });
+  });
+  // Late layout shifts (web fonts, images) can move things after the first restore; redo it until the user scrolls.
+  function settle() { if (!userScrolled) restoreScroll(state.gen + "/" + state.view); }
+  window.addEventListener("load", settle);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   window.addEventListener("hashchange", fromHash);
 
   // ---------- guide ----------
@@ -258,8 +324,8 @@
         '<tr class="' + (isDone ? "is-done" : "") + '">' +
         '<td class="c-done"><input type="checkbox" data-id="' + esc(id) + '"' + (isDone ? " checked" : "") +
         ' aria-label="' + esc(r[1] + " " + (r[2] === "—" ? "" : r[2])) + ' done"></td>' +
-        '<td class="num">' + r[0] + "</td>" +
-        '<td class="mon" data-k="Pokémon"><a href="' + bulba(r[1]) + '" target="_blank" rel="noopener" title="Sprites and forms on Bulbapedia">' + esc(r[1]) + "</a></td>" +
+        '<td class="num" title="National Dex number">#' + dexNo(r[0]) + "</td>" +
+        '<td class="mon" data-k="Pokémon"><span class="dexno">#' + dexNo(r[0]) + ' </span><a href="' + bulba(r[1]) + '" target="_blank" rel="noopener" title="Sprites and forms on Bulbapedia">' + esc(r[1]) + "</a></td>" +
         '<td data-k="Form"' + (r[2] === "—" ? ' class="empty"' : "") + ">" + esc(r[2]) + "</td>" +
         '<td class="gender" data-k="Gender ratio">' + genderCell(r) + "</td>" +
         '<td data-k="Box">' + esc(r[3]) + "</td>" +
@@ -272,7 +338,7 @@
     $("rows").innerHTML = html.join("") ||
       '<tr><td colspan="10" class="muted">Nothing matches.</td></tr>';
     $("unob").innerHTML = d.unob.map(function (r) {
-      return "<tr><td>" + r[0] + '</td><td><a href="' + bulba(r[1]) + '" target="_blank" rel="noopener">' + esc(r[1]) +
+      return '<tr><td class="num">#' + dexNo(r[0]) + '</td><td><a href="' + bulba(r[1]) + '" target="_blank" rel="noopener">' + esc(r[1]) +
         "</a></td><td>" + esc(r[2]) + "</td><td>" + esc(r[4]) + "</td><td>" + esc(r[5]) + "</td></tr>";
     }).join("");
     $("unob-wrap").hidden = !d.unob.length;
@@ -799,6 +865,10 @@
     }
   });
 
-  if (!location.hash) history.replaceState(null, "", "#gen" + GENS[0]);
+  // Reopening the bare URL goes back to the last gen and view.
+  if (!location.hash) {
+    var last = (scrollMem.last || "").split("/");
+    history.replaceState(null, "", "#gen" + (DEX[last[0]] ? last[0] : GENS[0]) + (last[1] === "tracker" ? "/tracker" : ""));
+  }
   fromHash();
 })();

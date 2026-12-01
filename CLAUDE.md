@@ -16,10 +16,14 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 ## Saved state (browser only)
 - `localStorage["livingdex:gen{N}"]` = `{rowId: 1, "phase:{i}": 1}`. `phase:` keys are ticked speed-plan rows.
 - `livingdex:sprites` caches form sprite URLs.
+- `livingdex:scroll` = `{last: "gen/view", pos: {"gen/view": {y, a, o}}}`: scroll spot per gen and view, restored on
+  reload. `a` anchors to the tracker row (`r:rowId`) or guide block (`g:index`) at the top of the screen, `o` its
+  offset under the header; `y` is the pixel fallback. Opening the bare URL goes to `last`.
 - Export / Import dialog: file or `LDX1:` base64 text code, merge or replace, per gen or all.
 
 ## Features in app.js
-- Hash routing `#gen{N}[/tracker]`. Guide and Tracker keep separate scroll positions.
+- Hash routing `#gen{N}[/tracker]`. Guide and Tracker keep separate scroll positions (saved, see above).
+- Tracker "Nat. Dex" column (`dexNo()`, #0387 style); on phones it's hidden and shown before the name instead.
 - Tracker "Gender ratio" column: `GENDER_RATE` in app.js (PokeAPI gender_rate per Dex number, female eighths,
   x = genderless; #916 hand-fixed). Also shows the boxed species' ratio when it differs (Ralts for Gallade).
 - Box tracker (30-slot boxes), tracker table, step badges (`buildSteps`), guide sprites that tick slots.
