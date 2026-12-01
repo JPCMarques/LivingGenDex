@@ -21,19 +21,57 @@
     return "https://bulbapedia.bulbagarden.net/wiki/" +
       encodeURIComponent(name.replace(/ /g, "_")).replace(/%3A/g, ":") + "_(Pok%C3%A9mon)";
   }
-  function placeLink(where) {
-    var PLACE = /\b(Route|Routes|Cave|Forest|Island|City|Town|Lake|Mountain|Mt\.|Province|Desert|Woods|Tower|Meadow|Ruins|Beach|Bay|Falls|Field|Tangle|Wilderness|Village|Garden|Marsh|Hill|Jungle|Canyon|Grove|Temple|Shrine|Chasm|Passage|Castle|Mine|Mines|Resort|Ranch|Outskirts|Tunnel|Underpass|Pillar|Sewers|Windworks|Cavern|Fieldlands|Coastlands|Mirelands|Highlands|Mirror|Area Zero|Kitakami|Terarium|Hollow|Megamart|Wilds)\b/;
+  // Serebii PokéArth page for the first place named in a "Where" cell.
+  var KITAKAMI = /\b(Kitakami|Mossui|Apple Hills|Reveler's Road|Oni Mountain|Chilling Waterhead|Infernal Pass|Crystal Pool|Wistful Fields|Paradise Barrens|Timeless Woods|Fellhorn Gorge|Loyalty Plaza|Dreaded Den|Oni's Maw|Kitakami Hall|Mossfell Confluence|Kitakami Wilds)\b/i;
+  var TERARIUM = /\b(Terarium|Savanna Biome|Coastal Biome|Canyon Biome|Polar Biome|Central Plaza|Blueberry Academy)\b/i;
+  var HISUI = /\b(Fieldlands|Mirelands|Coastlands|Highlands|Icelands|Jubilife Village|Ancient Retreat)\b/i;
+  var NUMWORD = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+  function pokearthDir(gen, place, cart) {
+    if (KITAKAMI.test(place)) return "kitakami";
+    if (TERARIUM.test(place)) return "terarium";
+    if (gen === "8" && (cart === "LA" || HISUI.test(place))) return "hisui";
+    return { 3: "hoenn/3rd", 4: "sinnoh/4th", 5: "unova", 6: "kalos", 7: "alola", 8: "galar", 9: "paldea" }[gen] || "";
+  }
+  var PLACE_WORD = /^(Route|Routes|Cave|Forest|Island|City|Town|Lake|Mountain|Mt\.|Province|Desert|Woods|Tower|Meadow|Ruins|Beach|Bay|Falls|Field|Fields|Tangle|Wilderness|Village|Garden|Paradise|Marsh|Hill|Hills|Jungle|Canyon|Grove|Temple|Shrine|Chasm|Passage|Castle|Mine|Resort|Ranch|Outskirts|Tunnel|Underpass|Pillar|Sewers|Windworks|Cavern|Fieldlands|Coastlands|Mirelands|Highlands|Icelands|Mirror|Zero|Kitakami|Terarium|Biome|Hollow|Megamart|Wilds|Gorge|Pass|Road|Plaza|Den|Waterhead|Barrens|Pool|Lab|Park)$/;
+  var REGION_ONLY = { kitakami: 1, terarium: 1 };
+  function placeName(part) {
+    var w = part.split(/\s+/), k = -1;
+    for (var i = 0; i < w.length; i++) if (PLACE_WORD.test(w[i])) { k = i; break; }
+    if (k < 0) return "";
+    var cap = function (t) { return /^[A-Z0-9][\w'’.-]*$/.test(t) && t.indexOf("/") < 0 && !/^B?\d+F$/.test(t); };
+    var STOP = /^(In-game|Story|Gift|Surf|Surfing|Fishing|Dive|Egg|Catch|Breed|DNS|Starter|Trade|Roams|Legends|Second|Crown|Tundra|Isle|Armor|Teal|Mask|Then|Rare)$/;
+    var s = k, e = k;
+    while (s > 0 && cap(w[s - 1]) && !STOP.test(w[s - 1])) s--;
+    if (s > 0 && /^(of|the)$/.test(w[s - 1]) && s > 1 && cap(w[s - 2])) s -= 2;
+    while (e + 1 < w.length) {
+      if (cap(w[e + 1]) && !STOP.test(w[e + 1])) { e++; continue; }
+      if (/^(of|the)$/.test(w[e + 1]) && e + 2 < w.length && (cap(w[e + 2]) || w[e + 2] === "the")) { e++; continue; }
+      break;
+    }
+    var name = w.slice(s, e + 1).join(" ").replace(/[.,]$/, "");
+    var rm = name.match(/\bRoutes? (\d+)/);
+    if (rm) return "Route " + rm[1];
+    if (/Province$/.test(name)) name += " Area One";            // Serebii splits provinces into areas
+    if (w.length && name.split(" ").length < 2 && !/^(Kitakami|Terarium)$/.test(name)) return "";  // "Mines", "Lake"…
+    return name;
+  }
+  function placeLink(where, cart) {
+    where = where.replace(/Province\s*\(\s*Areas?\s+(\w+)[^)]*\)/gi, "Province Area $1")
+      .replace(/Province\s+Areas\s+(\w+)[–-]\w+/gi, "Province Area $1")
+      .replace(/\bArea (\d+)\b/gi, function (_, n) { return "Area " + (NUMWORD[+n] || n); });
     var parts = where.split(/[;(,]| \/ | or |—|→|:/).map(function (s) { return s.trim(); });
     for (var i = 0; i < parts.length; i++) {
-      if (PLACE.test(parts[i])) {
-        var q = parts[i].replace(/^(Fishing|Dive|Surfing|Surf on|DexNav near|Story|Gift at|Gift in|Egg gift from the)\s*/i, "")
-          .replace(/\b(the|rare|very rare|post-game|at night|overcast)\b/gi, " ").replace(/\s+/g, " ").trim();
-        if (/^Routes? \d/.test(q)) q = q.replace(/^Routes (\d+).*/, "Route $1");
-        return "https://bulbapedia.bulbagarden.net/w/index.php?search=" + encodeURIComponent(q);
-      }
+      var name = placeName(parts[i]);
+      if (!name) continue;
+      var slug = name.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
+      var dir = pokearthDir(state.gen, name, cart);
+      if (!slug || !dir) return "";
+      return "https://www.serebii.net/pokearth/" + dir + "/" + (REGION_ONLY[slug] ? "" : slug + ".shtml");
     }
     return "";
   }
+
+
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
@@ -161,7 +199,7 @@
       if (show === "done" && !isDone) return;
       if (cart && r[5] !== cart) return;
       if (q && r.join(" ").toLowerCase().indexOf(q) < 0) return;
-      var map = placeLink(r[4] || "");
+      var map = placeLink(r[4] || "", r[5]);
       html.push(
         '<tr class="' + (isDone ? "is-done" : "") + '">' +
         '<td class="c-done"><input type="checkbox" data-id="' + esc(id) + '"' + (isDone ? " checked" : "") +
@@ -170,7 +208,7 @@
         '<td class="mon" data-k="Pokémon"><a href="' + bulba(r[1]) + '" target="_blank" rel="noopener" title="Sprites and forms on Bulbapedia">' + esc(r[1]) + "</a></td>" +
         '<td data-k="Form"' + (r[2] === "—" ? ' class="empty"' : "") + ">" + esc(r[2]) + "</td>" +
         '<td data-k="Box">' + esc(r[3]) + "</td>" +
-        '<td data-k="Where">' + esc(r[4]) + (map ? ' <a class="map" href="' + map + '" target="_blank" rel="noopener" title="Location page and map on Bulbapedia">map ↗</a>' : "") + "</td>" +
+        '<td data-k="Where">' + esc(r[4]) + (map ? ' <a class="map" href="' + map + '" target="_blank" rel="noopener" title="Location page on Serebii PokéArth">map ↗</a>' : "") + "</td>" +
         '<td class="cart" data-k="Cart">' + esc(r[5]) + "</td>" +
         '<td class="note' + (r[6] ? "" : " empty") + '" data-k="Notes">' + esc(r[6] || "") + "</td></tr>"
       );
