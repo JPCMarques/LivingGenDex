@@ -41,6 +41,7 @@
       <h2>Boxes</h2>
       <span id="bcount" class="muted"></span>
       <span class="spacer"></span>
+      <button id="go-search" type="button" title="Search the tracker by Pokémon or place (/)">Search</button>
       <button id="btoggle" type="button">Collapse all</button>
     </div>
     <p class="muted hint">Tap a Pokémon here or its sprite in the guide to mark it collected. Greyed out means still to get. Sprites load from PokeAPI.</p>
@@ -53,7 +54,14 @@
 
   <section id="view-tracker" class="view" hidden>
     <div class="toolbar">
-      <input type="search" id="q" placeholder="Search Pokémon, place, cart…" aria-label="Search">
+      <div class="search">
+        <input type="search" id="q" placeholder="Search Pokémon or place" title="Search by Pokémon name, Dex number or place (shortcut: /)" aria-label="Search the tracker" autocomplete="off" spellcheck="false">
+        <select id="qin" aria-label="Search in">
+          <option value="all">Name or place</option>
+          <option value="name">Pokémon only</option>
+          <option value="place">Place only</option>
+        </select>
+      </div>
       <select id="show" aria-label="Show">
         <option value="all">All slots</option>
         <option value="todo">Still to get</option>
@@ -61,6 +69,7 @@
       </select>
       <select id="cart" aria-label="Cart"><option value="">Any cart</option></select>
       <button type="button" class="open-backup">Export / Import</button>
+      <span id="qcount" class="qcount" aria-live="polite"></span>
     </div>
     <div class="tablewrap">
       <table class="tracker">

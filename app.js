@@ -126,12 +126,12 @@
 
   // Wild encounter rates in the row's suggested places (encounters.js; Gens 3–8 Sword/Shield only).
   var ENC = window.ENCOUNTERS || {};
-  function encCell(id) {
+  function encCell(id, toks) {
     var lines = ENC[id];
     if (!lines || !lines.length) return '<td class="enc empty" data-k="Encounter rate"></td>';
     return '<td class="enc" data-k="Encounter rate">' + lines.map(function (l) {
       var i = l.indexOf(": ");
-      return '<span class="enc-line">' + (i > 0 ? "<b>" + esc(l.slice(0, i)) + "</b> " + esc(l.slice(i + 2)) : esc(l)) + "</span>";
+      return '<span class="enc-line">' + (i > 0 ? "<b>" + hl(l.slice(0, i), toks) + "</b> " + esc(l.slice(i + 2)) : esc(l)) + "</span>";
     }).join("") + "</td>";
   }
 
@@ -253,6 +253,8 @@
   window.addEventListener("load", settle);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  function setTopH() { var t = document.querySelector(".top"); if (t) document.documentElement.style.setProperty("--top-h", t.offsetHeight + "px"); }
+  setTopH(); window.addEventListener("resize", setTopH);
   window.addEventListener("hashchange", fromHash);
 
   // ---------- guide ----------
@@ -318,35 +320,110 @@
       var o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o);
     });
   }
+  // ---------- tracker search ----------
+  // Accent-, case- and punctuation-insensitive: "flabebe", "farfetchd", "mt coronet", "route201" all match.
+  // Every word must match. Scope: Pokémon (name, form, what to box, Dex number), Place (Where + encounter
+  // places) or both (a row matches if all words match its names, or all words match its places).
+  function foldChar(c) {
+    if (/[’'.]/.test(c)) return "";
+    var f = c.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    return /^[a-z0-9♀♂]+$/.test(f) ? f : " ";
+  }
+  // Folded text plus, for each folded char, the index of the original char it came from (for highlighting).
+  function foldMap(text) {
+    var out = "", map = [];
+    for (var i = 0; i < text.length; i++) {
+      var f = foldChar(text.charAt(i));
+      for (var j = 0; j < f.length; j++) { out += f.charAt(j); map.push(i); }
+    }
+    return { s: out, map: map };
+  }
+  function fold(text) { return foldMap(text).s.replace(/\s+/g, " ").trim(); }
+  function queryTokens(q) { return fold(q.replace(/#/g, " ")).split(" ").filter(Boolean); }
+  function hasToken(hay, t) { return hay.indexOf(t) >= 0 || hay.replace(/ /g, "").indexOf(t) >= 0; }
+  function nameHay(r) { return fold([r[1], r[2] === "—" ? "" : r[2], r[3]].join(" ")); }
+  function placeHay(r, id) {
+    var enc = (ENC[id] || []).map(function (l) { return l.split(": ")[0]; });
+    return fold([r[4]].concat(enc).join(" "));
+  }
+  function matchesName(r, toks) {
+    var hay = nameHay(r);
+    return toks.every(function (t) { return /^\d+$/.test(t) ? +t === +r[0] || hasToken(hay, t) : hasToken(hay, t); });
+  }
+  function matchesPlace(r, id, toks) {
+    var hay = placeHay(r, id);
+    return toks.every(function (t) { return hasToken(hay, t); });
+  }
+  // Wraps every match of the query words in <mark>, working on the original (unfolded) text.
+  function hl(text, toks) {
+    text = String(text == null ? "" : text);
+    if (!toks || !toks.length) return esc(text);
+    var fm = foldMap(text), marks = [];
+    toks.forEach(function (t) {
+      if (/^\d+$/.test(t) && t.length < 2) return;
+      var from = 0, k;
+      while ((k = fm.s.indexOf(t, from)) >= 0) { marks.push([fm.map[k], fm.map[k + t.length - 1] + 1]); from = k + t.length; }
+    });
+    if (!marks.length) return esc(text);
+    marks.sort(function (a, b) { return a[0] - b[0]; });
+    var out = "", pos = 0;
+    marks.forEach(function (m) {
+      if (m[1] <= pos) return;
+      var a = Math.max(m[0], pos);
+      out += esc(text.slice(pos, a)) + "<mark>" + esc(text.slice(a, m[1])) + "</mark>";
+      pos = m[1];
+    });
+    return out + esc(text.slice(pos));
+  }
+
   function renderTracker() {
     var d = DEX[state.gen], done = load(state.gen);
-    var q = $("q").value.trim().toLowerCase(), show = $("show").value, cart = $("cart").value;
-    var html = [];
+    var q = $("q").value, scope = $("qin").value, show = $("show").value, cart = $("cart").value;
+    var toks = queryTokens(q), html = [], shown = 0, hits = {};
     d.rows.forEach(function (r) {
       var id = rowId(r), isDone = !!done[id];
+      if (toks.length && ((scope !== "place" && matchesName(r, toks)) || (scope !== "name" && matchesPlace(r, id, toks)))) hits[id] = 1;
       if (show === "todo" && isDone) return;
       if (show === "done" && !isDone) return;
       if (cart && r[5] !== cart) return;
-      if (q && r.join(" ").toLowerCase().indexOf(q) < 0) return;
+      var byName = false, byPlace = false;
+      if (toks.length) {
+        byName = scope !== "place" && matchesName(r, toks);
+        byPlace = scope !== "name" && matchesPlace(r, id, toks);
+        if (!byName && !byPlace) return;
+      }
+      shown++;
+      var nt = byName ? toks : null, pt = byPlace ? toks : null;
       var map = placeLink(r[4] || "", r[5]);
       html.push(
         '<tr class="' + (isDone ? "is-done" : "") + '">' +
         '<td class="c-done"><input type="checkbox" data-id="' + esc(id) + '"' + (isDone ? " checked" : "") +
         ' aria-label="' + esc(r[1] + " " + (r[2] === "—" ? "" : r[2])) + ' done"></td>' +
         '<td class="num" title="National Dex number">#' + dexNo(r[0]) + "</td>" +
-        '<td class="mon" data-k="Pokémon"><span class="dexno">#' + dexNo(r[0]) + ' </span><a href="' + bulba(r[1]) + '" target="_blank" rel="noopener" title="Sprites and forms on Bulbapedia">' + esc(r[1]) + "</a></td>" +
-        '<td data-k="Form"' + (r[2] === "—" ? ' class="empty"' : "") + ">" + esc(r[2]) + "</td>" +
+        '<td class="mon" data-k="Pokémon"><span class="dexno">#' + dexNo(r[0]) + ' </span><a href="' + bulba(r[1]) + '" target="_blank" rel="noopener" title="Sprites and forms on Bulbapedia">' + hl(r[1], nt) + "</a></td>" +
+        '<td data-k="Form"' + (r[2] === "—" ? ' class="empty"' : "") + ">" + hl(r[2], nt) + "</td>" +
         '<td class="gender" data-k="Gender ratio">' + genderCell(r) + "</td>" +
-        '<td data-k="Box">' + esc(r[3]) + "</td>" +
+        '<td data-k="Box">' + hl(r[3], nt) + "</td>" +
         evoCell(r) +
-        '<td data-k="Where">' + esc(r[4]) + (map ? ' <a class="map" href="' + map + '" target="_blank" rel="noopener" title="Location page on Serebii PokéArth">map ↗</a>' : "") + "</td>" +
-        encCell(id) +
+        '<td data-k="Where">' + hl(r[4], pt) + (map ? ' <a class="map" href="' + map + '" target="_blank" rel="noopener" title="Location page on Serebii PokéArth">map ↗</a>' : "") + "</td>" +
+        encCell(id, pt) +
         '<td class="cart" data-k="Cart">' + esc(r[5]) + "</td>" +
         '<td class="note' + (r[6] ? "" : " empty") + '" data-k="Notes">' + esc(r[6] || "") + "</td></tr>"
       );
     });
+    var filters = [];
+    if (show !== "all") filters.push($("show").options[$("show").selectedIndex].text);
+    if (cart) filters.push(cart);
     $("rows").innerHTML = html.join("") ||
-      '<tr><td colspan="11" class="muted">Nothing matches.</td></tr>';
+      '<tr><td colspan="11" class="muted">' + (toks.length
+        ? "No " + (scope === "name" ? "Pokémon" : scope === "place" ? "places" : "Pokémon or places") + " match “" + esc(q.trim()) + "”" +
+          (filters.length ? " with the filters " + esc(filters.join(", ")) + "." : ".")
+        : "Nothing matches.") + "</td></tr>";
+    $("qcount").textContent = toks.length || filters.length ? shown + " of " + d.rows.length + " slots" : "";
+    // While searching, dim the box slots that don't match.
+    Array.prototype.forEach.call(document.querySelectorAll("#boxes .slot[data-id]"), function (b) {
+      b.classList.toggle("miss", state.view === "tracker" && toks.length > 0 && !hits[b.dataset.id]);
+    });
     $("unob").innerHTML = d.unob.map(function (r) {
       return '<tr><td class="num">#' + dexNo(r[0]) + '</td><td><a href="' + bulba(r[1]) + '" target="_blank" rel="noopener">' + esc(r[1]) +
         "</a></td><td>" + esc(r[2]) + "</td><td>" + esc(r[4]) + "</td><td>" + esc(r[5]) + "</td></tr>";
@@ -367,8 +444,28 @@
     var cb = e.target; if (!cb.dataset.id) return;
     setDone(cb.dataset.id, cb.checked);
   });
-  ["q", "show", "cart"].forEach(function (id) {
+  ["q", "qin", "show", "cart"].forEach(function (id) {
     $(id).addEventListener(id === "q" ? "input" : "change", renderTracker);
+  });
+  // Bring the search box and results into view (under the sticky header) when you start searching.
+  function revealSearch(force) {
+    var tb = document.querySelector("#view-tracker .toolbar"), hb = headerBottom(), top = tb.getBoundingClientRect().top;
+    if (force || top < hb || top > window.innerHeight * 0.5) window.scrollTo(0, top + window.scrollY - hb - 8);
+  }
+  $("q").addEventListener("input", function () { if (this.value) revealSearch(false); });
+  function goSearch() {
+    if (state.view !== "tracker") { location.hash = "#gen" + state.gen + "/tracker"; fromHash(); }
+    $("q").focus({ preventScroll: true });
+    revealSearch(true);
+  }
+  $("go-search").addEventListener("click", goSearch);
+  $("q").addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && this.value) { this.value = ""; renderTracker(); }
+  });
+  // "/" jumps to the search box on the tracker (unless you're already typing somewhere).
+  document.addEventListener("keydown", function (e) {
+    var t = e.target, typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
+    if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey && state.view === "tracker") { e.preventDefault(); goSearch(); }
   });
 
 
