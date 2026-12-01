@@ -28,7 +28,8 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - Hash routing `#gen{N}[/tracker]`. Guide and Tracker keep separate scroll positions (saved, see above).
 - Tracker search (`#q` + scope `#qin`: name or place / Pokémon / place): accent-, case- and punctuation-insensitive
   (`fold()`), every word must match, Dex numbers work, matches get `<mark>` (`hl()`), box slots that don't match
-  are dimmed (`.slot.miss`). "/" or the Search button by the boxes jumps to it; toolbar is sticky on desktop.
+  are dimmed (`.slot.miss`). "/" or the Search button by the boxes jumps to it. Sticky under the header (`--top-h`, kept in step by a
+  ResizeObserver): the whole toolbar on desktop, only the `.search` row on phones (toolbar is display:contents there).
 - Tracker "Nat. Dex" column (`dexNo()`, #0387 style); on phones it's hidden and shown before the name instead.
 - Tracker "Gender ratio" column: `GENDER_RATE` in app.js (PokeAPI gender_rate per Dex number, female eighths,
   x = genderless; #916 hand-fixed). Also shows the boxed species' ratio when it differs (Ralts for Gallade).

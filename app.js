@@ -255,6 +255,9 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   function setTopH() { var t = document.querySelector(".top"); if (t) document.documentElement.style.setProperty("--top-h", t.offsetHeight + "px"); }
   setTopH(); window.addEventListener("resize", setTopH);
+  // The header grows after fonts load (and when its controls wrap), so keep --top-h in step with it.
+  if (window.ResizeObserver && document.querySelector(".top")) new ResizeObserver(setTopH).observe(document.querySelector(".top"));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setTopH);
   window.addEventListener("hashchange", fromHash);
 
   // ---------- guide ----------
@@ -449,7 +452,8 @@
   });
   // Bring the search box and results into view (under the sticky header) when you start searching.
   function revealSearch(force) {
-    var tb = document.querySelector("#view-tracker .toolbar"), hb = headerBottom(), top = tb.getBoundingClientRect().top;
+    // .search, not .toolbar: on phones the toolbar is display:contents and has no box of its own
+    var tb = document.querySelector("#view-tracker .search"), hb = headerBottom(), top = tb.getBoundingClientRect().top;
     if (force || top < hb || top > window.innerHeight * 0.5) window.scrollTo(0, top + window.scrollY - hb - 8);
   }
   $("q").addEventListener("input", function () { if (this.value) revealSearch(false); });

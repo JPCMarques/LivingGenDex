@@ -62,13 +62,15 @@
           <option value="place">Place only</option>
         </select>
       </div>
-      <select id="show" aria-label="Show">
-        <option value="all">All slots</option>
-        <option value="todo">Still to get</option>
-        <option value="done">Done</option>
-      </select>
-      <select id="cart" aria-label="Cart"><option value="">Any cart</option></select>
-      <button type="button" class="open-backup">Export / Import</button>
+      <div class="filters">
+        <select id="show" aria-label="Show">
+          <option value="all">All slots</option>
+          <option value="todo">Still to get</option>
+          <option value="done">Done</option>
+        </select>
+        <select id="cart" aria-label="Cart"><option value="">Any cart</option></select>
+        <button type="button" class="open-backup">Export / Import</button>
+      </div>
       <span id="qcount" class="qcount" aria-live="polite"></span>
     </div>
     <div class="tablewrap">
