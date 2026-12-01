@@ -17,6 +17,8 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 
 ## Features in app.js
 - Hash routing `#gen{N}[/tracker]`. Guide and Tracker keep separate scroll positions.
+- Tracker "Gender ratio" column: `GENDER_RATE` in app.js (PokeAPI gender_rate per Dex number, female eighths,
+  x = genderless; #916 hand-fixed). Also shows the boxed species' ratio when it differs (Ralts for Gallade).
 - Box tracker (30-slot boxes), tracker table, step badges (`buildSteps`), guide sprites that tick slots.
 - Time left (`TIME` table in app.js): one entry per row of each guide's speed-plan time table. Rows with
   Pokémon shrink as slots are ticked; rows without Pokémon only clear via their Done tick.

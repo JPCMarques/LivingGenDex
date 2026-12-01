@@ -88,6 +88,33 @@
   }
 
 
+  // ---------- gender ratio ----------
+  // Female chance in eighths per National Dex number (PokeAPI gender_rate), x = genderless.
+  // #916 Oinkologne fixed to 4: PokeAPI lists only its male form's rate.
+  var GENDER_RATE = "11111111144444444444444444448880006666664444444444444444422444222222444444444444xx44444444444444444xx444400444448484444xx4482240444x1111x111111xxx444xx1111111114444444444446611444444444444444444411444x4444444664444444444464444444444x440082288xxx444xxx1111111114444444444444444444444444444444x44422646644444444444084444444444444444444444xx4444xx11114444444444444444444416444xxxxxx80xxxxx1111111114444444444441111480184444444444444466444xx448444441114444444444444x44422141144x0448xxxxxx4xx8xxxxxx11111111144444441111114444444444444442224440044444444884444444444444411114411666664444444444444444444444xxx4444444444444x444444xx44400884444444xxx00xx0xxxx11111111144444444778884444444444444444444444441111144x444444444444xxxxxx11111111144444444446444444444444444184488864444444xxx444444x444xxxxxxxxxxxxxxxxxxxxxxxxx11111111144444444444444444444444444444444444xx88800044644488x444444444xxxx4444xxx11xxxxxx4444448111111111444444444xx4444444444444444444444444444444888444444444444444444444444xxxxxxxxxxxx444xxxxxxxxxxxx4xx000844xxxx4x";
+  var SPECIES_NUM = {};
+  GENS.forEach(function (g) { DEX[g].rows.concat(DEX[g].unob).forEach(function (r) { SPECIES_NUM[r[1]] = +r[0]; }); });
+  var SPECIES_RE = new RegExp("(?:^|[^\\w])(" + Object.keys(SPECIES_NUM).sort(function (a, b) { return b.length - a.length; })
+    .map(function (n) { return n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")(?![\\w])");
+  function ratioText(num) {
+    var c = GENDER_RATE.charAt(num - 1);
+    if (!c || c === "?") return "";
+    if (c === "x") return "Genderless";
+    if (c === "0") return "♂ only";
+    if (c === "8") return "♀ only";
+    var f = +c * 12.5;
+    return "♂ " + (100 - f) + "% · ♀ " + f + "%";
+  }
+  // Ratio of the row's Pokémon, plus the boxed species' ratio when that differs (Ralts for Gallade, Burmy for Mothim…).
+  function genderCell(r) {
+    var own = ratioText(+r[0]);
+    var m = SPECIES_RE.exec(r[3] || ""), boxNum = m ? SPECIES_NUM[m[1]] : 0;
+    var box = boxNum && boxNum !== +r[0] ? ratioText(boxNum) : "";
+    var html = esc(own);
+    if (box && box !== own) html += '<span class="g-box">' + esc(m[1]) + ": " + esc(box) + "</span>";
+    return html;
+  }
+
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
@@ -223,6 +250,7 @@
         '<td class="num">' + r[0] + "</td>" +
         '<td class="mon" data-k="Pokémon"><a href="' + bulba(r[1]) + '" target="_blank" rel="noopener" title="Sprites and forms on Bulbapedia">' + esc(r[1]) + "</a></td>" +
         '<td data-k="Form"' + (r[2] === "—" ? ' class="empty"' : "") + ">" + esc(r[2]) + "</td>" +
+        '<td class="gender" data-k="Gender ratio">' + genderCell(r) + "</td>" +
         '<td data-k="Box">' + esc(r[3]) + "</td>" +
         '<td data-k="Where">' + esc(r[4]) + (map ? ' <a class="map" href="' + map + '" target="_blank" rel="noopener" title="Location page on Serebii PokéArth">map ↗</a>' : "") + "</td>" +
         '<td class="cart" data-k="Cart">' + esc(r[5]) + "</td>" +
@@ -230,7 +258,7 @@
       );
     });
     $("rows").innerHTML = html.join("") ||
-      '<tr><td colspan="8" class="muted">Nothing matches.</td></tr>';
+      '<tr><td colspan="9" class="muted">Nothing matches.</td></tr>';
     $("unob").innerHTML = d.unob.map(function (r) {
       return "<tr><td>" + r[0] + '</td><td><a href="' + bulba(r[1]) + '" target="_blank" rel="noopener">' + esc(r[1]) +
         "</a></td><td>" + esc(r[2]) + "</td><td>" + esc(r[4]) + "</td><td>" + esc(r[5]) + "</td></tr>";

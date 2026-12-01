@@ -59,6 +59,8 @@ button{cursor:pointer}
 .tracker .mon a{font-weight:600}
 .tracker .map{font-size:.8rem;margin-left:4px;white-space:nowrap}
 .tracker .cart{white-space:nowrap}
+.tracker .gender{white-space:nowrap;font-size:.85rem;font-variant-numeric:tabular-nums}
+.tracker .g-box{display:block;color:var(--muted);font-size:.8rem}
 .tracker .note{color:var(--muted);font-size:.85rem}
 .unob td{color:var(--muted)}
 .muted{color:var(--muted)}
@@ -72,10 +74,12 @@ button{cursor:pointer}
   .tracker,.tracker tbody,.tracker tr,.tracker td{display:block;width:100%}
   .tracker tr{display:grid;grid-template-columns:2.6rem 1fr;border-bottom:1px solid var(--line);padding:8px 4px}
   .tracker td{border:0;padding:2px 6px}
-  .tracker td.c-done{grid-row:span 7;width:auto;text-align:left;padding-top:4px}
+  .tracker td.c-done{grid-row:span 8;width:auto;text-align:left;padding-top:4px}
   .tracker td.num{display:none}
   .tracker td[data-k]:not(.mon)::before{content:attr(data-k) ": ";color:var(--muted);font-size:.8rem}
   .tracker td.empty{display:none}
+  .tracker .gender{white-space:normal}
+  .tracker .g-box{display:inline;margin-left:6px}
   .unob tr{grid-template-columns:1fr}
 }
 /* ---------- boxes ---------- */
