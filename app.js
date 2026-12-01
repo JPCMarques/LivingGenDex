@@ -115,6 +115,17 @@
     return html;
   }
 
+  // Wild encounter rates in the row's suggested places (encounters.js; Gens 3–8 Sword/Shield only).
+  var ENC = window.ENCOUNTERS || {};
+  function encCell(id) {
+    var lines = ENC[id];
+    if (!lines || !lines.length) return '<td class="enc empty" data-k="Encounter rate"></td>';
+    return '<td class="enc" data-k="Encounter rate">' + lines.map(function (l) {
+      var i = l.indexOf(": ");
+      return '<span class="enc-line">' + (i > 0 ? "<b>" + esc(l.slice(0, i)) + "</b> " + esc(l.slice(i + 2)) : esc(l)) + "</span>";
+    }).join("") + "</td>";
+  }
+
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
@@ -253,12 +264,13 @@
         '<td class="gender" data-k="Gender ratio">' + genderCell(r) + "</td>" +
         '<td data-k="Box">' + esc(r[3]) + "</td>" +
         '<td data-k="Where">' + esc(r[4]) + (map ? ' <a class="map" href="' + map + '" target="_blank" rel="noopener" title="Location page on Serebii PokéArth">map ↗</a>' : "") + "</td>" +
+        encCell(id) +
         '<td class="cart" data-k="Cart">' + esc(r[5]) + "</td>" +
         '<td class="note' + (r[6] ? "" : " empty") + '" data-k="Notes">' + esc(r[6] || "") + "</td></tr>"
       );
     });
     $("rows").innerHTML = html.join("") ||
-      '<tr><td colspan="9" class="muted">Nothing matches.</td></tr>';
+      '<tr><td colspan="10" class="muted">Nothing matches.</td></tr>';
     $("unob").innerHTML = d.unob.map(function (r) {
       return "<tr><td>" + r[0] + '</td><td><a href="' + bulba(r[1]) + '" target="_blank" rel="noopener">' + esc(r[1]) +
         "</a></td><td>" + esc(r[2]) + "</td><td>" + esc(r[4]) + "</td><td>" + esc(r[5]) + "</td></tr>";

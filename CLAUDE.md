@@ -5,6 +5,9 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 
 ## Files
 - `index.html`, `style.css`, `app.js`: the whole app (no build step, no framework).
+- `encounters.js`: generated `window.ENCOUNTERS = {rowId: ["Place: method rate", ...]}` for the tracker's
+  "Encounter rate" column (PokeAPI data, Gens 3–8 Sword/Shield; SV and LA have none). Rebuild with
+  `tools/encounter-rates/` (see its README) after editing rows or Where cells.
 - `data.js`: generated data. `window.DEX[gen] = {region, label, games, guide (HTML), rows, unob}`.
   - Row: `[num, name, form, box, where, cart, note, {f: pokeapiFormSlug|null, fem: bool}]`.
   - Row id (used for progress) = `num|name|form|box`. Don't change these casually: saved ticks depend on them.
