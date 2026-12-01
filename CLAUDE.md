@@ -1,0 +1,36 @@
+# LivingGenDex: notes for Claude
+
+Static GitHub Pages site (repo root, branch `main`) with living dex guides and trackers for Gens 3–9.
+Live site: https://jpcmarques.github.io/LivingGenDex/
+
+## Files
+- `index.html`, `style.css`, `app.js`: the whole app (no build step, no framework).
+- `data.js`: generated data. `window.DEX[gen] = {region, label, games, guide (HTML), rows, unob}`.
+  - Row: `[num, name, form, box, where, cart, note, {f: pokeapiFormSlug|null, fem: bool}]`.
+  - Row id (used for progress) = `num|name|form|box`. Don't change these casually: saved ticks depend on them.
+- Sprites load from PokeAPI at runtime (nothing stored in the repo).
+
+## Saved state (browser only)
+- `localStorage["livingdex:gen{N}"]` = `{rowId: 1, "phase:{i}": 1}`. `phase:` keys are ticked speed-plan rows.
+- `livingdex:sprites` caches form sprite URLs.
+- Export / Import dialog: file or `LDX1:` base64 text code, merge or replace, per gen or all.
+
+## Features in app.js
+- Hash routing `#gen{N}[/tracker]`. Guide and Tracker keep separate scroll positions.
+- Box tracker (30-slot boxes), tracker table, step badges (`buildSteps`), guide sprites that tick slots.
+- Time left (`TIME` table in app.js): one entry per row of each guide's speed-plan time table. Rows with
+  Pokémon shrink as slots are ticked; rows without Pokémon only clear via their Done tick.
+- `placeLink()`: "map ↗" links to Serebii PokéArth, built from name patterns (dirs: hoenn/3rd, sinnoh/4th,
+  unova, kalos, alola, galar, hisui, paldea, kitakami, terarium). Not all slugs verified yet.
+
+## Guide rules (all gens)
+Legal, non-shiny Pokémon only; every HOME-supported form and gender difference; box base forms, evolve on
+Switch. No exploits, except: DNS Mystery Gift for DS events, and FireRed ACE (Deoxys ×4 via Aurora Ticket,
+Wishmaker Jirachi via PKHeX + Gen 3 ACE Pokémon Builder) as long as Pokémon stay legal. No Pokémon GO.
+Gen 3 uses only GBA games (Emerald home cart, Ruby, Sapphire, FireRed ACE); Pal Park via HGSS.
+
+## Workflow
+- Guide source for Gens 3, 8, 9 was markdown; Gens 4–7 came from docs. The generator lived outside the repo,
+  so edit `data.js` directly (or rebuild it with a script) and keep row ids stable.
+- Test with Playwright against `file://.../index.html#genN` before pushing.
+- Commit as JPCMarques and push to `main`.
