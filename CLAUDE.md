@@ -21,7 +21,9 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - Time left (`TIME` table in app.js): one entry per row of each guide's speed-plan time table. Rows with
   Pokémon shrink as slots are ticked; rows without Pokémon only clear via their Done tick.
 - `placeLink()`: "map ↗" links to Serebii PokéArth, built from name patterns (dirs: hoenn/3rd, sinnoh/4th,
-  unova, kalos, alola, galar, hisui, paldea, kitakami, terarium). Not all slugs verified yet.
+  unova, kalos, alola, galar, hisui, paldea, kitakami, terarium). Slugs keep ' . - like Serebii
+  (n'scastle, mt.pyre); `SLUG_FIX` maps places Serebii files elsewhere. All generated URLs verified Dec 2026;
+  re-check after editing Where cells (the shell can't reach serebii.net, so fetch from a browser on serebii.net).
 
 ## Guide rules (all gens)
 Legal, non-shiny Pokémon only; every HOME-supported form and gender difference; box base forms, evolve on

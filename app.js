@@ -32,9 +32,21 @@
     if (gen === "8" && (cart === "LA" || HISUI.test(place))) return "hisui";
     return { 3: "hoenn/3rd", 4: "sinnoh/4th", 5: "unova", 6: "kalos", 7: "alola", 8: "galar", 9: "paldea" }[gen] || "";
   }
-  var PLACE_WORD = /^(Route|Routes|Cave|Forest|Island|City|Town|Lake|Mountain|Mt\.|Province|Desert|Woods|Tower|Meadow|Ruins|Beach|Bay|Falls|Field|Fields|Tangle|Wilderness|Village|Garden|Paradise|Marsh|Hill|Hills|Jungle|Canyon|Grove|Temple|Shrine|Chasm|Passage|Castle|Mine|Resort|Ranch|Outskirts|Tunnel|Underpass|Pillar|Sewers|Windworks|Cavern|Fieldlands|Coastlands|Mirelands|Highlands|Icelands|Mirror|Zero|Kitakami|Terarium|Biome|Hollow|Megamart|Wilds|Gorge|Pass|Road|Plaza|Den|Waterhead|Barrens|Pool|Lab|Park)$/;
+  var PLACE_WORD = /^(Route|Routes|Cave|Forest|Island|City|Town|Lake|Mountain|Mt\.|Province|Desert|Woods|Tower|Meadow|Ruins|Beach|Bay|Falls|Field|Fields|Tangle|Wilderness|Village|Garden|Paradise|Marsh|Hill|Hills|Jungle|Canyon|Grove|Temple|Shrine|Chasm|Passage|Castle|Mine|Resort|Ranch|Outskirts|Tunnel|Underpass|Pillar|Sewers|Windworks|Cavern|Fieldlands|Coastlands|Mirelands|Highlands|Icelands|Mirror|Zero|Kitakami|Terarium|Biome|Hollow|Megamart|Wilds|Gorge|Pass|Road|Plaza|Den|Waterhead|Barrens|Pool|Lab|Park|Mount|Path|Tomb|Chateau|Hotel|Sea|Crater|Ruin|Plant|Weald|Moor)$/;
   var REGION_ONLY = { kitakami: 1, terarium: 1 };
+  // Places Serebii files under another page ("" = no page; try the next place in the cell).
+  var SLUG_FIX = {
+    "hoenn/3rd": { desertruins: "route111", islandcave: "route105", ancienttomb: "route120" },
+    "sinnoh/4th": { ruinmaniaccave: "ruinsmaniac'scave", hallowedtower: "", oldchateautv: "oldchateau" },
+    unova: { libertypass: "libertygarden" },
+    kalos: { ambrettefossillab: "ambrettetown" },
+    alola: { poniisland: "", paniolaranchnursery: "paniolaranch" },
+    paldea: { grasswithershrine: "southprovinceareaone", icerendshrine: "westprovinceareaone",
+      groundblightshrine: "socarrattrail", firescourgeshrine: "northprovinceareatwo" }
+  };
   function placeName(part) {
+    var rr = part.match(/\bRoutes? (\d+)/);
+    if (rr) return "Route " + rr[1];
     var w = part.split(/\s+/), k = -1;
     for (var i = 0; i < w.length; i++) if (PLACE_WORD.test(w[i])) { k = i; break; }
     if (k < 0) return "";
@@ -59,13 +71,17 @@
     where = where.replace(/Province\s*\(\s*Areas?\s+(\w+)[^)]*\)/gi, "Province Area $1")
       .replace(/Province\s+Areas\s+(\w+)[–-]\w+/gi, "Province Area $1")
       .replace(/\bArea (\d+)\b/gi, function (_, n) { return "Area " + (NUMWORD[+n] || n); });
-    var parts = where.split(/[;(,]| \/ | or |—|→|:/).map(function (s) { return s.trim(); });
+    var parts = where.split(/[;(),]| \/ | or |—|→|:/).map(function (s) { return s.trim(); });
     for (var i = 0; i < parts.length; i++) {
       var name = placeName(parts[i]);
       if (!name) continue;
-      var slug = name.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
+      // Serebii slugs keep apostrophes, dots and hyphens: n'scastle, mt.pyre, split-decisionruins.
+      var slug = name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/’/g, "'").replace(/[^a-z0-9'.-]/g, "");
       var dir = pokearthDir(state.gen, name, cart);
       if (!slug || !dir) return "";
+      var fix = SLUG_FIX[dir] && SLUG_FIX[dir][slug.replace(/[^a-z0-9]/g, "")];
+      if (fix === "") continue;
+      if (fix) slug = fix;
       return "https://www.serebii.net/pokearth/" + dir + "/" + (REGION_ONLY[slug] ? "" : slug + ".shtml");
     }
     return "";
