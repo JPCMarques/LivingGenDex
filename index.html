@@ -32,6 +32,7 @@
   <nav class="tabs top-inner" role="tablist">
     <button role="tab" id="tab-guide" aria-selected="true" data-view="guide">Guide</button>
     <button role="tab" id="tab-tracker" aria-selected="false" data-view="tracker">Tracker</button>
+    <button role="tab" id="tab-walkthrough" aria-selected="false" data-view="walkthrough" hidden>Walkthrough</button>
   </nav>
 </header>
 
@@ -50,6 +51,10 @@
 
   <section id="view-guide" class="view">
     <article id="guide" class="guide"></article>
+  </section>
+
+  <section id="view-walkthrough" class="view" hidden>
+    <article id="walk" class="guide walk"></article>
   </section>
 
   <section id="view-tracker" class="view" hidden>
@@ -139,6 +144,7 @@
 <script src="data.js"></script>
 <script src="encounters.js"></script>
 <script src="evolutions.js"></script>
+<script src="walkthrough.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

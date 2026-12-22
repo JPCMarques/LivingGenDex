@@ -1,0 +1,97 @@
+import build
+from build import *
+def make():
+    g=Plat(); build._G=g; C=Ctx(g); D={}
+    build.NAMES.update({'verity_lakefront':'Lake Verity','eterna_forest_outside':'Eterna Forest','mt_coronet_outside_north':'','stark_mountain_outside':'Stark Mountain'})
+    def P(pid,*a,**k):
+        try: D[pid]=C.panel(pid,*a,**k)
+        except Exception as e: C.err.append(f'{pid}: {type(e).__name__} {e}')
+    no=()
+    # before badge 1
+    P('start','Twinleaf Town to Route 202','twinleaf_town route_201 verity_lakefront sandgem_town route_202',[['twinleaf_town_player_house_1f','verity_lakefront>lake_verity','sandgem_town_pokemon_research_lab','route_202|jubilife_city']],
+      [('twinleaf_town_player_house_1f','Your house'),('twinleaf_town_rival_house_1f','Barry’s house'),('verity_lakefront>lake_verity','Lake Verity entrance'),('sandgem_town_pokemon_research_lab','Rowan’s lab'),('route_202|jubilife_city','Jubilife City')],ab=no)
+    P('jub','Jubilife City and Route 203','jubilife_city route_203',[['jubilife_city|route_202','trainers_school','poketch_co_1f','oreburgh_gate_1f']],
+      [('jubilife_city|route_202','From Route 202'),('trainers_school','Trainers’ School'),('poketch_co_1f','Pokétch Company'),('jubilife_tv_1f','Jubilife TV'),('route_203>oreburgh_gate_1f','Oreburgh Gate')],ab=no)
+    P('gate','Oreburgh Gate 1F','oreburgh_gate_1f',[['route_203','oreburgh_city']],[('route_203','Route 203'),('oreburgh_city','Oreburgh City'),('oreburgh_gate_b1f','B1F (come back later)')],ab=no)
+    # badge 1
+    P('ore','Oreburgh City','oreburgh_city',[['oreburgh_gate_1f','oreburgh_mine_b1f#2','oreburgh_city_gym']],[('oreburgh_gate_1f','Oreburgh Gate'),('oreburgh_mine_b1f#2','Oreburgh Mine'),('oreburgh_city_gym','Gym'),('mining_museum','Mining Museum (fossils)'),('oreburgh_city|route_207','Route 207')],ab=no)
+    P('mine1','Oreburgh Mine B1F','oreburgh_mine_b1f',[['oreburgh_city#1','oreburgh_mine_b2f']],[('oreburgh_city#1','Oreburgh City'),('oreburgh_mine_b2f','B2F')],ab=no)
+    P('mine2','Oreburgh Mine B2F','oreburgh_mine_b2f',[['oreburgh_mine_b1f','roark']],[('oreburgh_mine_b1f','B1F'),('roark','Roark')],ab=no)
+    P('gym1','Oreburgh Gym','oreburgh_city_gym',[['oreburgh_city','roark']],[('oreburgh_city','Entrance'),('roark','Roark')],ab=no)
+    # badge 2
+    P('r204s','Route 204 (south)','route_204_south',[['route_204_south|jubilife_city','ravaged_path']],[('route_204_south|jubilife_city','Jubilife City'),('ravaged_path','Ravaged Path')],ab=no,)
+    P('ravaged','Ravaged Path','ravaged_path',[['route_204_south','route_204_north']],[('route_204_south','Route 204 (south)'),('route_204_north','Route 204 (north)')],ab=no)
+    P('flo','Floaroma Town and Valley Windworks','route_204_north floaroma_town route_205_south valley_windworks_outside',[['ravaged_path','floaroma_town>floaroma_meadow#2','valley_windworks_building'],['valley_windworks_building','eterna_forest']],
+      [('ravaged_path','Ravaged Path'),('floaroma_town>floaroma_meadow#0','Floaroma Meadow'),('valley_windworks_building','Valley Windworks'),('eterna_forest','Eterna Forest')],ab=no)
+    P('meadow','Floaroma Meadow','floaroma_meadow',[['floaroma_town#1','works_key']],[('floaroma_town#1','Floaroma Town'),('works_key','Works Key'),('floaroma_meadow_house','Honey seller’s house')],ab=no)
+    P('forest','Eterna Forest','eterna_forest',[['route_205_south','route_205_north']],[('route_205_south','Route 205 (south)'),('route_205_north','Route 205 (north)'),('old_chateau','Old Chateau (needs Cut)')],ab=no)
+    P('eterna','Route 205 (north) and Eterna City','route_205_north eterna_city',[['eterna_forest','eterna_city_gym','team_galactic_eterna_building_1f','route_206_cycling_road_north_gate']],[('eterna_forest','Eterna Forest'),('eterna_city_gym','Gym'),('team_galactic_eterna_building_1f','Galactic Building'),('cycle_shop','Cycle Shop'),('eterna_city_underground_man_house','Underground Man'),('route_206_cycling_road_north_gate','Cycling Road gate')],ab=no)
+    P('gym2','Eterna Gym','eterna_city_gym',[],[('eterna_city','Entrance'),('gardenia','Gardenia')],ab=no)
+    # badge 3
+    P('r206','Cycling Road and Route 207','route_206 route_207',[['route_206_cycling_road_north_gate','route_206_cycling_road_south_gate#2'],['route_206_cycling_road_south_gate','wayward_cave_1f#0'],['route_206_cycling_road_south_gate','+bike','mt_coronet_1f_south']],
+      [('route_206_cycling_road_north_gate','Eterna gate'),('route_206_cycling_road_south_gate','South gate'),('wayward_cave_1f#0','Wayward Cave hidden entrance'),('wayward_cave_1f#1','Wayward Cave main entrance'),('mt_coronet_1f_south','Mt. Coronet')],ab=no)
+    P('way1','Wayward Cave 1F','wayward_cave_1f',[['route_206#0','wayward_cave_b1f#0']],[('route_206#0','Hidden entrance'),('wayward_cave_b1f#0','Down to B1F'),('route_206#1','Main entrance')],ab=('bike',))
+    P('way2','Wayward Cave B1F (Gible)','wayward_cave_b1f',[],[('wayward_cave_1f#0','Up to 1F'),('wayward_cave_1f#1','Up to 1F')],ab=('bike',))
+    P('cor1','Mt. Coronet 1F (south)','mt_coronet_1f_south',[['route_207','route_208']],[('route_207','Route 207'),('route_208','Route 208')],ab=no)
+    P('heart','Route 208 and Hearthome City','route_208 hearthome_city',[['mt_coronet_1f_south','route_208_gate_to_hearthome_city'],['hearthome_city>route_208_gate_to_hearthome_city','hearthome_city_gym_entrance_room']],
+      [('mt_coronet_1f_south','Mt. Coronet'),('hearthome_city_gym_entrance_room','Gym'),('hearthome_city_northwest_house','Bebe (Eevee)'),('contest_hall_lobby','Contest Hall'),('hearthome_city>route_209_gate_to_hearthome_city','Route 209 gate')],ab=no)
+    # badge 4
+    P('sol','Route 209 to Route 210','route_209 solaceon_town route_210_south',[['route_209_gate_to_hearthome_city','solaceon_town_pokecenter_1f','solaceon_ruins_room_1'],['solaceon_ruins_room_1','route_210_south|route_215']],
+      [('route_209_gate_to_hearthome_city','Hearthome gate'),('route_209_lost_tower_1f','Lost Tower'),('pokemon_day_care','Day Care'),('solaceon_ruins_room_1','Solaceon Ruins'),('cafe','Café Cabin'),('route_210_south|route_215','Route 215')],ab=no)
+    P('ruins1','Solaceon Ruins, first room','solaceon_ruins_room_1',[['solaceon_town','solaceon_ruins_room_2']],[('solaceon_town','Entrance'),('solaceon_ruins_room_2','Stairs to HM05')],ab=no)
+    P('veil','Route 215 and Veilstone City','route_215 veilstone_city',[['route_215|route_210_south','route_215_gate_to_veilstone_city'],['veilstone_city>route_215_gate_to_veilstone_city','veilstone_city_gym'],['veilstone_city_gym','veilstone_city_galactic_warehouse']],
+      [('route_215|route_210_south','Route 210'),('veilstone_city_gym','Gym'),('veilstone_store_1f','Department Store'),('game_corner','Game Corner'),('veilstone_city_galactic_warehouse','Galactic Warehouse (HM02)'),('veilstone_city>route_214_gate_to_veilstone_city','Route 214 gate')],ab=no)
+    P('gym4','Veilstone Gym','veilstone_city_gym',[],[('veilstone_city','Entrance'),('maylene','Maylene')],ab=no)
+    P('ware','Galactic Warehouse','veilstone_city_galactic_warehouse',[['veilstone_city','hm02']],[('veilstone_city','Entrance'),('hm02','HM02 Fly')],ab=no)
+    # badge 5
+    P('r214','Route 214 and Valor Lakefront','route_214 valor_lakefront',[['route_214_gate_to_veilstone_city','valor_lakefront|route_213']],[('route_214_gate_to_veilstone_city','Veilstone gate'),('ruin_maniac_cave_short','Ruin Maniac Cave'),('valor_lakefront>lake_valor','Lake Valor'),('valor_lakefront|route_213','Route 213')],ab=no)
+    P('past','Route 213 and Pastoria City','route_213 pastoria_city',[['route_213|valor_lakefront','grand_lake_route_213_lobby#1'],['route_213>grand_lake_route_213_lobby#0','route_213_gate_to_pastoria_city'],['pastoria_city>route_213_gate_to_pastoria_city','pastoria_city_gym']],[('route_213|valor_lakefront','Valor Lakefront'),('grand_lake_route_213_lobby#1','Hotel lobby (walk through)'),('pastoria_city_gym','Gym'),('pastoria_city_observatory_gate_1f','Great Marsh gate'),('pastoria_city|route_212_south','Route 212')],ab=no)
+    P('gym5','Pastoria Gym','pastoria_city_gym',[],[('pastoria_city','Entrance'),('wake','Crasher Wake')],ab=no)
+    P('marsh','Great Marsh','great_marsh_1 great_marsh_2 great_marsh_3 great_marsh_4 great_marsh_5 great_marsh_6',[],[],seeds=('@80,120',),labels=True)
+    P('r212','Route 212','route_212_south route_212_north',[['route_212_south|pastoria_city','route_212_gate_to_hearthome_city']],[('route_212_south|pastoria_city','Pastoria City'),('pokemon_mansion','Pokémon Mansion'),('route_212_gate_to_hearthome_city','Hearthome gate')],ab=no)
+    # badge 6
+    P('cel','Route 210 (north) and Celestic Town','route_210_north celestic_town',[['route_210_north|route_210_south','celestic_town_cave']],[('route_210_north|route_210_south','Route 210 (south)'),('celestic_town_cave','Shrine (Cyrus, HM03)'),('celestic_town_north_house','Prof. Carolina')],ab=('bike',))
+    P('can','Route 218 and Canalave City','route_218 canalave_city',[['route_218_gate_to_jubilife_city','+surf','route_218_gate_to_canalave_city'],['canalave_city>route_218_gate_to_canalave_city','canalave_city_gym']],[('route_218_gate_to_jubilife_city','Jubilife gate'),('canalave_city_gym','Gym'),('canalave_library_1f','Library'),('canalave_city_harbor_inn','Harbor Inn')],ab=no)
+    P('gym6','Canalave Gym','canalave_city_gym',[],[('canalave_city','Entrance')],ab=no)
+    P('iron1','Iron Island','iron_island',[['riley','iron_island_1f']],[('riley','Riley (HM04)'),('iron_island_1f','Cave entrance')],ab=no)
+    P('iron2','Iron Island 1F','iron_island_1f',[['iron_island','iron_island_b1f_right_room']],[('iron_island','Outside'),('iron_island_b1f_right_room','To B1F (right)'),('iron_island_b1f_left_room','To B1F (left, items)')],ab=no)
+    P('iron3','Iron Island B1F (right)','iron_island_b1f_right_room',[['iron_island_1f','iron_island_b2f_left_room']],[('iron_island_1f','1F'),('iron_island_b2f_left_room','Lift to B2F (left)'),('iron_island_b2f_right_room','Lift to B2F (right, items)')],ab=no)
+    P('iron4','Iron Island B2F (left)','iron_island_b2f_left_room',[['iron_island_b1f_right_room','iron_island_b3f']],[('iron_island_b1f_right_room','B1F'),('iron_island_b3f','B3F and the way out')],ab=no)
+    # badge 7
+    P('valor','Lake Valor (drained)','lake_valor_drained',[['valor_lakefront','valor_cavern']],[('valor_lakefront','Valor Lakefront'),('valor_cavern','Valor Cavern (Saturn)')],ab=no)
+    P('verity','Lake Verity','lake_verity',[],[('verity_lakefront','Lakefront'),('verity_cavern','Verity Cavern')])
+    P('r211','Route 211 (west)','route_211_west',[['route_211_west|eterna_city','mt_coronet_1f_north_room_1']],[('route_211_west|eterna_city','Eterna City'),('mt_coronet_1f_north_room_1','Mt. Coronet')],ab=no)
+    P('corA','Mt. Coronet 1F (north), room 1','mt_coronet_1f_north_room_1',[['route_211_west','+surf','mt_coronet_b1f']],[('route_211_west','Route 211 (west)'),('mt_coronet_b1f','Down to B1F'),('route_211_east','Route 211 (east)')],ab=('bike','climb'))
+    P('corB','Mt. Coronet B1F','mt_coronet_b1f',[['mt_coronet_1f_north_room_1','+surf','+climb','mt_coronet_1f_north_room_2']],[('mt_coronet_1f_north_room_1','From room 1'),('mt_coronet_1f_north_room_2','To room 2')],ab=('bike',))
+    P('corC','Mt. Coronet 1F (north), room 2','mt_coronet_1f_north_room_2',[['mt_coronet_b1f','route_216']],[('mt_coronet_b1f','From B1F'),('route_216','Route 216')],ab=no)
+    P('snow','Route 216 to Snowpoint City','route_216 route_217 acuity_lakefront snowpoint_city',[['mt_coronet_1f_north_room_2','hm08','snowpoint_city_gym']],[('mt_coronet_1f_north_room_2','Mt. Coronet'),('route_216_house','Snowbound Lodge'),('route_217_west_house','Hiker’s cabin'),('hm08','HM08 Rock Climb'),('acuity_lakefront>lake_acuity','Lake Acuity'),('snowpoint_city_gym','Gym'),('snowpoint_temple_1f','Snowpoint Temple')],ab=no)
+    P('gym7','Snowpoint Gym','snowpoint_city_gym',[],[('snowpoint_city','Entrance'),('candice','Candice')],ab=no)
+    P('hq1','Galactic HQ 1F','galactic_hq_1f',[],[('veilstone_city#0','Entrance'),('veilstone_city#1','Entrance'),('veilstone_city#2','Entrance')],ab=no)
+    P('hq2','Galactic HQ 2F','galactic_hq_2f',[],[],ab=no)
+    P('hq3','Galactic HQ 3F','galactic_hq_3f',[],[],ab=no)
+    P('hq4','Galactic HQ 4F (Cyrus)','galactic_hq_4f',[],[('galactic_hq_3f','From 3F'),('galactic_hq_laboratory','Warp to the lab')],ab=no)
+    P('hqb','Galactic HQ B2F (Galactic Key)','galactic_hq_b2f',[],[('galactic_key','Galactic Key'),('galactic_hq_1f','To 1F'),('galactic_hq_b1f','To B1F')],ab=no)
+    P('c2','Mt. Coronet 2F','mt_coronet_2f',[],[('route_207','Route 207'),('mt_coronet_1f_south','1F'),('mt_coronet_3f#0','3F'),('mt_coronet_3f#1','3F')])
+    P('c3','Mt. Coronet 3F','mt_coronet_3f',[],[('mt_coronet_2f#0','2F'),('mt_coronet_2f#1','2F'),('mt_coronet_outside_south','Outside')])
+    P('cS','Mt. Coronet mountainside (south)','mt_coronet_outside_south',[],[('mt_coronet_3f','3F'),('mt_coronet_4f_rooms_1_and_2#0','4F'),('mt_coronet_4f_rooms_1_and_2#1','4F')])
+    P('c4','Mt. Coronet 4F, rooms 1 and 2','mt_coronet_4f_rooms_1_and_2',[],[('mt_coronet_outside_south#0','Mountainside'),('mt_coronet_outside_south#1','Mountainside'),('mt_coronet_outside_north','Upper mountainside'),('adamant_orb','Adamant Orb'),('lustrous_orb','Lustrous Orb')])
+    P('cN','Mt. Coronet mountainside (north)','mt_coronet_outside_north',[],[('mt_coronet_4f_rooms_1_and_2','4F rooms 1 and 2'),('mt_coronet_4f_room_3','4F room 3'),('mt_coronet_1f_tunnel_room','Tunnel')])
+    P('c43','Mt. Coronet 4F, room 3','mt_coronet_4f_room_3',[],[('mt_coronet_outside_north','Mountainside'),('mt_coronet_5f','5F')])
+    P('c5','Mt. Coronet 5F','mt_coronet_5f',[],[('mt_coronet_4f_room_3','4F'),('mt_coronet_6f','6F')])
+    P('c6','Mt. Coronet 6F','mt_coronet_6f',[],[('mt_coronet_5f','5F'),('spear_pillar','Spear Pillar')])
+    # badge 8
+    P('spring','Sendoff Spring','sendoff_spring',[],[('spring_path','Spring Path'),('turnback_cave_entrance','Turnback Cave')])
+    P('r222','Route 222 and Sunyshore City','route_222 sunyshore_city',[['route_222|valor_lakefront','route_222_gate_to_sunyshore_city'],['sunyshore_city>route_222_gate_to_sunyshore_city','sunyshore_city_gym_room_1']],[('route_222|valor_lakefront','Valor Lakefront'),('sunyshore_city_gym_room_1','Gym'),('vista_lighthouse','Vista Lighthouse'),('jasmine','Jasmine (HM07)'),('sunyshore_city|route_223','Route 223')],ab=no)
+    P('gym8a','Sunyshore Gym, room 1','sunyshore_city_gym_room_1',[],[('sunyshore_city','Entrance'),('sunyshore_city_gym_room_2','Room 2')],ab=no)
+    # league
+    P('r223','Route 223 to the Pokémon League','route_223 pokemon_league',[['@855,735','+surf','+fall','pokemon_league_south_pokecenter_1f','victory_road_1f'],['victory_road_1f#4','+surf','+fall','pokemon_league_north_pokecenter_1f']],[('@855,735','Sunyshore City'),('pokemon_league_south_pokecenter_1f','South Pokémon Center'),('victory_road_1f','Victory Road'),('pokemon_league_north_pokecenter_1f','The League')],ab=no)
+    P('vr1','Victory Road 1F','victory_road_1f',[],[('pokemon_league#0','Entrance'),('pokemon_league#1','Exit to the League'),('victory_road_2f#0','2F'),('victory_road_2f#1','2F'),('victory_road_2f#2','2F'),('victory_road_b1f#0','B1F'),('victory_road_b1f#1','B1F'),('victory_road_b1f#2','B1F'),('victory_road_1f_room_1','To Route 224 (postgame)')])
+    P('vr2','Victory Road 2F','victory_road_2f',[],[('victory_road_1f#0','1F'),('victory_road_1f#1','1F'),('victory_road_1f#2','1F')])
+    P('vrb','Victory Road B1F','victory_road_b1f',[],[('victory_road_1f#0','1F'),('victory_road_1f#1','1F'),('victory_road_1f#2','1F')])
+    # post
+    P('bz','Battle Zone','fight_area route_225 survival_area route_226 route_227 stark_mountain_outside route_228 route_229 resort_area',[['fight_area_pokecenter_1f','route_225_gate_to_fight_area#0'],['route_225>route_225_gate_to_fight_area','+climb','+surf','survival_area_pokecenter_1f','route_226>route_228_gate_to_route_226'],['route_228>route_228_gate_to_route_226','resort_area_pokecenter_1f']],
+      [('battle_frontier_gate_to_fight_area','Battle Frontier'),('survival_area_pokecenter_1f','Survival Area'),('battleground','Battleground'),('stark_mountain_room_1','Stark Mountain'),('route_228_gate_to_route_226','Route 226/228 gate'),('villa','Villa')])
+    P('st1','Stark Mountain, first room','stark_mountain_room_1',[],[('stark_mountain_outside','Outside'),('stark_mountain_room_2','Next room')])
+    P('st2','Stark Mountain, main cave','stark_mountain_room_2',[],[('stark_mountain_room_1','First room'),('stark_mountain_room_3','Heatran’s room')])
+    P('pal','Routes 219 to 221','route_219 route_220 route_221',[['route_219|sandgem_town','+surf','pal_park_lobby']],[('route_219|sandgem_town','Sandgem Town'),('pal_park_lobby','Pal Park')],ab=no)
+    return D,C.err

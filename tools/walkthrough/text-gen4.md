@@ -1,0 +1,265 @@
+# Before badge 1: Twinleaf Town to Oreburgh City
+Platinum's gym order differs from Diamond and Pearl: Fantina is the 3rd gym, not the 5th. Each badge also lets you use one HM outside battle.
+@ start
+1. **Twinleaf Town.** Leave your house and visit Barry next door. He runs off to Route 201; follow him out of the north exit.
+2. **Route 201 and Lake Verity.** Barry drags you west to the lake. On the way back you pick a Pokémon from Professor Rowan's briefcase:
+ - **Piplup** (Water) is the easiest start: it beats Roark and stays useful all game.
+ - **Turtwig** (Grass) also crushes the first gym and becomes a bulky Grass/Ground tank.
+ - **Chimchar** (Fire) has a harder first gym, but Fire types are rare in Sinnoh.
+3. **First Barry battle.** He has the starter that beats yours, at Lv. 5.
+4. **Sandgem Town.** Rowan's lab, just inside the west side of town, gives you the Pokédex. Then you're shown how to catch Pokémon on Route 202.
+5. **Route 202.** Runs north to Jubilife. **Shinx** and **Starly** are both worth using for the whole game; **Bidoof** learns many HMs.
+@ jub gate
+6. **Jubilife City.** Meet the assistant's friend at the Trainers' School. Find the three clowns, answer their questions, and swap the coupons for the **Pokétch** outside the Pokétch Company.
+7. **Route 203.** Barry waits at the west end (Starly Lv. 7 and his starter Lv. 9). Abra appears here and teleports away, so throw a ball at once.
+8. **Oreburgh Gate.** The hiker by the entrance gives you **HM06 Rock Smash**. Walk straight east to Oreburgh; the lower floor needs moves you don't have yet.
+**Level target for Roark:** starter at Lv. 14–15, plus one or two backups at Lv. 10+.
+!catch
+[Bulbapedia Part 1](B1) · [Part 2](B2) · [Serebii's Sinnoh map](https://serebii.net/pokearth/sinnoh)
+# Badge 1: Roark (Rock), Oreburgh City
+> leader_roark
+**Reward:** Coal Badge and TM76 Stealth Rock. Rock Smash now works outside battle.
+Roark isn't in his gym at first: find him at the bottom of the mine, then go back up.
+@ ore mine1 mine2 gym1
+1. **Oreburgh City.** You arrive on the west side. Heal, then walk to the south end of town for the mine.
+2. **Oreburgh Mine.** Take the slope down to B2F and walk around the pit to Roark. He shows you Rock Smash and leaves for the gym.
+3. **The gym.** The two trainers can be avoided on the raised path, but they're good experience.
+4. **After the badge.** Route 207 north of town is blocked by a muddy slope until you have the Bicycle. Go back west to Jubilife.
+### Gym strategy
+- Piplup or Turtwig: Bubble or Absorb sweeps the gym.
+- Chimchar: reach Lv. 14 for Monferno and Mach Punch, which is super effective on all three.
+- Cranidos has high Attack and its Headbutt can flinch, so heal early.
+!catch
+[Bulbapedia Part 2](B2) · [Part 3](B3)
+# Badge 2: Gardenia (Grass), Eterna City
+> leader_gardenia
+**Reward:** Forest Badge and TM86 Grass Knot. Cut now works outside battle.
+@ r204s ravaged
+1. **Jubilife City.** Two Galactic grunts are bothering Professor Rowan. Beat them in a double battle with his assistant. You also meet Looker, the international police officer who follows the story.
+2. **Route 204 and Ravaged Path.** Go north and into the cave. Smash the rocks on the short path to the east exit; the rest of the cave needs Surf.
+@ flo meadow
+3. **Floaroma Town and Meadow.** Go through the north side of town to the Meadow. Beat the two grunts and take the **Works Key**. The man there gives you Honey.
+4. **Valley Windworks.** East of town, over the bridge. Unlock the door, beat the grunts and then Commander **Mars** (Zubat 15, Purugly 17). From then on a Drifloon floats outside on Fridays.
+5. **Route 205.** Go north to Eterna Forest.
+@ forest eterna gym2
+6. **Eterna Forest.** Cheryl joins you and heals your team after every battle, so it's a great place to train. The map's route avoids the small trees that need Cut.
+7. **Eterna City.** The gym is in the south-east of town.
+### Gym strategy
+- You must beat every trainer before Gardenia will battle. They're spread around the big flower clock.
+- Flying moves are easy to get: Staravia's Wing Attack handles the whole team. Monferno's Fire moves also work.
+- Roserade is the threat: it's fast, can poison you and hits hard with Grass moves. Finish it quickly.
+**Level target:** Lv. 22–24.
+!catch
+[Bulbapedia Part 3](B3) · [Part 4](B4)
+# Badge 3: Fantina (Ghost), Hearthome City
+> leader_fantina
+**Reward:** Relic Badge and TM65 Shadow Claw. Defog now works outside battle.
+1. **HM01 Cut.** Cynthia gives it to you in Eterna when you head for the Galactic Building.
+2. **Team Galactic Eterna Building.** Cut the trees in front, climb to the 4th floor and beat Commander **Jupiter** (Zubat 21, Skuntank 23). This frees the bike shop's manager.
+3. **Bicycle.** The manager gives you a free one at the Cycle Shop. Press B to change gears.
+4. **Before you leave Eterna:** get the **Explorer Kit** from the Underground Man, next to the Pokémon Center, and accept Cynthia's **Togepi Egg** (keep a party slot free). With Cut you can also reach the **Old Chateau** in Eterna Forest; at night the TV there hides **Rotom** (Lv. 20).
+@ r206 cor1
+5. **Route 206, Cycling Road.** Leave by Eterna's south gate and ride down. You need the Bicycle to enter.
+6. **Side trip: Wayward Cave.** From the south gate, walk back north *under* the bridge. The hidden entrance is directly below the road; the visible entrance on the east side leads to a different part of the cave.
+@ way1 way2
+7. **Route 207.** From the south gate, go east. Your assistant friend gives you the **Vs. Seeker** and a Pokétch app here.
+8. **Mt. Coronet.** Walk straight through the bottom floor. Cyrus speaks to you on the way.
+@ heart
+9. **Route 208 and Hearthome City.** Bebe, north-west in town, gives you a free **Eevee** (Lv. 20). Keep a party slot free.
+### Gym strategy
+- The gym is pitch dark. In each room find the one **blue** floor tile, remember its mark, and go through the **red** door with the same mark. A wrong door sends you back to the start. Trainers only battle if you light each other up.
+- Normal and Fighting moves do nothing to Ghosts. Luxio's Bite is the easy answer.
+- Haunter has Levitate, so Ground moves miss it. It's fragile: hit it with anything Dark, Ghost or Psychic.
+- Mismagius is fast and can confuse you. Carry a Persim Berry or switch out.
+**Level target:** Lv. 26–28.
+!catch
+[Bulbapedia Part 5](B5) · [Part 6](B6)
+# Badge 4: Maylene (Fighting), Veilstone City
+> leader_maylene
+**Reward:** Cobble Badge and TM60 Drain Punch. Fly now works outside battle.
+@ sol ruins1
+1. **Barry** battles you as you leave Hearthome to the east (starter at Lv. 27, three more at Lv. 23–25).
+2. **Route 209.** A fisherman near the start gives you the **Good Rod**. The **Lost Tower** beside the route is optional.
+3. **Solaceon Town.** The **Day Care** is here. In the Solaceon Ruins, east of town, take the stairs from the first room: **HM05 Defog** is in the very next room, so you don't need the whole maze.
+4. **Route 210 (south).** Go north through the very tall grass. A group of Psyduck blocks the way further north, so turn east.
+@ veil gym4
+5. **Route 215.** It always rains here: Water moves are stronger and Fire moves weaker.
+6. **Veilstone City.** Stock up at the Department Store. The gym is on the west side.
+### Gym strategy
+- Hit the punching bags hard enough to slide along their rails and clear a path.
+- Ghosts are immune to Fighting moves, so Haunter or Drifblim is excellent. Flying works on the first two; Psychic only on Machoke.
+- Lucario is the ace. Use Fire, Ground or Fighting; Flying and Psychic do only normal damage to it.
+### After the gym
+@ ware
+- Your assistant friend asks for help outside the Galactic Warehouse. Win the double battle, then follow Looker inside for **HM02 Fly**.
+**Level target:** Lv. 32–34.
+!catch
+[Bulbapedia Part 6](B6) · [Part 7](B7) · [Part 8](B8)
+# Badge 5: Crasher Wake (Water), Pastoria City
+> leader_wake
+**Reward:** Fen Badge and TM55 Brine. Surf now works outside battle, once you have the HM.
+@ r214 past gym5
+1. **Route 214.** Go south from Veilstone. The Ruin Maniac Cave on the west side is optional.
+2. **Valor Lakefront.** The way to Lake Valor is blocked for now. Carry on south to the beach.
+3. **Route 213.** Walk in through the back door of the hotel lobby and out of the front to get past the cliff, then go west to Pastoria.
+4. **Pastoria City.** Barry battles you near the gym (starter at Lv. 36).
+### Gym strategy
+- Colored buttons raise and lower the water. Change the level to open each bridge.
+- **Bring Grass and Electric.** Electric does nothing to Quagsire, while Grass hits it for 4x. Luxio plus Roserade or Grotle covers everything.
+- Gyarados lowers your Attack with Intimidate, so use special attackers.
+- Floatzel is fast and hits hard at Lv. 37. Don't give it free turns.
+### After the gym
+@ marsh r212
+1. **Follow the grunt.** He runs from the Great Marsh gate to Route 213 and on to Valor Lakefront. Catch up with him there, and Cynthia gives you the **SecretPotion**.
+2. **Route 210.** Use the SecretPotion on the Psyduck north of Solaceon. Cynthia then gives you the **Old Charm** for her grandmother in Celestic Town.
+3. **Optional:** the Great Marsh (Pastoria's Safari Zone), and Route 212 past the Pokémon Mansion to Hearthome.
+**Level target:** Lv. 36–38.
+!catch
+[Bulbapedia Part 9](B9) · [Part 10](B10)
+# Badge 6: Byron (Steel), Canalave City
+> leader_byron
+**Reward:** Mine Badge and TM91 Flash Cannon. Strength now works outside battle.
+@ cel
+1. **Route 210 (north).** Use Defog to see in the thick fog. The bike slopes and narrow bridges lead west to Celestic.
+2. **Celestic Town.** Give the Old Charm to the elder and beat the grunt by the shrine. Inside, Team Galactic's boss **Cyrus** battles you for the first time (Sneasel 34, Golbat 34, Murkrow 36). The elder then gives you **HM03 Surf**.
+@ can gym6
+3. **Fly to Jubilife** and leave by the west gate (the fisherman there gives the Old Rod). Surf across Route 218 to Canalave.
+4. **Canalave City.** Barry stops you on the drawbridge (Lv. 35–38). The gym is on the west bank.
+### Gym strategy
+- Ride the lifts between floors to reach Byron at the top.
+- **Ground is king:** Magneton and Bastiodon are 4x weak to it. Bastiodon is also 4x weak to Fighting.
+- Bastiodon's Defense is huge, so use special moves (Surf, Earth Power) or a strong Fighting move.
+### After the gym: Iron Island
+Barry won't let you into the library until you have **HM04 Strength**. Take the boat from Canalave's harbor: **Riley** gives it to you on the island, right outside the cave.
+@ iron1 iron2 iron3 iron4
+- Going inside is optional but worth it. Riley teams up with you on B2F, and after the double battle against two grunts he gives you a **Riolu Egg**.
+- From 1F take the right-hand stairs, then the lift to the left half of B2F. The exit at the bottom brings you back to the boat.
+**Level target:** Lv. 40–42.
+!catch
+[Bulbapedia Part 11](B11) · [Part 12](B12) · [Part 13](B13)
+# Badge 7: Candice (Ice), Snowpoint City
+> leader_candice
+**Reward:** Icicle Badge and TM72 Avalanche. Rock Climb now works outside battle.
+@ valor verity
+1. **Canalave Library.** The meeting on the 3rd floor ends with an explosion: Team Galactic is attacking the three lakes.
+2. **Lake Valor.** Fly to Veilstone or Pastoria. The lake is drained; beat **Saturn** in the cave (Golbat 38, Bronzor 38, Toxicroak 40).
+3. **Lake Verity.** Fly to Twinleaf and beat **Mars** (Golbat 38, Bronzor 38, Purugly 40).
+@ r211 corA corB corC
+4. **Mt. Coronet to Route 216.** Go east from Eterna along Route 211. In the first room go down to B1F, follow the west side north, and come up in the small room by the exit. You'll need Rock Smash and Strength on the way.
+@ snow gym7
+5. **Routes 216 and 217.** Deep snow slows you down. The lodge on Route 216 lets you rest. On Route 217, **HM08 Rock Climb** lies in the snow just outside the hiker's cabin.
+6. **Acuity Lakefront.** Go east to Snowpoint City. The lake itself needs Rock Climb.
+### Gym strategy
+- The floor is ice. Slide from high up so you have enough speed to break the big snowballs.
+- **Fire and Fighting are best.** Infernape handles almost everything; Froslass is immune to Fighting.
+- Abomasnow brings hail, which hurts everyone except Ice types. Knock it out early with a Fire move (4x).
+**Level target:** Lv. 44–46.
+!catch
+[Bulbapedia Part 13](B13) · [Part 14](B14) · [Part 15](B15)
+# Team Galactic's endgame
+@ hqb hq1 hq2 hq3 hq4
+1. **Lake Acuity.** Use Rock Climb to reach it. Jupiter has already beaten Barry and leaves.
+2. **Galactic Warehouse.** Back in Veilstone, a grunt outside HQ drops the **Storage Key**. Go down through the warehouse to B2F and pick up the **Galactic Key**.
+3. **Galactic HQ.** Use the front door. The Galactic Key opens the locked doors, and warp panels link the rooms. Look for the bed on 2F to heal.
+4. **Cyrus** on 4F (Sneasel 44, Crobat 44, Honchkrow 46) hands you the **Master Ball**. Take the warp ahead, beat **Saturn** (Golbat 42, Bronzor 42, Toxicroak 44) and free the three lake Pokémon.
+### Climb Mt. Coronet
+Start from Route 207's upper entrance. You need Surf, Strength, Rock Smash and Rock Climb, and Defog helps in the fog.
+@ c2 c3 cS c4 cN c43 c5 c6
+5. **Spear Pillar.** Beat two grunts, then team up with Barry against **Mars** and **Jupiter** (both around Lv. 44–46).
+6. **Distortion World.** Cyrus is dragged in and Cynthia goes with you. Follow her down, ride the platforms and push the three boulders into their holes.
+7. **Final Cyrus battle:** Houndoom 45, Honchkrow 47, Crobat 46, Gyarados 46, Weavile 48. Bring a Fighting move for Weavile (4x) and an Electric type for Honchkrow, Crobat and Gyarados.
+8. **Giratina (Origin Forme, Lv. 47).** **Save first.** Dusk Balls work well. If you knock it out, it returns in Turnback Cave after the League.
+**Level target:** Lv. 48+.
+!catch
+[Bulbapedia Part 15](B15) · [Part 16](B16) · [Part 17](B17), which shows the Distortion World's layout
+# Badge 8: Volkner (Electric), Sunyshore City
+> leader_volkner
+**Reward:** Beacon Badge and TM57 Charge Beam. Waterfall now works outside battle.
+@ spring r222 gym8a
+1. **Sendoff Spring.** You come out here. Cynthia asks you to report to Professor Rowan in Sandgem. The way out is Spring Path, onto Route 214.
+2. **Optional: the three lakes.** Uxie (Lake Acuity) and Azelf (Lake Valor) wait in their caves at Lv. 50. Mesprit (Lake Verity) flees and starts roaming.
+3. **Route 222.** Start from Valor Lakefront and go east along the beach to Sunyshore.
+4. **Sunyshore City.** Flint is waiting outside the gym. **Volkner is at the top of the Vista Lighthouse**: talk to him there and he returns to the gym.
+### Gym strategy
+- Buttons turn the big gears you walk on. Line them up to cross each room.
+- **Ground types are immune to Electric** and hit all four super effectively.
+- Raichu, Luxray and Electivire carry other moves for Ground types, so bring more than one answer.
+- Jolteon is very fast. Lead with your sturdiest Pokémon.
+### After the gym
+- **Jasmine**, on the beach in the north of town, gives you **HM07 Waterfall**. You need it to reach the League.
+**Level target:** Lv. 50–52.
+!catch
+[Bulbapedia Part 18](B18) · [Part 19](B19)
+# Elite Four and Champion Cynthia
+Aim for **Lv. 58–62**. You fight all five battles in a row with no Pokémon Center in between.
+@ r223
+1. **Route 223.** Surf north from Sunyshore's beach. Climb the waterfall to the southern Pokémon Center.
+2. **Victory Road.** You need Surf, Waterfall, Strength, Rock Smash and Rock Climb. The blocked part on the east leads to Route 224 after the League.
+@ vr1 vr2 vrb
+3. **Pokémon League.** Climb one more waterfall to the main building. Barry battles you inside the League's Pokémon Center (Lv. 47–51).
+4. **Prepare.** Buy Full Restores, Revives and Full Heals, and save. Once you enter, you can't leave until you win or lose.
+### Elite Four 1: Aaron (Bug)
+> elite_four_aaron
+- Fire and Flying handle most of his team.
+- Drapion is only weak to Ground. Save Garchomp or an Earthquake user for it.
+### Elite Four 2: Bertha (Ground)
+> elite_four_bertha
+- Water and Grass sweep. Ice Beam beats Gliscor (4x).
+- Rhyperior's Solid Rock softens super-effective hits, so expect it to survive one.
+### Elite Four 3: Flint (Fire)
+> elite_four_flint
+- Water and Ground win. Keep Grass, Bug, Ice and Steel types out.
+### Elite Four 4: Lucian (Psychic)
+> elite_four_lucian
+- Dark and Ghost moves handle most of the team. Use a Fire move on Bronzong.
+- Gallade resists Dark. Use Flying or Ghost on it.
+### Champion: Cynthia
+> champion_cynthia
+- **Spiritomb** leads and has no weaknesses in this game. Just use your strongest attacks.
+- **Garchomp** is the real threat: fast and strong. Keep an Ice Beam or Ice Fang user healthy for it.
+- **Milotic** is bulky and its Mirror Coat sends special hits back at double strength. Use physical Electric or Grass moves if you can.
+- **Togekiss** can flinch you again and again with Air Slash. Electric, Ice or Rock brings it down.
+- **Lucario** hits hard both ways. Use Fire or Ground.
+### Team checklist
+[] An Ice move for Garchomp and Gliscor
+[] A Ground move for Drapion
+[] A Water type for Flint and Bertha
+[] A Dark or Ghost type for Lucian
+[] A Fire move for Scizor, Bronzong and Lucario
+[] 10+ Full Restores or Hyper Potions, and 5+ Revives
+!catch
+[Bulbapedia Part 19](B19) · [Part 20](B20)
+# Postgame
+### 1. National Pokédex
+@ pal
+1. **See all 210 Sinnoh Pokémon.** Seeing is enough; you don't have to catch them.
+2. **Sandgem Town.** Show Rowan at his lab. Professor Oak arrives and upgrades your Pokédex to **National Mode** on the spot. Rowan also gives you the Poké Radar.
+3. **Pal Park.** Surf south from Sandgem along Routes 219 to 221. It imports Pokémon from the GBA games if your DS has a GBA slot.
+4. **Trophy Garden** (behind the Pokémon Mansion, Route 212). Talk to Mr. Backlot daily for a rare Pokémon in his garden.
+### 2. Battle Zone
+@ bz
+1. **Snowpoint City harbor.** Take the ship to the **Fight Area**. You team up with Barry against Flint and Volkner. The **Battle Frontier** is east of town.
+2. **Route 225 to the Survival Area.** You need Rock Climb and Surf along the way. Wild Pokémon are in the 50s.
+3. **Stark Mountain**, north along Route 227. Beat **Mars** and **Jupiter** in the first room (Lv. 58–60), then team up with Buck in the main cave to reach **Charon**.
+@ st1 st2
+4. **Battleground** in the Survival Area: rematches with Gym Leaders and partners. Talk to Buck here to make **Heatran** (Lv. 50) appear at the end of Stark Mountain.
+5. **Elite Four rematches** open up too: their teams are in the 60s and 70s, and Cynthia's Garchomp is Lv. 78.
+6. **Resort Area**, south along Routes 228 and 229, where you get a villa.
+### 3. Legendary Pokémon
+| Pokémon | Where | What you need
+| Uxie, Azelf | Lake Acuity, Lake Valor | Any time after the Distortion World; Lv. 50
+| Mesprit | Roams Sinnoh | Visit Lake Verity first, then track it with the Marking Map
+| Giratina | Turnback Cave, from Sendoff Spring | Only if you didn't catch it before. Find three pillars within 30 rooms; Lv. 47
+| Dialga, Palkia | Spear Pillar | Beat the League, get the Adamant and Lustrous Orbs (Mt. Coronet 4F, map above), and hear Professor Carolina's story in Celestic Town; Lv. 70
+| Cresselia | Fullmoon Island, then roams | Help the sailor's son in Canalave
+| Heatran | Stark Mountain | After Charon's arrest and talking to Buck; Lv. 50
+| Regigigas | Snowpoint Temple | Regirock, Regice and Registeel in your party; Lv. 1, so hit it gently
+| Rotom | Old Chateau | The TV at night, any time after you get Cut; Lv. 20
+| Spiritomb | Route 209 | Odd Keystone in the Hallowed Tower plus 32 Underground greetings; Lv. 25
+**Catching tips:** save before every legendary. Leave it at 1 HP with False Swipe, put it to sleep or paralyze it, and throw Dusk Balls at night or in caves.
+### 4. Other goals
+[] Win the Silver and Gold prints at each Battle Frontier facility
+[] Beat every Gym Leader rematch at the Battleground
+[] Explore Route 224, through the back of Victory Road
+!catch
+[Bulbapedia Part 21](B21) · [Part 24](B24) · [Part 25](B25) · [Part 26](B26)

@@ -158,12 +158,13 @@
   });
 
   function go(gen, view) {
-    location.hash = "gen" + gen + (view === "tracker" ? "/tracker" : "");
+    location.hash = "gen" + gen + (view === "guide" ? "" : "/" + view);
   }
   function fromHash() {
-    var m = /gen(\d+)(\/tracker)?/.exec(location.hash);
+    var m = /gen(\d+)(?:\/(tracker|walkthrough))?/.exec(location.hash);
     var g = m && DEX[m[1]] ? m[1] : (state.gen || GENS[0]);
-    var v = m && m[2] ? "tracker" : "guide";
+    var v = m && m[2] || "guide";
+    if (v === "walkthrough" && !Walkthrough.has(g)) v = "guide";
     var genChanged = g !== state.gen || !$("guide").innerHTML;
     // Guide and Tracker each keep their own scroll position (per gen), saved across reloads.
     if (booted) rememberScroll();
@@ -174,10 +175,15 @@
     document.title = DEX[g].label + " " + DEX[g].region + " — Living Dex Guide";
     $("tab-guide").setAttribute("aria-selected", v === "guide");
     $("tab-tracker").setAttribute("aria-selected", v === "tracker");
+    $("tab-walkthrough").setAttribute("aria-selected", v === "walkthrough");
+    $("tab-walkthrough").hidden = !Walkthrough.has(g);
+    $("view-walkthrough").hidden = v !== "walkthrough";
+    $("boxes-sec").hidden = v === "walkthrough";
     $("view-guide").hidden = v !== "guide";
     $("view-tracker").hidden = v !== "tracker";
-    if (genChanged) { renderGuide(); fillCarts(); renderBoxes(); }
+    if (genChanged) { walkGen = null; $("walk").innerHTML = ""; renderGuide(); fillCarts(); renderBoxes(); }
     renderTracker();
+    if (v === "walkthrough") renderWalk();
     if (genChanged || viewChanged || !booted) {
       if (!restoreScroll(g + "/" + v)) {
         // first visit: start at the top of this view, below the boxes, if already scrolled past them
@@ -200,7 +206,7 @@
   })();
   function headerBottom() { var t = document.querySelector(".top"); return t ? Math.max(0, t.getBoundingClientRect().bottom) : 0; }
   function anchorEls(view) {
-    return view === "tracker" ? $("rows").querySelectorAll("tr") : $("guide").children;
+    return view === "tracker" ? $("rows").querySelectorAll("tr") : $(view === "walkthrough" ? "walk" : "guide").children;
   }
   function anchorKey(view, el, i) {
     if (view === "tracker") { var c = el.querySelector("input[data-id]"); return c ? "r:" + c.dataset.id : null; }
@@ -269,6 +275,37 @@
     buildSteps(el, d);
     buildTime(el, d);
   }
+  // ---------- walkthrough (walkthrough.js draws it; the text and maps load on first visit) ----------
+  var walkGen = null;
+  function renderWalk() {
+    var g = state.gen, root = $("walk");
+    if (walkGen === g) return;
+    walkGen = g;
+    root.innerHTML = '<p class="muted">Loading the walkthrough…</p>';
+    Walkthrough.load(g, function (w) {
+      if (state.gen !== g || walkGen !== g) return;
+      if (!w) { walkGen = null; root.innerHTML = "<p>The walkthrough couldn't load. Check your connection and reload the page.</p>"; return; }
+      Walkthrough.build(root, w);
+      linkNames(root, DEX[g]);
+      // Catch reminders: <li data-mon="Species" data-form="west sea"> gets the guide's tickable sprite.
+      root.querySelectorAll("li[data-mon]").forEach(function (li) {
+        var n = li.dataset.mon, f = li.dataset.form, groups = {};
+        groups[n] = DEX[g].rows.filter(function (r) {
+          return (r[1] === n || baseName(r[3]) === n || baseName(r[3]).slice(-n.length - 1) === " " + n) && (!f || r[2].toLowerCase().indexOf(f) >= 0);
+        });
+        if (groups[n].length) addGuideSprites(li, groups);
+      });
+      refreshMarks();
+      if (state.view === "walkthrough") restoreScroll(g + "/walkthrough");
+    });
+  }
+  // Contents links scroll in place, so the #gen address stays intact.
+  $("walk").addEventListener("click", function (e) {
+    var a = e.target.closest("a[data-to]"); if (!a) return;
+    e.preventDefault();
+    var t = document.getElementById(a.dataset.to);
+    if (t) { userScrolled = true; window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - headerBottom() - 8); }
+  });
   // Turn Pokémon names in the guide text into Bulbapedia links (first mention per section).
   function linkNames(root, d) {
     var names = {};
@@ -282,7 +319,7 @@
       acceptNode: function (n) {
         var p = n.parentNode;
         while (p && p !== root) {
-          if (p.tagName === "A" || p.tagName === "H2" || p.tagName === "TH") return NodeFilter.FILTER_REJECT;
+          if (p.tagName === "A" || p.tagName === "H2" || p.tagName === "TH" || p.tagName === "FIGURE") return NodeFilter.FILTER_REJECT;
           p = p.parentNode;
         }
         return NodeFilter.FILTER_ACCEPT;

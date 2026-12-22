@@ -1,0 +1,246 @@
+"""Tile-map builder shared by both games. Reads the decompilations' map data and turns it into small schematic panels."""
+import json,struct,glob,os,re,heapq,csv,functools
+P=os.environ.get('POKEPLATINUM','../pokeplatinum').rstrip('/')+'/'; B=os.environ.get('POKEBW2','../pokebw2').rstrip('/')+'/'
+ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')
+# classes: # blocked, . path, g tall grass, d dark/very tall grass, w water, s sand, n snow, m mud, i ice, b bridge, D door,
+# v^<> ledge, F waterfall, C rock climb, S bike slope, B building, ' ' nothing
+def title(s): return ' '.join(w if re.match(r'^(TM|HM)\d+$',w) else w.capitalize() for w in s.lower().replace('_',' ').upper().split())
+def words(s):
+    s=re.sub(r'(?<=[a-z])(?=[A-Z0-9])|(?<=[0-9])(?=[A-Z][a-z])',' ',s); s=re.sub(r'\s*_\s*',' ',s)
+    s=re.sub(r'^X(?=[A-Z][a-z])','X ',s); s=re.sub(r'\b(TM|HM) (\d+)',r'\1\2',s)
+    return s.replace('Poke Ball','Poké Ball').replace('Parlyz Heal','Paralyze Heal').replace('X Sp Atk','X Sp. Atk').replace('Guard Spec','Guard Spec.').strip()
+def species(s):
+    n=title(s.replace('SPECIES_','')); return {'Mr Mime':'Mr. Mime','Mime Jr':'Mime Jr.','Porygon Z':'Porygon-Z','Porygon2':'Porygon2','Farfetchd':"Farfetch'd",'Nidoran F':'Nidoran♀','Nidoran M':'Nidoran♂','Ho Oh':'Ho-Oh'}.get(n,n)
+class Space:
+    def __init__(s,W,H): s.W=W; s.H=H; s.g=[[' ']*W for _ in range(H)]; s.zone=[[None]*W for _ in range(H)]; s.wall={}
+class Game:
+    def party(s,t): return ', '.join(f"{species(p['species'])} {p['level']}" for p in t['party'])
+class Plat(Game):
+    key='plat'
+    def __init__(s):
+        s.G={g['id']:g for g in json.load(open(P+'res/field/maps/groups.json'))}
+        s.beh=[m.group(1) for m in (re.match(r'\s+TILE_BEHAVIOR_(\w+)',l) for l in open(P+'include/constants/field/map_tile_behaviors.h')) if m]
+        s.pord=[l.strip() for l in open(P+'res/field/props/models/map_prop_models.order') if l.strip()]
+    @functools.lru_cache(None)
+    def hdr(s,z): return json.load(open(P+f'res/field/maps/{z}/header.json'))
+    def space_id(s,z): return s.hdr(z)['mapGroup']
+    @functools.lru_cache(None)
+    def bbox(s,i):
+        n=s.pord[i]; b=open(P+'res/field/props/models/'+(n if n.endswith('nsbmd') else n+'.nsbmd'),'rb').read()
+        f=lambda o: struct.unpack('<h',b[o:o+2])[0]/4096
+        m=struct.unpack('<I',b[16:20])[0]; d=m+8; e=d+struct.unpack('<H',b[d+6:d+8])[0]; ofn=struct.unpack('<H',b[e+2:e+4])[0]
+        mo=struct.unpack('<I',b[e+4:e+8])[0]; nm=b[e+ofn:e+ofn+16].rstrip(b'\0').decode('latin1'); I=m+mo+20
+        bs=struct.unpack('<i',b[I+36:I+40])[0]/4096/16
+        return nm,[f(I+24+2*k)*bs for k in range(6)]
+    def cls(s,v):
+        c=v>>15; b=s.beh[v&255]
+        if b=='DOOR': return 'D'
+        if b in('JUMP_SOUTH','JUMP_NORTH','JUMP_EAST','JUMP_WEST'): return {'JUMP_SOUTH':'v','JUMP_NORTH':'^','JUMP_EAST':'>','JUMP_WEST':'<'}[b]
+        if 'WATERFALL' in b: return 'F'
+        if b.startswith('ROCK_CLIMB'): return 'C'
+        if b.startswith('BIKE_SLOPE') or b.startswith('BIKE_RAMP'): return 'S'
+        if b.startswith('WARP_ENTRANCE'): return '.'
+        if c: return '#'
+        if b in('WATER_SEA','WATER_RIVER'): return 'w'
+        if 'BRIDGE' in b: return 'b'
+        if b=='VERY_TALL_GRASS': return 'd'
+        if 'TALL_GRASS' in b or 'WITH_GRASS' in b: return 'g'
+        if b.startswith('SNOW'): return 'n'
+        if b.startswith('SAND'): return 's'
+        if b.startswith('MUD'): return 'm'
+        if b=='ICE': return 'i'
+        return '.'
+    @functools.lru_cache(None)
+    def space(s,gid):
+        g=s.G[gid]; H=len(g['maps']); W=len(g['maps'][0]); S=Space(W*32,H*32)
+        for my in range(H):
+            for mx in range(W):
+                n=g['maps'][my][mx]
+                if n=='MAP_NONE': continue
+                zn=(g['headers'][my][mx][11:].lower() if g.get('headers') and isinstance(g['headers'][0],list) else None)
+                b=open(P+'res/field/mapmodels/data/map_data_'+n[4:]+'.bin','rb').read(); ts,ps=struct.unpack('<2I',b[:8])
+                for i,v in enumerate(struct.unpack('<1024H',b[16:16+2048])):
+                    y,x=my*32+i//32,mx*32+i%32; S.g[y][x]=s.cls(v); S.zone[y][x]=zn
+                    bn=s.beh[v&255]
+                    if bn.startswith('BLOCK_'): S.wall[(x,y)]=''.join(q for q,k in (('E','EAST'),('W','WEST'),('N','NORTH'),('S','SOUTH')) if k in bn)
+                pb=b[16+ts:16+ts+ps]
+                for i in range(0,len(pb)-47,48):
+                    v=struct.unpack('<12i',pb[i:i+48])
+                    nm,bb=s.bbox(v[0]); cx,cz=v[1]/65536+16,v[3]/65536+16; sx,sy,sz=[q/4096 for q in v[7:10]]
+                    if bb[4]*sy<2.2 or bb[3]*sx<2.5 or bb[5]*sz<1.5 or re.search(r'tree|bridge|hasi|hashi|yama|iwa|taki|dan|ship|kawa|saku|eff',nm): continue
+                    for y in range(round(cz+bb[2]*sz-.2),round(cz+(bb[2]+bb[5])*sz+.2)):
+                        for x in range(round(cx+bb[0]*sx-.2),round(cx+(bb[0]+bb[3])*sx+.2)):
+                            if 0<=x<32 and 0<=y<32 and S.g[my*32+y][mx*32+x]=='#': S.g[my*32+y][mx*32+x]='B'
+        return S
+    @functools.lru_cache(None)
+    def ev(s,z):
+        try: return json.load(open(P+f'res/field/maps/{z}/events.json'))
+        except FileNotFoundError: return {}
+    def warps(s,z): return [(w['dest_header_id'][11:].lower(),w['x'],w['z'],1,1) for w in s.ev(z).get('warp_events',[])]
+    def marks(s,z):
+        out=[]; e=s.ev(z); seen=set()
+        for o in e.get('object_events',[]):
+            g=o['graphics_id'][14:]; sc=str(o.get('script','')); x,y=o['x'],o['z']; o.setdefault('id','')
+            if sc.startswith('VisibleItems_') or o['id'].startswith('LOCALID_ITEM_'):
+                nm=words(sc.split('_')[-1]) if sc.startswith('VisibleItems_') else words(title(o['id'][13:]))
+                out.append(('i',x,y,nm))
+            elif o.get('trainer_type','TRAINER_TYPE_NONE')!='TRAINER_TYPE_NONE':
+                t=o['id'].replace('LOCALID_','').lower(); out.append(('t',x,y,s.trainer(t)))
+            elif g in('ROCK_SMASH','CUT_TREE','STRENGTH_BOULDER'): out.append(({'ROCK_SMASH':'r','CUT_TREE':'c','STRENGTH_BOULDER':'o'}[g],x,y,''))
+        for b in e.get('bg_events',[]):
+            if 'hidden_item' in b:
+                f=b['hidden_item'].replace('FLAG_OBTAINED_HIDDEN_','').lower(); z2=z
+                f=re.sub('^'+re.escape(z2)+'_','',f)
+                for k in sorted(s.zones(),key=len,reverse=True):
+                    if f.startswith(k+'_'): f=f[len(k)+1:]; break
+                out.append(('h',b['x'],b['z'],words(title(re.sub(r'_\d$','',f)))))
+        return out
+    @functools.lru_cache(None)
+    def zones(s): return [os.path.basename(os.path.dirname(p)) for p in glob.glob(P+'res/field/maps/*/header.json')]
+    def trainer(s,t):
+        t=re.sub(r'^tr(ainer)?_','',t); p=P+f'res/trainers/data/{t}.json'
+        cl=words(title(re.sub(r'_[mf](?=_)','',t)))
+        if not os.path.exists(p): 
+            c=glob.glob(P+f'res/trainers/data/{t}*.json') or glob.glob(P+'res/trainers/data/'+re.sub(r'_(m|f|male|female)(?=_)','*',t)+'.json')
+            if not c: return cl
+            p=c[0]
+        return cl+': '+s.party(json.load(open(p)))
+class BW2(Game):
+    key='bw2'
+    def __init__(s):
+        s.pb={}
+        for i in('exterior','interior'):
+            for f in glob.glob(B+f'res/field/props/{i}/models/*/*/data.json'):
+                s.pb.setdefault(json.load(open(f))['res_id'],f.replace('data.json','model.glb'))
+    @functools.lru_cache(None)
+    def zn(s,z): return json.load(open(B+f'res/field/zones/{z}.json'))
+    def space_id(s,z): return s.zn(z)['matrix']
+    @functools.lru_cache(None)
+    def bbox(s,i):
+        p=s.pb.get(i)
+        if not p: return '',None
+        b=open(p,'rb').read(); n=struct.unpack('<I',b[12:16])[0]; j=json.loads(b[20:20+n]); lo=[1e9]*3;hi=[-1e9]*3
+        sc=next((q['scale'] for q in j['nodes'] if q.get('scale')),[1,1,1])
+        for m in j['meshes']:
+            for q in m['primitives']:
+                a=j['accessors'][q['attributes']['POSITION']]
+                if 'min' in a:
+                    for k in range(3): lo[k]=min(lo[k],a['min'][k]*sc[k]);hi[k]=max(hi[k],a['max'][k]*sc[k])
+        return p.split('/')[-2],(lo,hi)
+    def cls(s,v):
+        f=v>>16;k=v&0xffff
+        if k in(0x72,0x73,0x74,0x75): return {0x72:'>',0x73:'<',0x74:'^',0x75:'v'}[k]
+        if k==0x40: return 'F'
+        if f&1: return '#'
+        if k in(0x3d,0x3e,0x3f,0x42,0x43,0x94,0x95,0x96,0x97): return 'w'
+        if k in(4,5,0x21): return 'g'
+        if k in(6,7,8,9,0x22): return 'd'
+        if k in(0xb,0xc,0x19,0x23): return 's'
+        if k==0x20: return 'b'
+        if k in(0xe,0xf): return 'n'
+        if k==0x1c: return 'm'
+        if k in(0x10,0x18): return 'i'
+        return '.'
+    @functools.lru_cache(None)
+    def space(s,gid):
+        m=json.load(open(B+'res/field/matrices/'+gid[11:].lower()+'.json')); M=m['maps']; H=len(M); W=len(M[0]); S=Space(W*32,H*32); S.norail=0
+        Z=m.get('zones')
+        for my in range(H):
+            for mx in range(W):
+                n=M[my][mx]
+                if not n: continue
+                d=B+'res/field/maps/models/'+n[10:].lower()+'/'
+                ts=[t for t in (d+'terrain_0.csv',d+'terrain_1.csv') if os.path.exists(t)]
+                if not ts: S.norail+=1; continue
+                zn=Z[my][mx] if Z else None; zn=zn and zn[5:].lower()
+                for li,t in enumerate(ts):
+                    for r in csv.DictReader(open(t)):
+                        x,y=mx*32+int(r['x']),my*32+int(r['z'])
+                        if y>=S.H or x>=S.W: continue
+                        c=s.cls(int(r['tile_type'])); S.zone[y][x]=zn
+                        if li==0 or S.g[y][x] in '# ': S.g[y][x]=c
+                        k=int(r['tile_type'])&0xffff
+                        if 0x51<=k<=0x58: S.wall[(x,y)]={0x51:'E',0x52:'W',0x53:'N',0x54:'S',0x55:'NE',0x56:'NW',0x57:'SE',0x58:'SW'}[k]
+                b=open(d+'model.glb','rb').read(); q=struct.unpack('<I',b[12:16])[0]
+                for o in json.loads(b[20:20+q])['nodes']:
+                    mm=re.match(r'bw2_prop_\d+_id_(\d+)',o.get('name',''))
+                    if not mm: continue
+                    nm,bb=s.bbox(int(mm.group(1))); t=o.get('translation',[0,0,0])
+                    if not bb or re.search(r'tree|bridge|hashi|rock|stone|fence|ship|plant|sign|cliff|water|fall|mt|yama|gake|iwa|clif|mount',nm): continue
+                    lo,hi=bb
+                    if hi[0]-lo[0]>320 or hi[2]-lo[2]>256 or (hi[1]-lo[1])<34 or hi[0]-lo[0]<40 or hi[2]-lo[2]<24: continue
+                    for y in range(round((t[2]+lo[2])/16+16+.2),round((t[2]+hi[2])/16+16+.2)):
+                        for x in range(round((t[0]+lo[0])/16+16-.2),round((t[0]+hi[0])/16+16+.2)):
+                            if 0<=x<32 and 0<=y<32 and S.g[my*32+y][mx*32+x]=='#': S.g[my*32+y][mx*32+x]='B'
+        return S
+    @functools.lru_cache(None)
+    def ev(s,z):
+        try: return json.load(open(B+f'res/field/events/{z}.json'))
+        except FileNotFoundError: return {}
+    def warps(s,z):
+        out=[]
+        for w in s.ev(z).get('warps',[]):
+            g=w['grid'] if 'grid' in w else None
+            if not g: continue
+            out.append(((w['zone'] or '')[5:].lower() if isinstance(w['zone'],str) else str(w['zone']),int((g['x'])//16),int(g['z']//16),g.get('width',1),g.get('height',1)))
+        return out
+    def marks(s,z):
+        out=[]; e=s.ev(z)
+        for o in e.get('npcs',[]):
+            g=o.get('grid'); 
+            if not g: continue
+            x,y=g['x'],g['z']; sc=o['script']
+            if isinstance(sc,dict) and 'trainer' in sc:
+                if not sc.get('second'): out.append(('t',x,y,s.trainer(sc['trainer'][8:].lower())))
+            elif str(sc).startswith('ItemBall_'): out.append(('i',x,y,words(re.sub(r'\d$','',str(sc).split('_')[-1]) if not re.search(r'(TM|HM)\d+$',str(sc)) else str(sc).split('_')[-1])))
+            elif 'STRENGTH' in o['model'] or 'BOULDER' in o['model']: out.append(('o',x,y,''))
+            elif 'CUT' in o['model']: out.append(('c',x,y,''))
+        for b in e.get('bg_events',[]):
+            if str(b['script']).startswith('HiddenItem_') and b.get('grid'): out.append(('h',b['grid']['x'],b['grid']['y'],words(re.sub(r'\d$','',str(b['script']).split('_')[-1]))))
+        return out
+    def trainer(s,t):
+        p=B+f'res/trainers/data/{t}.json'; d=json.load(open(p)); cl=words(title(re.sub(r'_\d$','',t))).replace('Pkmn','PKMN')
+        return cl+': '+s.party(d)
+
+COST={'.':1,'s':1,'b':1,'n':1.2,'m':1.6,'g':2.2,'d':2.6,'w':1.6,'i':1,'S':1,'D':1,'F':2,'C':2}
+OPP={(0,1):('S','N'),(0,-1):('N','S'),(1,0):('E','W'),(-1,0):('W','E')}
+def ok(c,ab): return c in '.sbnmgdiD' or (c=='w' and 'surf' in ab) or (c=='F' and 'fall' in ab) or (c=='C' and 'climb' in ab) or (c=='S' and 'bike' in ab)
+def nbrs(S,x,y,ab,extra=()):
+    for (dx,dy),(a,b) in OPP.items():
+        X,Y=x+dx,y+dy
+        if not(0<=X<S.W and 0<=Y<S.H): continue
+        if a in S.wall.get((x,y),'') or b in S.wall.get((X,Y),''): continue
+        c=S.g[Y][X]
+        if c in 'v^<>' and {'v':(0,1),'^':(0,-1),'<':(-1,0),'>':(1,0)}[c]==(dx,dy):
+            X+=dx;Y+=dy
+            if 0<=X<S.W and 0<=Y<S.H and ok(S.g[Y][X],ab): yield X,Y,2
+            continue
+        if ok(c,ab) or (X,Y) in extra: yield X,Y,COST.get(c,1)
+def path(S,a,b,ab,avoid={},region=None):
+    ex={a,b}; D={a:0}; pr={}; h=[(0,a,None)]; done=set()
+    while h:
+        d,u,_=heapq.heappop(h)
+        if u in done: continue
+        done.add(u)
+        if u==b:
+            r=[u]
+            while u in pr: u=pr[u]; r.append(u)
+            return r[::-1]
+        for X,Y,c in nbrs(S,*u,ab,ex):
+            if region and (X,Y) not in region: continue
+            nd=d+c+(avoid[(X,Y)] if (X,Y) in avoid else 0)
+            if nd<D.get((X,Y),1e9): D[(X,Y)]=nd; pr[(X,Y)]=u; heapq.heappush(h,(nd,(X,Y),0))
+    return None
+def flood(S,seeds,ab=('surf','fall','climb','bike')):
+    seen=set(seeds); st=list(seeds)
+    while st:
+        u=st.pop()
+        for X,Y,_ in nbrs(S,*u,ab):
+            if (X,Y) not in seen: seen.add((X,Y)); st.append((X,Y))
+        # ledges: walk back up as well, so ground above a ledge counts as reachable
+        for (dx,dy) in OPP:
+            X,Y=u[0]+dx,u[1]+dy
+            if 0<=X<S.W and 0<=Y<S.H and S.g[Y][X] in 'v^<>':
+                X+=dx;Y+=dy
+                if 0<=X<S.W and 0<=Y<S.H and ok(S.g[Y][X],ab) and (X,Y) not in seen: seen.add((X,Y)); st.append((X,Y))
+    return seen

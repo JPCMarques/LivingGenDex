@@ -14,18 +14,23 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - `data.js`: generated data. `window.DEX[gen] = {region, label, games, guide (HTML), rows, unob}`.
   - Row: `[num, name, form, box, where, cart, note, {f: pokeapiFormSlug|null, fem: bool}]`.
   - Row id (used for progress) = `num|name|form|box`. Don't change these casually: saved ticks depend on them.
+- `walkthrough.js`: the Walkthrough tab (Gens 4 and 5 only; `HAS`): loads `walkthrough-gen{N}.js` on first visit and draws its
+  tile maps as SVG, plus marker switches and the enlarged view.
+- `walkthrough-gen4.js` (Platinum), `walkthrough-gen5.js` (Black 2, White 2 notes): **generated**, don't edit. Text lives in
+  `tools/walkthrough/text-gen{N}.md`, map panels in `maps_gen{N}.py`, catch lists and boss tables in `make.py`; see the README there.
 - Sprites load from PokeAPI at runtime (nothing stored in the repo).
 
 ## Saved state (browser only)
 - `localStorage["livingdex:gen{N}"]` = `{rowId: 1, "phase:{i}": 1}`. `phase:` keys are ticked speed-plan rows.
 - `livingdex:sprites` caches form sprite URLs.
+- `livingdex:walkmap` = `{i, h, t}`: which map markers show (items, hidden items, trainers).
 - `livingdex:scroll` = `{last: "gen/view", pos: {"gen/view": {y, a, o}}}`: scroll spot per gen and view, restored on
   reload. `a` anchors to the tracker row (`r:rowId`) or guide block (`g:index`) at the top of the screen, `o` its
   offset under the header; `y` is the pixel fallback. Opening the bare URL goes to `last`.
 - Export / Import dialog: file or `LDX1:` base64 text code, merge or replace, per gen or all.
 
 ## Features in app.js
-- Hash routing `#gen{N}[/tracker]`. Guide and Tracker keep separate scroll positions (saved, see above).
+- Hash routing `#gen{N}[/tracker|/walkthrough]`. Guide, Tracker and Walkthrough keep separate scroll positions (saved, see above).
 - Tracker search (`#q` + scope `#qin`: name or place / Pokémon / place): accent-, case- and punctuation-insensitive
   (`fold()`), every word must match, Dex numbers work, matches get `<mark>` (`hl()`), box slots that don't match
   are dimmed (`.slot.miss`). "/" or the Search button by the boxes jumps to it. Sticky under the header (`--top-h`, kept in step by a
@@ -36,6 +41,7 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - Box tracker (30-slot boxes), tracker table, step badges (`buildSteps`), guide sprites that tick slots.
 - Time left (`TIME` table in app.js): one entry per row of each guide's speed-plan time table. Rows with
   Pokémon shrink as slots are ticked; rows without Pokémon only clear via their Done tick.
+- Walkthrough catch reminders: `<li data-mon="Species" data-form="west sea">` get the guide's tickable sprites (`renderWalk`).
 - `placeLink()`: "map ↗" links to Serebii PokéArth, built from name patterns (dirs: hoenn/3rd, sinnoh/4th,
   unova, kalos, alola, galar, hisui, paldea, kitakami, terarium). Slugs keep ' . - like Serebii
   (n'scastle, mt.pyre); `SLUG_FIX` maps places Serebii files elsewhere. All generated URLs verified Dec 2026;
