@@ -19,6 +19,8 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
   tile maps as SVG, plus marker switches and the enlarged view.
 - `walkthrough-gen4.js` (Platinum), `walkthrough-gen5.js` (Black 2, White 2 notes): **generated**, don't edit. Text lives in
   `tools/walkthrough/text-gen{N}.md`, map panels in `maps_gen{N}.py`, catch lists and boss tables in `make.py`; see the README there.
+- `money.js`: the Money tab (every gen): hand-written methods, renders through `Money.html(gen)`. Prize amounts for Gens 3–5 were computed from the
+  decompilations (last Pokémon's level × 4 × class value, ×2 for doubles, ×2 with the Amulet Coin); Gens 6–9 come from the sources listed in each entry. No glitches.
 - Sprites load from PokeAPI at runtime (nothing stored in the repo).
 
 ## Saved state (browser only)
@@ -32,7 +34,7 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - Export / Import dialog: file or `LDX1:` base64 text code, merge or replace, per gen or all.
 
 ## Features in app.js
-- Hash routing `#gen{N}[/tracker|/walkthrough[/honey]]` (`/honey` opens the Gen 4 Honey Tree section, `jumpTo()`). Guide, Tracker and Walkthrough keep separate scroll positions (saved, see above).
+- Hash routing `#gen{N}[/tracker|/walkthrough[/honey]|/money]` (`/honey` opens the Gen 4 Honey Tree section, `jumpTo()`). Guide, Tracker and Walkthrough keep separate scroll positions (saved, see above).
 - Tracker search (`#q` + scope `#qin`: name or place / Pokémon / place): accent-, case- and punctuation-insensitive
   (`fold()`), every word must match, Dex numbers work, matches get `<mark>` (`hl()`), box slots that don't match
   are dimmed (`.slot.miss`). "/" or the Search button by the boxes jumps to it. Sticky under the header (`--top-h`, kept in step by a

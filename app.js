@@ -161,7 +161,7 @@
     location.hash = "gen" + gen + (view === "guide" ? "" : "/" + view);
   }
   function fromHash() {
-    var m = /gen(\d+)(?:\/(tracker|walkthrough)(?:\/(\w+))?)?/.exec(location.hash);
+    var m = /gen(\d+)(?:\/(tracker|walkthrough|money)(?:\/(\w+))?)?/.exec(location.hash);
     var g = m && DEX[m[1]] ? m[1] : (state.gen || GENS[0]);
     var v = m && m[2] || "guide";
     if (v === "walkthrough" && !Walkthrough.has(g)) v = "guide";
@@ -178,12 +178,15 @@
     $("tab-walkthrough").setAttribute("aria-selected", v === "walkthrough");
     $("tab-walkthrough").hidden = !Walkthrough.has(g);
     $("view-walkthrough").hidden = v !== "walkthrough";
-    $("boxes-sec").hidden = v === "walkthrough";
+    $("tab-money").setAttribute("aria-selected", v === "money");
+    $("view-money").hidden = v !== "money";
+    $("boxes-sec").hidden = v === "walkthrough" || v === "money";
     $("view-guide").hidden = v !== "guide";
     $("view-tracker").hidden = v !== "tracker";
     if (genChanged) { walkGen = null; $("walk").innerHTML = ""; renderGuide(); fillCarts(); renderBoxes(); }
     renderTracker();
     if (v === "walkthrough") renderWalk();
+    if (v === "money") renderMoney();
     if (genChanged || viewChanged || !booted) {
       if (!restoreScroll(g + "/" + v)) {
         // first visit: start at the top of this view, below the boxes, if already scrolled past them
@@ -207,7 +210,7 @@
   })();
   function headerBottom() { var t = document.querySelector(".top"); return t ? Math.max(0, t.getBoundingClientRect().bottom) : 0; }
   function anchorEls(view) {
-    return view === "tracker" ? $("rows").querySelectorAll("tr") : $(view === "walkthrough" ? "walk" : "guide").children;
+    return view === "tracker" ? $("rows").querySelectorAll("tr") : $(view === "walkthrough" ? "walk" : view).children;
   }
   function anchorKey(view, el, i) {
     if (view === "tracker") { var c = el.querySelector("input[data-id]"); return c ? "r:" + c.dataset.id : null; }
@@ -276,6 +279,15 @@
     buildSteps(el, d);
     buildTime(el, d);
   }
+  // ---------- money (text in money.js) ----------
+  function renderMoney() {
+    var root = $("money");
+    if (root.dataset.gen === state.gen) return;
+    root.dataset.gen = state.gen;
+    root.innerHTML = Money.html(state.gen);
+    linkNames(root, DEX[state.gen]);
+  }
+
   // ---------- walkthrough (walkthrough.js draws it; the text and maps load on first visit) ----------
   var walkGen = null;
   function renderWalk() {
