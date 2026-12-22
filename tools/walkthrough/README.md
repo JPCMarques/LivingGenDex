@@ -12,10 +12,11 @@ data is used (tile types, warps, items, trainers, encounters); no game graphics 
 - `core.py`: reads both games' maps into one letter per tile, and walks them (Dijkstra) for the red routes.
 - `build.py`: `Ctx.panel(id, title, zones, routes, pins, abilities)` crops a map and adds markers. Castelia has no tile grid; `rail_space` draws its rails.
 - `maps_gen4.py`, `maps_gen5.py`: every map panel. An anchor is a warp target, `zone>target#n`, `zoneA|zoneB` (border), `@x,y` or a character's id. A leg without a walkable path is left out and reported.
-- `text-gen4.md`, `text-gen5.md`: the text. `@ id id` = maps, `> trainer_file` = boss table, `!catch` = catch list, `[] ` = checklist, `(B3)` = Bulbapedia part 3.
+- `text-gen4.md`, `text-gen5.md`: the text. `@ id id` = maps, `> trainer_file` = boss table, `!catch` = catch list, `!honey` = Munchlax tree finder, `[] ` = checklist, `(B3)` = Bulbapedia part 3.
+- Honey Trees: `TREES` and `honey()` in `maps_gen4.py`; the list order is the route order.
 - `make.py`: weaknesses (Gen 2-5 chart), catch lists (first area in story order; `Z4`/`Z5` areas per section, `X4`/`X5` gifts and events).
 
-Map format: `{t: title, w, h, g: run-length tiles, m: [[kind, x, y, text]], p: pins [[x, y, text]], r: routes [x, y, x, y...], l: labels}`.
+Map format: `{t: title, w, h, g: run-length tiles, m: [[kind, x, y, text]], p: pins [[x, y, text, own number]], r: routes [x, y, x, y...], l: labels}`.
 Tiles: `#` blocked, `.` path, `g` grass, `d` dark/very tall grass, `w` water, `s` sand, `n` snow, `m` mud, `i` ice, `b` bridge, `B` building,
 `D` door, `v^<>` ledges, `F` waterfall, `C` Rock Climb, `S` bike slope.
 Markers: `i` item, `h` hidden item, `t` trainer, `r` Rock Smash rock, `c` Cut tree, `o` boulder, `P`/`M`/`G` Pokémon Center, Mart, Gym.

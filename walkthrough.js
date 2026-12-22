@@ -81,10 +81,10 @@
       box.appendChild(b);
     });
     m.p.forEach(function (p, i) {
-      var b = el("button", "wm-pin", i + 1);
+      var no = p[3] || i + 1, b = el("button", "wm-pin" + (/^Honey Tree/.test(p[2]) ? " hny" : ""), no);
       b.type = "button"; b.style.left = pct(p[0] + 0.5, m.w); b.style.top = pct(p[1] + 0.5, m.h);
-      b.title = p[2]; b.setAttribute("aria-label", (i + 1) + ": " + p[2]);
-      b.addEventListener("click", function (e) { e.stopPropagation(); info.textContent = (i + 1) + ": " + p[2]; pick(box, b); });
+      b.title = p[2]; b.setAttribute("aria-label", no + ": " + p[2]);
+      b.addEventListener("click", function (e) { e.stopPropagation(); info.textContent = no + ": " + p[2]; pick(box, b); });
       box.appendChild(b);
     });
     return box;
@@ -95,7 +95,7 @@
   }
   function pinList(m) {
     var ol = el("ol", "wm-pins");
-    m.p.forEach(function (p) { ol.appendChild(el("li", "", p[2])); });
+    m.p.forEach(function (p, i) { var li = el("li", "", p[2].replace(/^Honey Tree: /, "")); li.dataset.n = p[3] || i + 1; ol.appendChild(li); });
     return ol;
   }
   function has(m, k) { return m.m.some(function (x) { return x[0] === k; }); }
@@ -158,10 +158,34 @@
     return f;
   }
 
+  // ---------- Munchlax trees ----------
+  // The game picks four trees from the bytes of the full 32-bit ID, each modulo 21, moving on by one on a clash.
+  // Players only see the lower half (the Trainer ID), which gives the last two; the other two come from the hidden secret ID.
+  function honey(box) {
+    var trees = JSON.parse(box.dataset.honey), by = {};
+    trees.forEach(function (t) { by[t[0]] = t; });
+    var lab = el("label", "", "Your Trainer ID "), inp = el("input"), out = el("p", "small");
+    inp.type = "text"; inp.inputMode = "numeric"; inp.maxLength = 5; inp.placeholder = "e.g. 04821"; inp.size = 8; inp.autocomplete = "off";
+    try { inp.value = localStorage.getItem("livingdex:honeyid") || ""; } catch (e) { /* ignore */ }
+    lab.appendChild(inp);
+    box.appendChild(el("strong", "", "Find two of your Munchlax trees")); box.appendChild(lab); box.appendChild(out);
+    out.setAttribute("aria-live", "polite");
+    function show() {
+      var v = inp.value.replace(/\D/g, ""), id = +v;
+      try { localStorage.setItem("livingdex:honeyid", v); } catch (e) { /* ignore */ }
+      if (!v || id > 65535) { out.textContent = v ? "A Trainer ID is at most 65535." : "Enter the ID No. from your Trainer Case."; return; }
+      var a = (id >> 8) % 21, b = (id & 255) % 21; if (a === b) b = (b + 1) % 21;
+      out.textContent = "Tree " + by[a][1] + " (" + by[a][2] + ") and tree " + by[b][1] + " (" + by[b][2] + "). The other two depend on a hidden number the game never shows. "
+        + "About 1 time in 5, one of these two is a tree further along instead, because the hidden number already took it.";
+    }
+    inp.addEventListener("input", show); show();
+  }
+
   function build(root, w) {
     root.innerHTML = w.html;
     var slot = root.querySelector("[data-switches]");
     if (slot) slot.appendChild(switches(root));
+    root.querySelectorAll("[data-honey]").forEach(honey);
     setMode(root);
     var jobs = [];
     root.querySelectorAll("figure[data-map]").forEach(function (f) {

@@ -263,3 +263,47 @@ Aim for **Lv. 58–62**. You fight all five battles in a row with no Pokémon Ce
 [] Explore Route 224, through the back of Victory Road
 !catch
 [Bulbapedia Part 21](B21) · [Part 24](B24) · [Part 25](B25) · [Part 26](B26)
+# Honey Tree route
+Sinnoh has **21 Honey Trees**, one per area. This loop visits all of them in nine flights. Do it once to spread the Honey, wait 6 hours, then do it again to collect.
+**You need:** 21 Honey (100 each from the man in Floaroma Meadow, or 1,000 for ten), Fly, Cut, Rock Smash, Surf and the Bicycle. Defog helps on Route 210. Before you have Surf, skip trees 5, 9 and 10.
+@ h0
+### How the trees work
+- Stand below the tree, face it and press A to spread Honey. It takes **6 hours of real time** before a Pokémon can come, even with the DS off.
+- The Pokémon stays until **24 hours** after you spread the Honey. Then the tree is bare again.
+- If the tree shakes when you come back, something is there. More shaking usually means a rarer Pokémon. A still tree can have one too, so check them all.
+- Don't use the same tree twice in a row: 90% of the time it keeps the same rarity group as before. This loop avoids that.
+| Pokémon | Ordinary tree | One of your 4 Munchlax trees
+| Combee | 32% | 22%
+| Burmy | 22% | 32%
+| Wurmple | 14% | 4%
+| Cherubi | 11% | 16%
+| Aipom | 10% | 12.5%
+| Heracross | 1% | 3.5%
+| Munchlax | never | 1%
+| Nothing | 10% | 9%
+!honey
+### The route
+1. **Floaroma Meadow.** Fly to Floaroma, buy the Honey and use tree 1.
+@ h1
+2. **Floaroma's east side.** Trees 2 and 3 are a short walk away. Go up Route 205 and cut the small tree for tree 4, then surf across the river to tree 5.
+@ h2
+3. **Fly to Eterna City.** Tree 6 is just west of town.
+@ h3
+4. **Fly to Oreburgh City.** Ride up the muddy slope north of town for tree 7. Carry on north and cut the small trees to reach tree 8, under Cycling Road.
+@ h4
+5. **Fly to Canalave City.** Tree 9 is just past the east gate.
+@ h5
+6. **Fly to Sandgem Town.** Surf south, then east, to tree 10 near Pal Park.
+@ h6
+7. **Fly to Hearthome City.** Use the west gate for tree 11 and the south gate for tree 12.
+@ h7
+8. **Fly to Pastoria City.** Go west for tree 13. Then use the east gate and smash the rock on the way to tree 14.
+@ h8
+9. **Fly to Veilstone City.** Go south along Route 214 to tree 15.
+@ h9
+10. **Fly to Sunyshore City.** Tree 16 is right outside the west gate.
+@ h10
+11. **Fly to Solaceon Town.** Go south for tree 17, then turn round and head north for 18, 19 and 20. Follow foggy Route 210 west through Celestic Town to tree 21.
+@ h11
+**On the second lap,** go in the same order: tree 1 is ready first. Lead with a Pokémon that knows False Swipe or a sleep move, and bring Net Balls for Burmy and Combee.
+!catch

@@ -7,7 +7,8 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - `index.html`, `style.css`, `app.js`: the whole app (no build step, no framework).
 - `encounters.js`: generated `window.ENCOUNTERS = {rowId: ["Place: method rate", ...]}` for the tracker's
   "Encounter rate" column (PokeAPI data, Gens 3–8 Sword/Shield; SV and LA have none). Rebuild with
-  `tools/encounter-rates/` (see its README) after editing rows or Where cells.
+  `tools/encounter-rates/` (see its README) after editing rows or Where cells. Rates for Gallade (Ralts) and the Gen 5
+  Timburr and Axew lines were added by hand from the decompilations: keep them if a rebuild drops them.
 - `evolutions.js`: generated `window.EVOLUTIONS = {"num" or "num|pokeapiForm": "From X: method"}` for the tracker's
   "Evolution" column (PokeAPI evolution chains, current default method; regional forms name their game).
   Rebuild by pasting `tools/evolutions/browser.js` into a console on pokeapi.co.
@@ -24,13 +25,14 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - `localStorage["livingdex:gen{N}"]` = `{rowId: 1, "phase:{i}": 1}`. `phase:` keys are ticked speed-plan rows.
 - `livingdex:sprites` caches form sprite URLs.
 - `livingdex:walkmap` = `{i, h, t}`: which map markers show (items, hidden items, trainers).
+- `livingdex:honeyid`: Trainer ID typed into the Munchlax tree finder (`honey()` in walkthrough.js).
 - `livingdex:scroll` = `{last: "gen/view", pos: {"gen/view": {y, a, o}}}`: scroll spot per gen and view, restored on
   reload. `a` anchors to the tracker row (`r:rowId`) or guide block (`g:index`) at the top of the screen, `o` its
   offset under the header; `y` is the pixel fallback. Opening the bare URL goes to `last`.
 - Export / Import dialog: file or `LDX1:` base64 text code, merge or replace, per gen or all.
 
 ## Features in app.js
-- Hash routing `#gen{N}[/tracker|/walkthrough]`. Guide, Tracker and Walkthrough keep separate scroll positions (saved, see above).
+- Hash routing `#gen{N}[/tracker|/walkthrough[/honey]]` (`/honey` opens the Gen 4 Honey Tree section, `jumpTo()`). Guide, Tracker and Walkthrough keep separate scroll positions (saved, see above).
 - Tracker search (`#q` + scope `#qin`: name or place / Pokémon / place): accent-, case- and punctuation-insensitive
   (`fold()`), every word must match, Dex numbers work, matches get `<mark>` (`hl()`), box slots that don't match
   are dimmed (`.slot.miss`). "/" or the Search button by the boxes jumps to it. Sticky under the header (`--top-h`, kept in step by a

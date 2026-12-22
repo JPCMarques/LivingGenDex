@@ -96,7 +96,7 @@ class Ctx:
         if zones[0] in RAIL: reach={(x,y) for y in range(S.H) for x in range(S.W) if S.g[y][x]!='#'}
         else:
             reach=flood(S,sd); reach={p for p in reach if inz(*p)}
-        P_=[(s.anchor(zones,a,None,S),x) for a,x in pins]
+        P_=[(s.anchor(zones,q[0],None,S),)+tuple(q[1:]) for q in pins]
         if crop: x0,y0,x1,y1=crop
         else:
             xs=[p[0] for p in reach]; ys=[p[1] for p in reach]
@@ -142,7 +142,7 @@ class Ctx:
                 if (p[i][0]-p[i-1][0],p[i][1]-p[i-1][1])!=(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1]): q.append(p[i])
             if len(p)>1: q.append(p[-1])
             rt.append([v for a in q for v in (a[0]-x0,a[1]-y0)])
-        return dict(id=pid,t=t,w=x1-x0+1,h=y1-y0+1,g=rle(''.join(rows)),m=mk,p=[[a[0]-x0,a[1]-y0,x] for a,x in P_],r=rt,l=lab)
+        return dict(id=pid,t=t,w=x1-x0+1,h=y1-y0+1,g=rle(''.join(rows)),m=mk,p=[[q[0][0]-x0,q[0][1]-y0]+list(q[1:]) for q in P_],r=rt,l=lab)
 RAIL={'castelia_city','victory_road_2'}
 _r={}
 def rail(z):

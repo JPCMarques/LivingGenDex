@@ -232,7 +232,11 @@ tr.is-done td.tleft span{color:var(--done-ink);font-weight:600}
 .wm-info:empty{display:none}
 .wm-pins{margin:6px 0 0;padding:0;list-style:none;counter-reset:p;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.86rem}
 .guide .wm-pins li{margin:0;counter-increment:p}
-.wm-pins li::before{content:counter(p);display:inline-block;min-width:16px;height:16px;margin-right:5px;border-radius:8px;background:var(--ink);color:var(--panel);font:700 10px/16px var(--font);text-align:center}
+.wm-pin.hny{background:#c27a00;color:#fff}
+.honey{border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:10px 14px;margin:14px 0;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.honey p{flex-basis:100%;margin:0}
+.honey input{font:inherit;padding:6px 8px;margin-left:6px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.wm-pins li::before{content:attr(data-n);display:inline-block;min-width:16px;height:16px;margin-right:5px;border-radius:8px;background:var(--ink);color:var(--panel);font:700 10px/16px var(--font);text-align:center}
 .wm-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:4px 18px;align-items:start}
 .wm-key{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:.88rem;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin:12px 0}
 .wm-key label{display:inline-flex;align-items:center;gap:6px}

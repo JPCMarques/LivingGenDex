@@ -161,7 +161,7 @@
     location.hash = "gen" + gen + (view === "guide" ? "" : "/" + view);
   }
   function fromHash() {
-    var m = /gen(\d+)(?:\/(tracker|walkthrough))?/.exec(location.hash);
+    var m = /gen(\d+)(?:\/(tracker|walkthrough)(?:\/(\w+))?)?/.exec(location.hash);
     var g = m && DEX[m[1]] ? m[1] : (state.gen || GENS[0]);
     var v = m && m[2] || "guide";
     if (v === "walkthrough" && !Walkthrough.has(g)) v = "guide";
@@ -191,6 +191,7 @@
         window.scrollTo(0, !genChanged && window.scrollY > top ? top : 0);
       }
     }
+    if (v === "walkthrough" && walkGen === g) jumpTo();
     booted = true;
     saveScroll();
   }
@@ -296,8 +297,16 @@
         if (groups[n].length) addGuideSprites(li, groups);
       });
       refreshMarks();
-      if (state.view === "walkthrough") restoreScroll(g + "/walkthrough");
+      if (state.view === "walkthrough" && !jumpTo()) restoreScroll(g + "/walkthrough");
     });
+  }
+  // #gen4/walkthrough/honey opens at that section.
+  function jumpTo() {
+    var m = /\/walkthrough\/(\w+)/.exec(location.hash), t = m && document.getElementById("w" + state.gen + "-" + m[1]);
+    if (!t) return false;
+    userScrolled = true;
+    window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - headerBottom() - 8);
+    return true;
   }
   // Contents links scroll in place, so the #gen address stays intact.
   $("walk").addEventListener("click", function (e) {

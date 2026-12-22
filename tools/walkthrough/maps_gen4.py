@@ -94,4 +94,45 @@ def make():
     P('st1','Stark Mountain, first room','stark_mountain_room_1',[],[('stark_mountain_outside','Outside'),('stark_mountain_room_2','Next room')])
     P('st2','Stark Mountain, main cave','stark_mountain_room_2',[],[('stark_mountain_room_1','First room'),('stark_mountain_room_3','Heatran’s room')])
     P('pal','Routes 219 to 221','route_219 route_220 route_221',[['route_219|sandgem_town','+surf','pal_park_lobby']],[('route_219|sandgem_town','Sandgem Town'),('pal_park_lobby','Pal Park')],ab=no)
+    honey(g,C,D,P)
     return D,C.err
+# ---------- Honey Trees ----------
+# The tile below each tree, in route order: (game's tree number, place, x, y). Tree numbers: sHoneyTreeMapHeaderIDs in
+# pokeplatinum's honey_tree.c; positions: the honey_tree prop in the map files.
+TREES=[(20,'Floaroma Meadow',37,46),(0,'Route 205 (south)',213,653),(17,'Valley Windworks',246,658),(18,'Outside Eterna Forest',222,559),(19,'Fuego Ironworks',186,597),
+(1,'Route 205 (north)',283,525),(3,'Route 207',311,710),(2,'Route 206',310,649),(14,'Route 218',86,754),(15,'Route 221',275,912),(4,'Route 208',433,732),(9,'Route 212 (north)',450,749),
+(10,'Route 212 (south)',536,846),(11,'Route 213',647,826),(12,'Route 214',725,723),(16,'Route 222',826,781),(5,'Route 209',552,710),(6,'Route 210 (south)',570,610),(13,'Route 215',591,581),(7,'Route 210 (north)',570,529),(8,'Route 211 (east)',434,531)]
+def honey(g,C,D,P):
+    at=lambda n:f'@{TREES[n-1][2]},{TREES[n-1][3]}'
+    def H(pid,t,zones,route,trees,start,ab=(),extra=()):
+        P(pid,t,zones,route,[(start,'Start here','S')]+[(at(n),f'Honey Tree: {TREES[n-1][1]}',n) for n in trees]+[(a,x,'•') for a,x in extra],ab=ab)
+    H('h1','Floaroma Meadow','floaroma_meadow',[['floaroma_town#2',at(1)]],[1],'floaroma_town#2',extra=[('floaroma_meadow_house','Honey seller’s house')])
+    H('h2','Floaroma, Windworks and Fuego Ironworks','floaroma_town route_205_south valley_windworks_outside eterna_forest_outside fuego_ironworks_outside',[['floaroma_town_pokecenter_1f',at(2),at(3),at(4),'+surf',at(5)]],[2,3,4,5],'floaroma_town_pokecenter_1f')
+    H('h3','Eterna City to Route 205 (north)','route_205_north eterna_city',[['eterna_city_pokecenter_1f',at(6)]],[6],'eterna_city_pokecenter_1f')
+    H('h4','Oreburgh City to Routes 207 and 206','oreburgh_city route_207 route_206',[['oreburgh_city_pokecenter_1f','+bike',at(7),at(8)]],[7,8],'oreburgh_city_pokecenter_1f')
+    H('h5','Canalave City to Route 218','canalave_city route_218',[['canalave_city_pokecenter_1f','canalave_city>route_218_gate_to_canalave_city'],['route_218>route_218_gate_to_canalave_city',at(9)]],[9],'canalave_city_pokecenter_1f')
+    H('h6','Sandgem Town to Route 221','sandgem_town route_219 route_220 route_221',[['sandgem_town_pokecenter_1f','+surf',at(10)]],[10],'sandgem_town_pokecenter_1f')
+    H('h7','Hearthome City to Routes 208 and 212','route_208 hearthome_city route_212_north',[['hearthome_city_pokecenter_1f','hearthome_city>route_208_gate_to_hearthome_city'],['route_208>route_208_gate_to_hearthome_city',at(11)],['hearthome_city>route_208_gate_to_hearthome_city','hearthome_city>route_212_gate_to_hearthome_city'],['route_212_north>route_212_gate_to_hearthome_city',at(12)]],[11,12],'hearthome_city_pokecenter_1f')
+    H('h8','Pastoria City to Routes 212 and 213','route_212_south pastoria_city route_213',[['pastoria_city_pokecenter_1f',at(13)],['pastoria_city_pokecenter_1f','pastoria_city>route_213_gate_to_pastoria_city'],['route_213>route_213_gate_to_pastoria_city',at(14)]],[13,14],'pastoria_city_pokecenter_1f')
+    H('h9','Veilstone City to Route 214','veilstone_city route_214',[['veilstone_city_pokecenter_1f','veilstone_city>route_214_gate_to_veilstone_city'],['route_214>route_214_gate_to_veilstone_city',at(15)]],[15],'veilstone_city_pokecenter_1f')
+    H('h10','Sunyshore City to Route 222','sunyshore_city route_222',[['sunyshore_city_pokecenter_1f','sunyshore_city>route_222_gate_to_sunyshore_city'],['route_222>route_222_gate_to_sunyshore_city',at(16)]],[16],'sunyshore_city_pokecenter_1f')
+    H('h11','Solaceon Town to Route 211','route_209 solaceon_town route_210_south route_215 route_210_north celestic_town route_211_east',[['solaceon_town_pokecenter_1f',at(17),at(18),at(19),at(20),at(21)]],[17,18,19,20,21],'solaceon_town_pokecenter_1f')
+    # Whole region, one square per 4 steps
+    S=g.space('TownsAndRoutes'); K=4; x0,y0,x1,y1=56,480,880,928; rows=[]
+    near=flood(S,[(a,b) for _,_,a,b in TREES[1:]]+[(w[1],w[2]) for z in g.zones() if g.hdr(z)['mapGroup']=='TownsAndRoutes' for w in g.warps(z)])
+    for y in range(y0,y1,K):
+        r=''
+        for x in range(x0,x1,K):
+            c={}
+            for X in range(x,x+K):
+                for Y in range(y,y+K):
+                    q=S.g[Y][X] if (X,Y) in near or S.g[Y][X]=='B' else '#'
+                    q='.' if q in 'Dv^<>CS' else 'w' if q=='F' else q; c[q]=c.get(q,0)+(1 if q!='#' else .3)
+            r+=max(c,key=c.get)
+        rows.append(r)
+    towns=[t for t in 'jubilife_city oreburgh_city floaroma_town eterna_city hearthome_city solaceon_town veilstone_city pastoria_city celestic_town canalave_city sandgem_town sunyshore_city'.split()]
+    lab=[]
+    for t in towns:
+        w=next(w for w in g.warps(t) if w[0]==t+'_pokecenter_1f'); lab.append([(w[1]-x0)//K,(w[2]-y0)//K+3,title(t).split(' ')[0]])
+    pos=[(180,650)]+[(a,b) for _,_,a,b in TREES[1:]]
+    D['h0']=dict(id='h0',t='All 21 Honey Trees in Sinnoh',w=len(rows[0]),h=len(rows),g=rle(''.join(rows)),m=[],r=[],l=lab,p=[[(a-x0)//K,(b-y0)//K,TREES[i][1],i+1] for i,(a,b) in enumerate(pos)])
