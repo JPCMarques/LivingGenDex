@@ -29,7 +29,7 @@ def rail_space(g,name):
 def rle(s):
     return re.sub(r'(.)\1+',lambda m:m.group(1)+(str(len(m.group(0))) if len(m.group(0))>1 else ''),s)
 class Ctx:
-    def __init__(s,g): s.g=g; s.err=[]
+    def __init__(s,g): s.g=g; s.err=[]; s.pushes={}
     def anchor(s,zones,a,prev=None,S=None):
         z=zones[0]
         if isinstance(a,tuple): return a
@@ -58,7 +58,7 @@ class Ctx:
                 if isinstance(k,str) and k.lower().endswith(a.lower()):
                     return (o['x'],o['z']) if s.g.key=='plat' else (o['grid']['x'],o['grid']['z'])
         raise ValueError(f'anchor {a} in {zones}')
-    def panel(s,pid,t,zones,route=(),pins=(),ab=('surf','bike'),pad=2,crop=None,labels=True,seeds=(),hide='',only=None):
+    def panel(s,pid,t,zones,route=(),pins=(),ab=('surf','bike'),pad=2,crop=None,labels=True,seeds=(),hide='',only=None,fit=0):
         """route: list of legs, each a list of anchors; pins: [(anchor,text)]"""
         g=s.g; zones=zones.split(); S=g.space(g.space_id(zones[0])) if not (g.key=='bw2' and zones[0] in RAIL) else rail(zones[0])
         over=S.zone and any(z for r in S.zone for z in r if z) and len(set(z for r in S.zone for z in r))>1
@@ -79,7 +79,10 @@ class Ctx:
                 if isinstance(a,str) and a[0] in '+-' : (a2.add if a[0]=='+' else a2.discard)(a[1:]); continue
                 p=s.anchor(zones,a,prev,S)
                 if prev:
-                    r=path(S,prev,p,a2,av)
+                    if 'push' in a2:
+                        M=[m for z in zones for m in g.marks(z)]; at=lambda k:{(m[1],m[2]) for m in M if m[0] in k}
+                        r,ps=walk(S,prev,p,a2,{},at('o'),at('r'),at('it')); s.pushes[pid]=ps
+                    else: r=path(S,prev,p,a2,av)
                     if not r: s.err.append(f'{pid}: no path {prev}->{p} ({a})'); prev=p; pts and paths.append(pts); pts=[]; continue
                     pts+=r if not pts else r[1:]
                 else: pts=[p]
@@ -97,6 +100,16 @@ class Ctx:
         else:
             reach=flood(S,sd); reach={p for p in reach if inz(*p)}
         P_=[(s.anchor(zones,q[0],None,S),)+tuple(q[1:]) for q in pins]
+        if s.pushes.get(pid):   # number the boulder pushes between the first pin (where you arrive) and the rest
+            st=[]
+            for a,b in s.pushes[pid]:
+                d=(b[0]-a[0],b[1]-a[1])
+                if st and st[-1][2]==a and st[-1][1]==d: st[-1][2]=b; st[-1][3]+=1
+                else: st.append([a,d,b,1])
+            P_[1:1]=[(a,'Push '+{(0,1):'down',(0,-1):'up',(1,0):'right',(-1,0):'left'}[d]+(f' {n}×' if n>1 else '')) for a,d,b,n in st]
+        if fit:   # crop to the route
+            X=[p[0] for q in paths for p in q]+[q[0][0] for q in P_]; Y=[p[1] for q in paths for p in q]+[q[0][1] for q in P_]
+            crop=(max(0,min(X)-fit),max(0,min(Y)-fit),min(S.W-1,max(X)+fit),min(S.H-1,max(Y)+fit))
         if crop: x0,y0,x1,y1=crop
         else:
             xs=[p[0] for p in reach]; ys=[p[1] for p in reach]

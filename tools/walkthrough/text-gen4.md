@@ -163,7 +163,7 @@ Barry won't let you into the library until you have **HM04 Strength**. Take the 
 3. **Galactic HQ.** Use the front door. The Galactic Key opens the locked doors, and warp panels link the rooms. Look for the bed on 2F to heal.
 4. **Cyrus** on 4F (Sneasel 44, Crobat 44, Honchkrow 46) hands you the **Master Ball**. Take the warp ahead, beat **Saturn** (Golbat 42, Bronzor 42, Toxicroak 44) and free the three lake Pokémon.
 ### Climb Mt. Coronet
-Start from Route 207's upper entrance. You need Surf, Strength, Rock Smash and Rock Climb, and Defog helps in the fog.
+Start from Route 207's upper entrance and follow the red line through all eight maps; no boulder needs moving on the way. You need Surf, Strength, Rock Smash and Rock Climb, and Defog helps in the fog.
 @ c2 c3 cS c4 cN c43 c5 c6
 5. **Spear Pillar.** Beat two grunts, then team up with Barry against **Mars** and **Jupiter** (both around Lv. 44–46).
 6. **Distortion World.** Cyrus is dragged in and Cynthia goes with you. Follow her down, ride the platforms and push the three boulders into their holes.
@@ -194,8 +194,15 @@ Start from Route 207's upper entrance. You need Surf, Strength, Rock Smash and R
 Aim for **Lv. 58–62**. You fight all five battles in a row with no Pokémon Center in between.
 @ r223
 1. **Route 223.** Surf north from Sunyshore's beach. Climb the waterfall to the southern Pokémon Center.
-2. **Victory Road.** You need Surf, Waterfall, Strength, Rock Smash and Rock Climb. The blocked part on the east leads to Route 224 after the League.
-@ vr1 vr2 vrb
+2. **Victory Road.** You need Surf, Waterfall, Strength, Rock Smash and Rock Climb. This is the shortest way through, in five maps. You cross 1F three times, and its bridges pass over other paths, so check the numbers.
+ - **1F.** Cross the bridges north, Rock Climb down, then walk west and up to the 2F stairs.
+ - **2F.** Smash the rock and go south to three boulders: push the right one **down**, the top left one **left** and the bottom left one **down**. Go west and push the next boulder **down**. Walk around it on the left, smash the rock below it and push it back **up**. Go east, smash one more rock and push the last boulder **right**.
+ - **1F again.** Cross the bridge east, Rock Climb down, and go under the bridge you just crossed.
+ - **B1F.** Surf north, climb the waterfall, then follow the water west and south.
+ - **1F, last time.** Go under the long bridge, loop round and Rock Climb up onto it. The League is at the north end.
+@ v1 v2 v3 v4 v5
+Stuck on a boulder? Take the stairs and come back: they all reset. The whole floors, with every item, are below. The blocked door on the east side of 1F leads to Route 224 after the League.
+@ vr1 vr2
 3. **Pokémon League.** Climb one more waterfall to the main building. Barry battles you inside the League's Pokémon Center (Lv. 47–51).
 4. **Prepare.** Buy Full Restores, Revives and Full Heals, and save. Once you enter, you can't leave until you win or lose.
 ### Elite Four 1: Aaron (Bug)
@@ -257,10 +264,13 @@ Aim for **Lv. 58–62**. You fight all five battles in a row with no Pokémon Ce
 | Rotom | Old Chateau | The TV at night, any time after you get Cut; Lv. 20
 | Spiritomb | Route 209 | Odd Keystone in the Hallowed Tower plus 32 Underground greetings; Lv. 25
 **Catching tips:** save before every legendary. Leave it at 1 HP with False Swipe, put it to sleep or paralyze it, and throw Dusk Balls at night or in caves.
-### 4. Other goals
+### 4. Route 224, through the back of Victory Road
+Start from the League side of Victory Road. Rock Climb down, circle back east to the door that was blocked, then cross three rooms. In the second room, push the first boulder **up** twice, the next one **left**, and the one above it **up** twice. You need Surf, Strength and Rock Climb.
+@ b0 b1 b2 b3
+### 5. Other goals
 [] Win the Silver and Gold prints at each Battle Frontier facility
 [] Beat every Gym Leader rematch at the Battleground
-[] Explore Route 224, through the back of Victory Road
+[] Explore Route 224 (route above)
 !catch
 [Bulbapedia Part 21](B21) · [Part 24](B24) · [Part 25](B25) · [Part 26](B26)
 # Honey Tree route

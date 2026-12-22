@@ -12,7 +12,7 @@ def words(s):
 def species(s):
     n=title(s.replace('SPECIES_','')); return {'Mr Mime':'Mr. Mime','Mime Jr':'Mime Jr.','Porygon Z':'Porygon-Z','Porygon2':'Porygon2','Farfetchd':"Farfetch'd",'Nidoran F':'Nidoran♀','Nidoran M':'Nidoran♂','Ho Oh':'Ho-Oh'}.get(n,n)
 class Space:
-    def __init__(s,W,H): s.W=W; s.H=H; s.g=[[' ']*W for _ in range(H)]; s.zone=[[None]*W for _ in range(H)]; s.wall={}
+    def __init__(s,W,H): s.W=W; s.H=H; s.g=[[' ']*W for _ in range(H)]; s.zone=[[None]*W for _ in range(H)]; s.wall={}; s.alt={}; s.lift=()
 class Game:
     def party(s,t): return ', '.join(f"{species(p['species'])} {p['level']}" for p in t['party'])
 class Plat(Game):
@@ -71,7 +71,34 @@ class Plat(Game):
                     for y in range(round(cz+bb[2]*sz-.2),round(cz+(bb[2]+bb[5])*sz+.2)):
                         for x in range(round(cx+bb[0]*sx-.2),round(cx+(bb[0]+bb[3])*sx+.2)):
                             if 0<=x<32 and 0<=y<32 and S.g[my*32+y][mx*32+x]=='#': S.g[my*32+y][mx*32+x]='B'
+        S.alt=s.alt(gid)
+        for z,x,y in (('iron_island_b1f_right_room',10,23),('iron_island_b2f_left_room',18,44),('iron_island_b3f',8,11)):   # lifts: platform_lift.c, floors 1 and 9
+            if s.hdr(z)['mapGroup']==gid: S.lift={(X,Y) for X in range(x,x+3) for Y in range(y,y+2)}; [S.alt.setdefault(p,set()).update((1,9)) for p in S.lift]
         return S
+    @functools.lru_cache(None)
+    def alt(s,gid):
+        """Floor heights in tiles, {(x, y): {height, ...}}: a tile under a bridge has two. From the BDHC block at the end of each map file."""
+        out={}
+        for my,r in enumerate(s.G[gid]['maps']):
+            for mx,n in enumerate(r):
+                if n=='MAP_NONE': continue
+                b=open(P+'res/field/mapmodels/data/map_data_'+n[4:]+'.bin','rb').read(); a,p,m,_=struct.unpack('<4I',b[:16]); d=b[16+a+p+m:]
+                if d[:4]!=b'BDHC': continue
+                np,nn,nc,npl,_,_=struct.unpack('<6H',d[4:16]); o=16
+                pts=[struct.unpack('<2i',d[o+8*i:o+8*i+8]) for i in range(np)]; o+=8*np
+                nor=[struct.unpack('<3i',d[o+12*i:o+12*i+12]) for i in range(nn)]; o+=12*nn
+                con=struct.unpack(f'<{nc}i',d[o:o+4*nc]); o+=4*nc
+                for i in range(npl):
+                    p1,p2,k,q=struct.unpack('<4H',d[o+8*i:o+8*i+8]); N=nor[k]
+                    if not N[1]: continue
+                    x0,x1=sorted((pts[p1][0],pts[p2][0])); z0,z1=sorted((pts[p1][1],pts[p2][1]))
+                    for y in range(max(0,z0//65536+15),min(32,z1//65536+18)):
+                        Z=(y-16)*65536+32768
+                        if not z0<=Z<=z1: continue
+                        for x in range(max(0,x0//65536+15),min(32,x1//65536+18)):
+                            X=(x-16)*65536+32768
+                            if x0<=X<=x1: out.setdefault((mx*32+x,my*32+y),set()).add(round(-((N[0]*X+N[2]*Z)/4096+con[q])/N[1]/16,2))
+        return out
     @functools.lru_cache(None)
     def ev(s,z):
         try: return json.load(open(P+f'res/field/maps/{z}/events.json'))
@@ -216,7 +243,58 @@ def nbrs(S,x,y,ab,extra=()):
             if 0<=X<S.W and 0<=Y<S.H and ok(S.g[Y][X],ab): yield X,Y,2
             continue
         if ok(c,ab) or (X,Y) in extra: yield X,Y,COST.get(c,1)
+STEP=1.25   # the game blocks a step up or down of 20 units (1.25 tiles) or more
+def near(S,x,y,h):
+    c=S.alt.get((x,y)); return min(c,key=lambda q:abs(q-h)) if c else h
+def walk(S,a,b,ab,avoid={},boulders=(),rocks=(),solid=(),cap=3000000):
+    """Shortest walk that knows floor heights (so it can't hop off a bridge) and, with boulders, pushes them the way Strength does.
+    Returns (tiles, pushes [(from, to)])."""
+    ex={a,b}; boulders=frozenset(boulders); rocks=frozenset(rocks); solid=set(solid)-ex
+    D8={(0,1):'v',(0,-1):'^',(-1,0):'<',(1,0):'>'}; climb='CF'; est={}
+    if boulders:   # distance to the goal with no boulders in the way: keeps the search short
+        rev={}
+        for y in range(S.H):
+            for x in range(S.W):
+                if S.g[y][x] in '# B' and (x,y) not in ex: continue
+                for X,Y,_ in nbrs(S,x,y,ab,ex): rev.setdefault((X,Y),[]).append((x,y))
+        est={b:0}; q=[b]
+        for u in q:
+            for v in rev.get(u,()):
+                if v not in est and v not in solid: est[v]=est[u]+1; q.append(v)
+        if a not in est: return None,[]
+    D={}; pr={}; Q=[]; n=0
+    for h in S.alt.get(a,{0}): u=(*a,h,boulders,rocks); D[u]=0; heapq.heappush(Q,(est.get(a,0),n,u)); n+=1
+    done=set()
+    while Q and len(done)<cap:
+        _,_,u=heapq.heappop(Q)
+        if u in done: continue
+        done.add(u); x,y,h,R,K=u; d=D[u]
+        if (x,y)==b:
+            p=[u]
+            while p[-1] in pr: p.append(pr[p[-1]])
+            p=p[::-1]; t=[]
+            for q in p:
+                if not t or t[-1]!=q[:2]: t.append(q[:2])
+            return t,[(next(iter(i[3]-j[3])),next(iter(j[3]-i[3]))) for i,j in zip(p,p[1:]) if i[3]!=j[3]]
+        if (x,y) in S.lift:
+            for k in S.alt[(x,y)]:
+                v=(x,y,k,R,K)
+                if d+3<D.get(v,1e9): D[v]=d+3; pr[v]=u; n+=1; heapq.heappush(Q,(d+3+est.get((x,y),0),n,v))
+        for X,Y,c in nbrs(S,x,y,ab,ex):
+            if (X,Y) in solid or boulders and (X,Y) not in est: continue
+            jump=abs(X-x)+abs(Y-y)==2; h2=near(S,X,Y,h-(1.5 if jump else 0))
+            if not jump and abs(h2-h)>=STEP and S.g[Y][X] not in climb and S.g[y][x] not in climb: continue
+            R2,K2=R,K; c+=avoid.get((X,Y),0)
+            if (X,Y) in K: K2=K-{(X,Y)}; c+=4
+            if (X,Y) in R:
+                T=(2*X-x,2*Y-y)
+                if jump or T in R or T in K or T in solid or T==b or not(0<=T[0]<S.W and 0<=T[1]<S.H) or not ok(S.g[T[1]][T[0]],()) or abs(near(S,*T,h2)-h2)>=STEP: continue
+                v=(x,y,h,R-{(X,Y)}|{T},K); c=2
+            else: v=(X,Y,h2,R2,K2)
+            if d+c<D.get(v,1e9): D[v]=d+c; pr[v]=u; n+=1; heapq.heappush(Q,(d+c+est.get(v[:2],0),n,v))
+    return None,[]
 def path(S,a,b,ab,avoid={},region=None):
+    if S.alt: return walk(S,a,b,ab,avoid)[0]
     ex={a,b}; D={a:0}; pr={}; h=[(0,a,None)]; done=set()
     while h:
         d,u,_=heapq.heappop(h)
