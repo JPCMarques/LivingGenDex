@@ -264,7 +264,7 @@ Aim for **Lv. 58–62**. You fight all five battles in a row with no Pokémon Ce
 !catch
 [Bulbapedia Part 21](B21) · [Part 24](B24) · [Part 25](B25) · [Part 26](B26)
 # Honey Tree route
-Sinnoh has **21 Honey Trees**, one per area. This loop visits all of them in nine flights. Do it once to spread the Honey, wait 6 hours, then do it again to collect.
+Sinnoh has **21 Honey Trees**, one per area. This loop visits all of them in ten flights. Do it once to spread the Honey, wait 6 hours, then do it again to collect.
 **You need:** 21 Honey (100 each from the man in Floaroma Meadow, or 1,000 for ten), Fly, Cut, Rock Smash, Surf and the Bicycle. Defog helps on Route 210. Before you have Surf, skip trees 5, 9 and 10.
 @ h0
 ### How the trees work
