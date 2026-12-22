@@ -41,18 +41,19 @@ table{border-collapse:collapse;width:100%;font-size:.92rem}
 th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
 th{background:var(--bg);font-weight:600;position:sticky;top:0}
 tr:last-child td{border-bottom:0}
-.money{font-variant-numeric:tabular-nums}
-.money td:first-child{min-width:8.5em}
-.money .n{white-space:nowrap}
+.stack{font-variant-numeric:tabular-nums}
+.stack td:first-child{min-width:8.5em}
+.stack .n{white-space:nowrap}
 @media (max-width:640px){
-  .tabs button{padding:10px 9px}
-  .money tr:first-child{display:none}
-  .money tr{display:block;padding:10px 12px;border-bottom:1px solid var(--line)}
-  .money tr:last-child{border-bottom:0}
-  .money td{display:block;padding:2px 0;border:0}
-  .money td:first-child{color:var(--muted);font-size:.86rem}
-  .money td[data-l]::before{content:attr(data-l) ": ";color:var(--muted)}
-  .money .n.none{display:none}
+  nav.tabs{gap:0;justify-content:space-between;flex-wrap:nowrap}
+  .tabs button{padding:10px 3px;font-size:clamp(.72rem,3.7vw,.95rem);white-space:nowrap}
+  .stack tr:first-child{display:none}
+  .stack tr{display:block;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .stack tr:last-child{border-bottom:0}
+  .stack td{display:block;padding:2px 0;border:0}
+  .stack td:first-child{color:var(--muted);font-size:.86rem}
+  .stack td[data-l]::before{content:attr(data-l) ": ";color:var(--muted)}
+  .stack .n.none{display:none}
 }
 .guide a.dex{text-decoration:none;border-bottom:1px dotted currentColor}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
@@ -276,3 +277,4 @@ tr.is-done td.tleft span{color:var(--done-ink);font-weight:600}
 .catch ul{margin:0;padding-left:0;list-style:none}
 .guide .catch li{margin:.35em 0}
 @media (max-width:700px){ .walk .toc{columns:1} .wm-lab{font-size:9px} .wm-pin{width:16px;height:16px;font-size:10px} .wm-mk{width:7px;height:7px;border-width:1px} .wm-mk.k-P,.wm-mk.k-M,.wm-mk.k-G{width:12px;height:12px;font-size:8px} }
+@media (max-width:350px){ .top-actions,.gen-pick{min-width:0} .gen-pick{flex:1 1 0} .gen-pick select{width:100%;min-width:0} #backup-btn{padding-left:8px;padding-right:8px} }

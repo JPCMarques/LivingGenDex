@@ -125,7 +125,7 @@
         "<h3>Double your prize money first</h3>" + ul(m.boost) +
         "<p>Give the coin to a Pokémon that takes part in the battle. It only affects trainer battles, not items you sell.</p>" +
         "<h3>Best methods, in the order you unlock them</h3>" +
-        '<div class="tablewrap"><table class="money"><tr><th>When</th><th>How</th><th>Pays</th><th>Ultra Balls</th></tr>' +
+        '<div class="tablewrap"><table class="stack"><tr><th>When</th><th>How</th><th>Pays</th><th>Ultra Balls</th></tr>' +
         m.rows.map(function (r) {
           return "<tr><td>" + r[0] + "</td><td>" + r[1] + '</td><td data-l="Pays">' + r[2] + '</td><td class="n' + (r[3] ? "" : " none") + '" data-l="Ultra Balls">' + (r[3] ? "≈ " + Math.floor(r[3] / m.ball).toLocaleString("en-US") : "—") + "</td></tr>";
         }).join("") + "</table></div>" +

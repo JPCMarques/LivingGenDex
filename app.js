@@ -161,7 +161,7 @@
     location.hash = "gen" + gen + (view === "guide" ? "" : "/" + view);
   }
   function fromHash() {
-    var m = /gen(\d+)(?:\/(tracker|walkthrough|money)(?:\/(\w+))?)?/.exec(location.hash);
+    var m = /gen(\d+)(?:\/(tracker|walkthrough|money|moves)(?:\/(\w+))?)?/.exec(location.hash);
     var g = m && DEX[m[1]] ? m[1] : (state.gen || GENS[0]);
     var v = m && m[2] || "guide";
     if (v === "walkthrough" && !Walkthrough.has(g)) v = "guide";
@@ -178,15 +178,17 @@
     $("tab-walkthrough").setAttribute("aria-selected", v === "walkthrough");
     $("tab-walkthrough").hidden = !Walkthrough.has(g);
     $("view-walkthrough").hidden = v !== "walkthrough";
-    $("tab-money").setAttribute("aria-selected", v === "money");
-    $("view-money").hidden = v !== "money";
-    $("boxes-sec").hidden = v === "walkthrough" || v === "money";
+    ["money", "moves"].forEach(function (t) {
+      $("tab-" + t).setAttribute("aria-selected", v === t);
+      $("view-" + t).hidden = v !== t;
+    });
+    $("boxes-sec").hidden = v !== "guide" && v !== "tracker";
     $("view-guide").hidden = v !== "guide";
     $("view-tracker").hidden = v !== "tracker";
     if (genChanged) { walkGen = null; $("walk").innerHTML = ""; renderGuide(); fillCarts(); renderBoxes(); }
     renderTracker();
     if (v === "walkthrough") renderWalk();
-    if (v === "money") renderMoney();
+    if (v === "money" || v === "moves") renderExtra(v);
     if (genChanged || viewChanged || !booted) {
       if (!restoreScroll(g + "/" + v)) {
         // first visit: start at the top of this view, below the boxes, if already scrolled past them
@@ -279,12 +281,12 @@
     buildSteps(el, d);
     buildTime(el, d);
   }
-  // ---------- money (text in money.js) ----------
-  function renderMoney() {
-    var root = $("money");
+  // ---------- Money and Moves tabs (text in money.js and moves.js) ----------
+  function renderExtra(v) {
+    var root = $(v);
     if (root.dataset.gen === state.gen) return;
     root.dataset.gen = state.gen;
-    root.innerHTML = Money.html(state.gen);
+    root.innerHTML = (v === "money" ? Money : Moves).html(state.gen);
     linkNames(root, DEX[state.gen]);
   }
 
