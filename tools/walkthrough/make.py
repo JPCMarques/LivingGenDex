@@ -161,6 +161,7 @@ def make(gen):
     for ln in src:
         if not ln.strip(): continue
         if ln.startswith(' - '):
+            assert st, 'sub-bullet with no list open (put maps after the bullets): '+ln
             if len(st)<2: 
                 o[-1]=o[-1][:-5]; o.append('<ul>'); st.append('</ul></li>')
             o.append('<li>'+inl(ln[3:])+'</li>'); continue

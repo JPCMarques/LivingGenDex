@@ -18,7 +18,7 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - `walkthrough.js`: the Walkthrough tab (Gens 4 and 5 only; `HAS`): loads `walkthrough-gen{N}.js` on first visit and draws its
   tile maps as SVG, plus marker switches and the enlarged view.
 - `walkthrough-gen4.js` (Platinum), `walkthrough-gen5.js` (Black 2, White 2 notes): **generated**, don't edit. Text lives in
-  `tools/walkthrough/text-gen{N}.md`, map panels in `maps_gen{N}.py`, catch lists and boss tables in `make.py`; see the README there.
+  `tools/walkthrough/text-gen{N}.md`, map panels in `maps_gen{N}.py` (routes in both games follow floor heights and solve Strength boulders), catch lists and boss tables in `make.py`; see the README there.
 - `money.js`: the Money tab (every gen): hand-written methods, renders through `Money.html(gen)`. Prize amounts for Gens 3–5 were computed from the
   decompilations (last Pokémon's level × 4 × class value, ×2 for doubles, ×2 with the Amulet Coin); Gens 6–9 come from the sources listed in each entry. No glitches.
 - `moves.js`: the Moves tab (every gen): Move Reminder and Move Deleter places, prices, Heart Scales and when the guide needs them; `Moves.html(gen)`.

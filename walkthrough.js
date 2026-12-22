@@ -6,7 +6,7 @@
   var HAS = { 4: 1, 5: 1 };
   var NS = "http://www.w3.org/2000/svg";
   var KINDS = { i: "Item", h: "Hidden item", t: "Trainer", r: "Rock Smash rock", c: "Cut tree", o: "Strength boulder", P: "Pokémon Center", M: "Poké Mart", G: "Gym" };
-  var CLASS = { "#": "x", B: "b", g: "g", d: "d", w: "w", s: "s", n: "n", m: "m", i: "i", b: "br", D: "dr", F: "wf", C: "rc", S: "sl", v: "lg", "^": "lg", "<": "lg", ">": "lg" };
+  var CLASS = { "#": "x", B: "b", g: "g", d: "d", w: "w", s: "s", n: "n", m: "m", i: "i", b: "br", D: "dr", F: "wf", C: "rc", S: "sl", O: "ho", v: "lg", "^": "lg", "<": "lg", ">": "lg" };
   var prefs = { i: 1, h: 0, t: 1 };
   try { Object.assign(prefs, JSON.parse(localStorage.getItem("livingdex:walkmap") || "{}")); } catch (e) { /* ignore */ }
 
@@ -148,7 +148,7 @@
       l.appendChild(c); l.appendChild(el("i", "wm-dot k-" + k[0])); l.appendChild(document.createTextNode(k[1])); f.appendChild(l);
     });
     var key = el("div", "wm-colors");
-    [["p", "Path"], ["g", "Tall grass"], ["d", "Dark or very tall grass"], ["w", "Water"], ["s", "Sand"], ["n", "Snow"], ["m", "Mud"], ["i", "Ice"], ["br", "Bridge"], ["b", "Building"], ["x", "Trees, walls, cliffs"], ["lg", "Ledge (one way)"], ["rc", "Rock Climb"], ["wf", "Waterfall"], ["sl", "Bike slope"]].forEach(function (k) {
+    [["p", "Path"], ["g", "Tall grass"], ["d", "Dark or very tall grass"], ["w", "Water"], ["s", "Sand"], ["n", "Snow"], ["m", "Mud"], ["i", "Ice"], ["br", "Bridge"], ["b", "Building"], ["x", "Trees, walls, cliffs"], ["lg", "Ledge (one way)"], ["rc", "Rock Climb"], ["wf", "Waterfall"], ["sl", "Bike slope"], ["ho", "Hole for a boulder"]].forEach(function (k) {
       var s = el("span"); s.appendChild(el("i", "sw wt-" + k[0])); s.appendChild(document.createTextNode(k[1])); key.appendChild(s);
     });
     [["r", "Rock Smash rock"], ["c", "Cut tree"], ["o", "Strength boulder"]].forEach(function (k) {

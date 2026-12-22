@@ -81,7 +81,7 @@ class Ctx:
                 if prev:
                     if 'push' in a2:
                         M=[m for z in zones for m in g.marks(z)]; at=lambda k:{(m[1],m[2]) for m in M if m[0] in k}
-                        r,ps=walk(S,prev,p,a2,{},at('o'),at('r'),at('it')); s.pushes[pid]=ps
+                        r,ps=walk(S,prev,p,a2,{},at('o'),at('r'),at('it')); s.pushes.setdefault(pid,[]).extend(ps)
                     else: r=path(S,prev,p,a2,av)
                     if not r: s.err.append(f'{pid}: no path {prev}->{p} ({a})'); prev=p; pts and paths.append(pts); pts=[]; continue
                     pts+=r if not pts else r[1:]
@@ -106,14 +106,17 @@ class Ctx:
                 d=(b[0]-a[0],b[1]-a[1])
                 if st and st[-1][2]==a and st[-1][1]==d: st[-1][2]=b; st[-1][3]+=1
                 else: st.append([a,d,b,1])
-            P_[1:1]=[(a,'Push '+{(0,1):'down',(0,-1):'up',(1,0):'right',(-1,0):'left'}[d]+(f' {n}×' if n>1 else '')) for a,d,b,n in st]
+            c2=.5 if S.big else 0   # centre of a 2x2 boulder
+            into=lambda b:S.big and any((b[0]+i,b[1]-j) in S.hole for i in (0,1) for j in (0,1))
+            P_[1:1]=[((a[0]+c2,a[1]-c2),'Push '+{(0,1):'down',(0,-1):'up',(1,0):'right',(-1,0):'left'}[d]+(f' {n}×' if n>1 else '')+(', into the hole' if into(b) else '')) for a,d,b,n in st]
         if fit:   # crop to the route
             X=[p[0] for q in paths for p in q]+[q[0][0] for q in P_]; Y=[p[1] for q in paths for p in q]+[q[0][1] for q in P_]
-            crop=(max(0,min(X)-fit),max(0,min(Y)-fit),min(S.W-1,max(X)+fit),min(S.H-1,max(Y)+fit))
+            crop=tuple(map(int,(max(0,min(X)-fit),max(0,min(Y)-fit),min(S.W-1,max(X)+fit),min(S.H-1,max(Y)+fit))))
         if crop: x0,y0,x1,y1=crop
         else:
             xs=[p[0] for p in reach]; ys=[p[1] for p in reach]
             x0,x1,y0,y1=max(0,min(xs)-pad),min(S.W-1,max(xs)+pad),max(0,min(ys)-pad-1),min(S.H-1,max(ys)+pad)
+        if S.big and P_: y0=min(y0,int(min(q[0][1] for q in P_))-max(2,round((x1-x0+1)*.08)))   # room for the pin of a door in the top row, on phones too
         near=set()
         for (x,y) in reach:
             for dx in range(-3,4):
@@ -122,7 +125,8 @@ class Ctx:
         for y in range(y0,y1+1):
             r=''
             for x in range(x0,x1+1):
-                c=S.g[y][x]
+                if y<0: r+='#'; continue
+                c='O' if (x,y) in S.hole else S.g[y][x]
                 if not over or S.zone[y][x] in zones or (x,y) in reach or 1:
                     if c in 'Dv^<>CFS': c=c if ((x,y) in near and inz(x,y)) else '#'
                     elif c=='B': c='B' if (x,y) in near else '#'
@@ -136,7 +140,7 @@ class Ctx:
             for k,x,y,n in g.marks(z):
                 if k in hide or not(x0<=x<=x1 and y0<=y<=y1) or (k,x,y) in seen or not inz(x,y): continue
                 if k=='t' and only is None and 0: continue
-                seen.add((k,x,y)); mk.append([k,x-x0,y-y0,n])
+                seen.add((k,x,y)); mk.append([k,x-x0,y-y0,n] if k!='o' or not S.big else [k,x-x0+.5,y-y0-.5,n])
         for (d,x,y,w,h),z in W:
             if not(x0<=x<=x1 and y0<=y<=y1): continue
             k='P' if re.search(r'pokecenter_1f|pokemon_center',d) else 'M' if d.endswith('_mart') else 'G' if re.search(r'_gym(_entrance_room|_room_1|_2)?$',d) and 'dp_gym' not in d and 'gym' not in z else None

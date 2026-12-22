@@ -105,8 +105,13 @@ Castelia's waterfront is one long curve with a pier on the outside of each stree
 @ r6 mc
 1. **Route 6.** Meet Cheren at the Season Research Lab: he gives you **HM03 Surf**. The scientists also give you a **Deerling**.
 2. **Cobalion** runs off at the bridge further on. You can catch it later on Route 13.
-3. **Side trips:** Mistralton Cave (Surf east of the lab) has **Axew**. The Relic Passage has an entrance next to the PWT and runs all the way back to Castelia.
-@ rp2 rp1
+3. **Side trips:** all of them need Strength. Boulders that fill a hole make a bridge.
+ - **Mistralton Cave** (Surf east of the lab) has **Axew**. Push two boulders on the way up to 2F, and two more there to reach the Guidance Chamber.
+ - **Relic Passage.** The entrance is next to the PWT, and it runs all the way back to Castelia. In the last part, push the boulder right into the hole and hop down the ledge: you can't come back that way.
+ - **Volcarona** (Lv. 35). In the middle part of the Relic Passage, go to the north-east corner and push the boulder up into the hole. Inside the Relic Castle, leave the first two rooms by the right door, take the stairs in the third and walk up to it.
+@ mc2
+@ rp3 rp2 rp1
+@ vo1
 4. **Chargestone Cave.** Push the floating blue crystals aside. The route on the map takes the short way through 1F; the lower floors have items and the best odds for **Tynamo**.
 @ cc1 cc2
 5. **Mistralton City.** Skyla is ready at once. Celestial Tower, on Route 7, is good training first.
@@ -167,14 +172,14 @@ This is the longest leg: you cross eastern Unova from the airstrip to the sea, t
 # Team Plasma's endgame
 @ r22 sea1
 1. **Route 22**, west of Humilau. **Terrakion** (Lv. 45) appears and can be caught. Colress gives you the **Colress Machine**.
-2. **Route 21 and Seaside Cave.** Surf south from Humilau. Push the boulders with Strength, and use the Colress Machine on the big boulder on 1F: it's a **Crustle** (Lv. 42).
+2. **Route 21 and Seaside Cave.** Surf south from Humilau. Inside, hop down the ledges on the west side, go south-east to the water and surf all the way north. Use the Colress Machine on the big boulder there: it's a **Crustle** (Lv. 42). The exit behind it leads to the Frigate.
 @ fri
 3. **Plasma Frigate.** Board from the beach on the east side. A barrier blocks the lower deck:
  - **Black 2:** flip the four switches in the side rooms.
  - **White 2:** get the Plasma Card and work out the password from the grunts' hints.
 4. **Zinzolin** shows you Kyurem and battles you alongside a grunt. The ship then flies off to the Giant Chasm.
 @ gc1 gc2
-5. **Giant Chasm.** Enter from Route 22 and walk through the first cave to the forest in the crater, where the Frigate has landed.
+5. **Giant Chasm.** Enter from Route 22, push the boulder left into the hole and follow the first cave to the forest in the crater, where the Frigate has landed.
 6. **Back on board.** Beat the grunts, one of the Shadow Triad (two Pawniard 49, plus a Lv. 51 partner), then **Colress** (Magneton, Metang, Beheeyem and Magnezone 50, Klinklang 52). Fire and Ground cover almost his whole team.
 7. **Kyurem's cave.** Ghetsis attacks you, and N arrives with Zekrom. Kyurem absorbs it, and you must beat **Black Kyurem** (Lv. 55). You can't catch it yet. **White 2:** N has Reshiram and you face White Kyurem.
 8. **Ghetsis:** Cofagrigus, Seismitoad, Eelektross, Drapion and Toxicroak 50, Hydreigon 52. Fighting moves hit Hydreigon hard, and Toxicroak has Poison moves, so don't rely on one Pokémon.
@@ -184,11 +189,16 @@ This is the longest leg: you cross eastern Unova from the airstrip to the sea, t
 # Elite Four and Champion Iris
 Aim for **Lv. 58–62**. You can take the Elite Four in any order, but there's no healing between battles except your own items.
 @ r23 vr1
-1. **Route 23.** Leave the Giant Chasm by its western exit and follow the route north. The old man across the river gives you **TM35 Flamethrower** (needs Surf).
+1. **Route 23.** Leave the Giant Chasm by its western exit (pin 4 on the first cave's map) and follow the route north. The old man across the river gives you **TM35 Flamethrower** (needs Surf).
 2. **Victory Road entrance.** N meets you and gives you **HM05 Waterfall**, for optional areas inside. The gates then check your eight badges.
-@ vr3
-3. **Victory Road.** Go up the cliffs and through the forest section. **Hugh** battles you near the end (Unfezant, his monkey and Bouffalant at Lv. 55, starter at Lv. 57).
-4. **Pokémon League.** Heal, stock up and save. Pick any of the four rooms, then use the statue in the middle for the Champion.
+3. **Victory Road.** You need Strength. The two versions take different ways in and meet at the climb to the forest.
+ - **Black 2.** Go straight north, push the boulder **left** once and then **up** into the hole. Carry on north, then west to the door. Cross the second cave past the grass. In the third, push the right boulder **up** into the hole.
+ - **White 2.** Go north, then west over the bridge. Push the boulder **left** twice and **up** into the hole, and take the north-west door. Cross the side cave and the second cave. In the third, push the left boulder **up** into the hole.
+ - **Both.** Climb up, then go north through the forest and the last cave.
+4. **Hugh** battles you near the end (Unfezant, his monkey and Bouffalant at Lv. 55, starter at Lv. 57).
+5. **Pokémon League.** Heal, stock up and save. Pick any of the four rooms, then use the statue in the middle for the Champion.
+@ va vb vc vd vr3 ve
+@ wa wb wc wd
 ### Shauntal (Ghost)
 > elite_four_shauntal
 - Dark and Ghost moves cover the whole team. Golurk is immune to Electric.
@@ -222,9 +232,10 @@ Aim for **Lv. 58–62**. You can take the Elite Four in any order, but there's n
 4. **New areas:** Clay Tunnel in Driftveil leads to the Underground Ruins and Twist Mountain; Icirrus City, Nacrene City and the original Black and White towns are open again.
 5. **Black Tower** in Black City, for tough battles and Alder's grandson Benga. **White 2:** White Treehollow in White Forest.
 ### 2. N, Zekrom and Kyurem
-1. **N's Castle.** Go back through Victory Road to the ruins of the castle and beat **N**. He gives you the **Dark Stone**. **White 2:** the Light Stone.
+1. **N's Castle.** From the League, go back down into Victory Road's forest, through the side cave and past the castle ruins (maps below), and beat **N**. He gives you the **Dark Stone**. **White 2:** the Light Stone.
 2. **Dragonspiral Tower**, north of Icirrus City. Use the stone at the top to battle **Zekrom** (Lv. 70). **White 2:** Reshiram.
 3. **Giant Chasm.** With Zekrom caught, **Kyurem** (Lv. 70) waits in its cave. You also get the DNA Splicers there, but keep Kyurem unfused for your living dex.
+@ na nb nc
 ### 3. Legendary Pokémon
 | Pokémon | Where | What you need
 | Cobalion | Route 13 | From the story on; Lv. 45, or Lv. 65 if you come back after the League

@@ -12,7 +12,7 @@ def words(s):
 def species(s):
     n=title(s.replace('SPECIES_','')); return {'Mr Mime':'Mr. Mime','Mime Jr':'Mime Jr.','Porygon Z':'Porygon-Z','Porygon2':'Porygon2','Farfetchd':"Farfetch'd",'Nidoran F':'Nidoran♀','Nidoran M':'Nidoran♂','Ho Oh':'Ho-Oh'}.get(n,n)
 class Space:
-    def __init__(s,W,H): s.W=W; s.H=H; s.g=[[' ']*W for _ in range(H)]; s.zone=[[None]*W for _ in range(H)]; s.wall={}; s.alt={}; s.lift=()
+    def __init__(s,W,H): s.W=W; s.H=H; s.g=[[' ']*W for _ in range(H)]; s.zone=[[None]*W for _ in range(H)]; s.wall={}; s.alt={}; s.lift=(); s.layer={}; s.slip={}; s.hole=set(); s.big=0
 class Game:
     def party(s,t): return ', '.join(f"{species(p['species'])} {p['level']}" for p in t['party'])
 class Plat(Game):
@@ -139,6 +139,17 @@ class BW2(Game):
         for i in('exterior','interior'):
             for f in glob.glob(B+f'res/field/props/{i}/models/*/*/data.json'):
                 s.pb.setdefault(json.load(open(f))['res_id'],f.replace('data.json','model.glb'))
+        t=open(B+'src/field/map/map_chunk_height.c').read(); I=lambda n:[int(v,16) for v in re.findall(r'-?0x[0-9a-f]+',re.search(n+r'\[\] = \{(.*?)\};',t,re.S)[1])]
+        v=I('MAP_HEIGHT_SLOPE_TABLE'); s.slope=[v[i:i+3] for i in range(0,len(v),3)]; s.off=I('MAP_HEIGHT_OFFSET_TABLE')
+    def height(s,r,sp):
+        """Floor height (in tiles) at the middle of a tile: FieldChunkAccessor_GetTerrainCore. A split tile's middle is on its second plane."""
+        X,Z=(int(r['x'])*16+8-256),(int(r['z'])*16+8-256)
+        if 'shape' in r:
+            if r['shape']=='0': n,o=s.slope[int(r['slope'])],s.off[int(r['offset'])]
+            elif r['shape']=='2': q=sp[int(r['offset'])]; n,o=s.slope[int(q['slope1'])],s.off[int(q['offset1'])]
+            else: return 0
+        else: n,o=[int(r['normal1_'+k]) for k in 'xyz'],int(r['offset1'])
+        return round(-(o+n[0]*X-n[2]*Z)/n[1]/16,2) if n[1] else 0
     @functools.lru_cache(None)
     def zn(s,z): return json.load(open(B+f'res/field/zones/{z}.json'))
     def space_id(s,z): return s.zn(z)['matrix']
@@ -158,6 +169,7 @@ class BW2(Game):
         f=v>>16;k=v&0xffff
         if k in(0x72,0x73,0x74,0x75): return {0x72:'>',0x73:'<',0x74:'^',0x75:'v'}[k]
         if k==0x40: return 'F'
+        if k in(0x41,0x44): return 'w'   # surf edge: the shore tile you hop over
         if f&1: return '#'
         if k in(0x3d,0x3e,0x3f,0x42,0x43,0x94,0x95,0x96,0x97): return 'w'
         if k in(4,5,0x21): return 'g'
@@ -170,7 +182,7 @@ class BW2(Game):
         return '.'
     @functools.lru_cache(None)
     def space(s,gid):
-        m=json.load(open(B+'res/field/matrices/'+gid[11:].lower()+'.json')); M=m['maps']; H=len(M); W=len(M[0]); S=Space(W*32,H*32); S.norail=0
+        m=json.load(open(B+'res/field/matrices/'+gid[11:].lower()+'.json')); M=m['maps']; H=len(M); W=len(M[0]); S=Space(W*32,H*32); S.norail=0; S.big=1
         Z=m.get('zones')
         for my in range(H):
             for mx in range(W):
@@ -181,13 +193,19 @@ class BW2(Game):
                 if not ts: S.norail+=1; continue
                 zn=Z[my][mx] if Z else None; zn=zn and zn[5:].lower()
                 for li,t in enumerate(ts):
+                    u=t.replace('.csv','_splits.csv'); sp=list(csv.DictReader(open(u))) if os.path.exists(u) else []
                     for r in csv.DictReader(open(t)):
                         x,y=mx*32+int(r['x']),my*32+int(r['z'])
                         if y>=S.H or x>=S.W: continue
                         c=s.cls(int(r['tile_type'])); S.zone[y][x]=zn
                         if li==0 or S.g[y][x] in '# ': S.g[y][x]=c
                         k=int(r['tile_type'])&0xffff
-                        if 0x51<=k<=0x58: S.wall[(x,y)]={0x51:'E',0x52:'W',0x53:'N',0x54:'S',0x55:'NE',0x56:'NW',0x57:'SE',0x58:'SW'}[k]
+                        if len(ts)>1 and int(r['tile_type'])&0xff==0xff: continue   # no floor on this layer
+                        h=s.height(r,sp); S.alt.setdefault((x,y),set()).add(h); w=''
+                        if k==0x1d: S.hole.add((x,y)); c=S.g[y][x]='.'   # Strength hole: only walkable once a boulder fills it
+                        if 0x76<=k<=0x79: S.slip[(x,y)]={0x76:(-1,0),0x77:(1,0),0x78:(0,1),0x79:(0,-1)}[k]   # slides you back: no way against it
+                        if 0x51<=k<=0x58: w=S.wall[(x,y)]={0x51:'E',0x52:'W',0x53:'N',0x54:'S',0x55:'NE',0x56:'NW',0x57:'SE',0x58:'SW'}[k]
+                        if len(ts)>1: S.layer.setdefault((x,y,h),(c,w))
                 b=open(d+'model.glb','rb').read(); q=struct.unpack('<I',b[12:16])[0]
                 for o in json.loads(b[20:20+q])['nodes']:
                     mm=re.match(r'bw2_prop_\d+_id_(\d+)',o.get('name',''))
@@ -220,7 +238,7 @@ class BW2(Game):
             if isinstance(sc,dict) and 'trainer' in sc:
                 if not sc.get('second'): out.append(('t',x,y,s.trainer(sc['trainer'][8:].lower())))
             elif str(sc).startswith('ItemBall_'): out.append(('i',x,y,words(re.sub(r'\d$','',str(sc).split('_')[-1]) if not re.search(r'(TM|HM)\d+$',str(sc)) else str(sc).split('_')[-1])))
-            elif 'STRENGTH' in o['model'] or 'BOULDER' in o['model']: out.append(('o',x,y,''))
+            elif 'StrengthBoulder' in str(sc): out.append(('o',x,y,''))
             elif 'CUT' in o['model']: out.append(('c',x,y,''))
         for b in e.get('bg_events',[]):
             if str(b['script']).startswith('HiddenItem_') and b.get('grid'): out.append(('h',b['grid']['x'],b['grid']['y'],words(re.sub(r'\d$','',str(b['script']).split('_')[-1]))))
@@ -246,25 +264,47 @@ def nbrs(S,x,y,ab,extra=()):
 STEP=1.25   # the game blocks a step up or down of 20 units (1.25 tiles) or more
 def near(S,x,y,h):
     c=S.alt.get((x,y)); return min(c,key=lambda q:abs(q-h)) if c else h
+def steps(S,x,y,h,ab,ex=()):
+    """Neighbours of a tile at a height: (x, y, height, cost, class). Two-layer tiles have their own class and walls per layer."""
+    at=lambda X,Y,H:S.layer.get((X,Y,H)) or (S.g[Y][X],S.wall.get((X,Y),''))
+    c0,w0=at(x,y,h); free='CF'
+    for (dx,dy),(p,q) in OPP.items():
+        X,Y=x+dx,y+dy
+        if not(0<=X<S.W and 0<=Y<S.H): continue
+        H=near(S,X,Y,h); c,w=at(X,Y,H)
+        if p in w0 or q in w or S.slip.get((X,Y))==(dx,dy): continue
+        if c in 'v^<>':
+            if {'v':(0,1),'^':(0,-1),'<':(-1,0),'>':(1,0)}[c]!=(dx,dy): continue
+            X+=dx; Y+=dy
+            if not(0<=X<S.W and 0<=Y<S.H): continue
+            H=near(S,X,Y,H-.5); c=at(X,Y,H)[0]
+            if ok(c,ab): yield X,Y,H,2,1
+            continue
+        if not(ok(c,ab) or (X,Y) in ex) or abs(H-h)>=STEP and c not in free and c0 not in free: continue
+        yield X,Y,H,COST.get(c,1),0
 def walk(S,a,b,ab,avoid={},boulders=(),rocks=(),solid=(),cap=3000000):
     """Shortest walk that knows floor heights (so it can't hop off a bridge) and, with boulders, pushes them the way Strength does.
     Returns (tiles, pushes [(from, to)])."""
+    n2=range(1+S.big); cells=lambda r:{(r[0]+i,r[1]-j) for i in n2 for j in n2}   # Black 2's boulders cover 2x2 tiles, up and right of their position
     ex={a,b}; boulders=frozenset(boulders); rocks=frozenset(rocks); solid=set(solid)-ex
-    D8={(0,1):'v',(0,-1):'^',(-1,0):'<',(1,0):'>'}; climb='CF'; est={}
+    est={}
     if boulders:   # distance to the goal with no boulders in the way: keeps the search short
-        rev={}
-        for y in range(S.H):
-            for x in range(S.W):
-                if S.g[y][x] in '# B' and (x,y) not in ex: continue
-                for X,Y,_ in nbrs(S,x,y,ab,ex): rev.setdefault((X,Y),[]).append((x,y))
-        est={b:0}; q=[b]
+        rev={}; q=[(*a,h) for h in S.alt.get(a,{0})]; seen=set(q); end=[]
+        for u in q:
+            if u[:2]==b: end.append(u)
+            for X,Y,H,_,_ in steps(S,*u,ab,ex):
+                if (X,Y) in solid: continue
+                rev.setdefault((X,Y,H),[]).append(u)
+                if (X,Y,H) not in seen: seen.add((X,Y,H)); q.append((X,Y,H))
+        full={u:0 for u in end}; q=list(end)
         for u in q:
             for v in rev.get(u,()):
-                if v not in est and v not in solid: est[v]=est[u]+1; q.append(v)
+                if v not in full: full[v]=full[u]+1; q.append(v)
+        for (x,y,h),n in full.items(): est[(x,y)]=min(n,est.get((x,y),n))
         if a not in est: return None,[]
     D={}; pr={}; Q=[]; n=0
     for h in S.alt.get(a,{0}): u=(*a,h,boulders,rocks); D[u]=0; heapq.heappush(Q,(est.get(a,0),n,u)); n+=1
-    done=set()
+    done=set(); drop={}
     while Q and len(done)<cap:
         _,_,u=heapq.heappop(Q)
         if u in done: continue
@@ -275,21 +315,25 @@ def walk(S,a,b,ab,avoid={},boulders=(),rocks=(),solid=(),cap=3000000):
             p=p[::-1]; t=[]
             for q in p:
                 if not t or t[-1]!=q[:2]: t.append(q[:2])
-            return t,[(next(iter(i[3]-j[3])),next(iter(j[3]-i[3]))) for i,j in zip(p,p[1:]) if i[3]!=j[3]]
+            return t,[(next(iter(i[3]-j[3])),next(iter(j[3]-i[3]))) if j[3]-i[3] else drop[(j,)] for i,j in zip(p,p[1:]) if i[3]!=j[3]]
         if (x,y) in S.lift:
             for k in S.alt[(x,y)]:
                 v=(x,y,k,R,K)
                 if d+3<D.get(v,1e9): D[v]=d+3; pr[v]=u; n+=1; heapq.heappush(Q,(d+3+est.get((x,y),0),n,v))
-        for X,Y,c in nbrs(S,x,y,ab,ex):
+        for X,Y,h2,c,jump in steps(S,x,y,h,ab,ex):
+            if (X,Y) in S.hole and ('f',X,Y) not in K: continue
             if (X,Y) in solid or boulders and (X,Y) not in est: continue
-            jump=abs(X-x)+abs(Y-y)==2; h2=near(S,X,Y,h-(1.5 if jump else 0))
-            if not jump and abs(h2-h)>=STEP and S.g[Y][X] not in climb and S.g[y][x] not in climb: continue
             R2,K2=R,K; c+=avoid.get((X,Y),0)
             if (X,Y) in K: K2=K-{(X,Y)}; c+=4
-            if (X,Y) in R:
-                T=(2*X-x,2*Y-y)
-                if jump or T in R or T in K or T in solid or T==b or not(0<=T[0]<S.W and 0<=T[1]<S.H) or not ok(S.g[T[1]][T[0]],()) or abs(near(S,*T,h2)-h2)>=STEP: continue
-                v=(x,y,h,R-{(X,Y)}|{T},K); c=2
+            r=(X,Y) if (X,Y) in R else next((q for q in R if (X,Y) in cells(q)),None) if S.big else None
+            if r:
+                if jump: continue
+                dx,dy=X-x,Y-y; T=(r[0]+dx,r[1]+dy); lead=cells(T)-cells(r); oc=set().union(*[cells(q) for q in R if q!=r]) if len(R)>1 else ()
+                if S.big and lead<=S.hole and not any(('f',*q) in K for q in lead):   # drops into the hole
+                    v=(x,y,h,R-{r},K|{('f',*q) for q in cells((r[0]+2*dx,r[1]+2*dy))}); drop[(v,)]=(r,T)
+                elif any(q in oc or q in K or q in solid or q in S.hole or q==b or not(0<=q[0]<S.W and 0<=q[1]<S.H) or not ok(S.g[q[1]][q[0]],()) or abs(near(S,*q,h2)-h2)>=STEP for q in lead): continue
+                else: v=(x,y,h,R-{r}|{T},K)
+                c=2
             else: v=(X,Y,h2,R2,K2)
             if d+c<D.get(v,1e9): D[v]=d+c; pr[v]=u; n+=1; heapq.heappush(Q,(d+c+est.get(v[:2],0),n,v))
     return None,[]
