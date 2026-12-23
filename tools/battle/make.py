@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Every trainer of Emerald, Ruby/Sapphire, FireRed, Platinum and Black 2/White 2, for the team overlay (battle.js).
 Usage: POKEEMERALD=.. POKERUBY=.. POKEFIRERED=.. POKEPLATINUM=.. POKEBW2=.. python3 tools/battle/make.py [-v]
-Writes trainers-gen{3,4,5}.js:  TRAINERS[gen] = {moves: [names], games: {game: [[text, place, note, [[pokeapiId, iv, nature, ability slot, [moves]|0]]]]}}
+Writes trainers-gen{3,4,5}.js:  TRAINERS[gen] = {moves: [names], games: {game: [[text, place, note, [[pokeapiId, iv, nature, ability slot, [moves]|0]], badges held by then|-1]]}}
 text = "Class Name (double battle): Species Lv, ..." exactly as on the walkthrough's map markers. ability slot: 1, 2, 3 (hidden), 0 = either.
 moves = 0 means the last four level-up moves. Run after tools/builder/make.py (move and Pokémon names must match)."""
 import json,os,re,sys,glob,collections
@@ -21,7 +21,25 @@ def move(g,m):
 def add(g,game,text,place,note,party):
     text=text.replace('Rival Cedric','Rival Barry').replace('PKMN Trainer Rival','Rival Hugh').replace('Rival Terry','Rival'); place=place.replace('Pokemon','Pokémon').replace('Galactic Hq','Galactic HQ').replace('Oaks Lab',"Oak's Lab")
     if place=='Restaurant': place='Seven Stars Restaurant'
-    OUT[g]['games'].setdefault(game,[]).append([text,place,note,party])
+    OUT[g]['games'].setdefault(game,[]).append([text,place,note,party,stage(game,place,note)])
+# Badges you hold when you get there (tools/builder/progress.txt); a Gym counts as the badge before its own
+norm=lambda t:re.sub(r'[^a-z0-9]+',' ',__import__('unicodedata').normalize('NFD',t.lower()).encode('ascii','ignore').decode()).strip()
+PROG={}
+for l in open(ROOT+'/tools/builder/progress.txt',encoding='utf8'):
+    if l.startswith('== '): cur=PROG.setdefault(l[3:].split('|')[0].strip(),{})
+    m=re.match(r'(\d+): (.*)',l)
+    if m: cur.update({norm(q):int(m[1]) for q in m[2].split(',')})
+TOWNS={'Emerald':'rustboro dewford mauville lavaridge petalburg fortree mossdeep sootopolis','Ruby, Sapphire':'rustboro dewford mauville lavaridge petalburg fortree mossdeep sootopolis','FireRed':'pewter cerulean vermilion celadon fuchsia saffron cinnabar viridian',
+ 'Platinum':'oreburgh eterna hearthome veilstone pastoria canalave snowpoint sunyshore','Black 2, White 2':'aspertia virbank castelia nimbasa driftveil mistralton opelucid humilau'}
+ALIAS={'pokemon league':8,'routes 111':5,'cafe':3,'trainers school':0,'valor cavern':7,'shopping mall':6,'galactic hq':7,'team galactic eterna building':1,'seven stars restaurant':4,'plasma frigate':7,'team plasma':7,'big stadium':4,'indigo plateau':8,'ss tidal':9,'trainer hill':9,'rocket warehouse':9,'icefall cave':9,'lost cave':9,'pattern bush':9,'mt chimney':3,'spear pillar':7,'stark mountain':9,'fight area':9,'survival area':9,'resort area':9}
+nowhere=collections.Counter()
+def stage(game,place,note):
+    if 'rematch' in note: return 9
+    t=norm(place); w=t.split()
+    if 'gym' in w and w[0] in TOWNS[game].split(): return TOWNS[game].split().index(w[0])
+    P={**{k:v for k,v in ALIAS.items()},**PROG[game]}; hit=[k for k in P if ' '+k+' ' in ' '+t+' ']
+    if hit: return P[max(hit,key=len)]
+    nowhere[game+': '+place]+=1; return -1
 
 # ---------- Gen 3 ----------
 def tc(s):   # "TEAM AQUA" -> "Team Aqua"
@@ -152,7 +170,7 @@ def nature(g,key,d):   # same sums as stats() in tools/walkthrough/make.py: [(iv
         out.append((iv*31//255,((r<<8)+(120 if d['class'] in fem else 136))%25 if g==4 else r%25))
     return out
 ds(4,'Platinum',core.Plat(),core.P,'',''); ds(5,'Black 2, White 2',core.BW2(),core.B,'','')
-print('no match:',dict(bad))
+print('no match:',dict(bad)); print('no badge count:',dict(nowhere))
 for g in OUT:
     js='window.TRAINERS=window.TRAINERS||{};window.TRAINERS[%d]='%g+json.dumps(OUT[g],ensure_ascii=False,separators=(',',':'))+';\n'
     open(f'{ROOT}/trainers-gen{g}.js','w',encoding='utf8').write(js); print(g,len(js.encode())//1024,'KB')

@@ -43,7 +43,7 @@
     var html = "", part = -1;
     items.forEach(function (x, i) { if (x.d === 2) part = i; x.p = part; html += '<a href="#" data-i="' + i + '" class="' + (x.d === 3 ? "sub" : "") + '">' + x.t.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</a>"; });
     if (list._h !== html) { list.innerHTML = html; list._h = html; }
-    state(); mark();
+    var stay = keep(); state(); stay(); mark();
   }
   function state() {
     var on = items.length > 0, show = on && (wide.matches ? want : drawer);
@@ -69,9 +69,11 @@
     if (show) { var c = list.querySelector("[aria-current]"); if (c && !wide.matches) c.focus(); } else btn.focus({ preventScroll: true });
   }
   function keep() {   // the page gets wider or narrower: stay at the same spot
-    var y = under(), el = null, top = 0;
-    items.some(function (x) { var r = x.el.getBoundingClientRect(); if (r.bottom > y) { el = x.el; top = r.top; return true; } });
-    return function () { if (el && window.scrollY > 40) window.scrollBy(0, el.getBoundingClientRect().top - top); };
+    var v = document.querySelector(".view:not([hidden])"), y = under(), el = null, r = null;
+    function look(p) { return Array.prototype.some.call(p ? p.children : [], function (c) { r = c.getBoundingClientRect(); if (r.height && r.bottom > y + 1) { el = c; return true; } }); }
+    if (v && v.id === "view-tracker") look(document.getElementById("rows")); else if (v) look(v.querySelector("article"));
+    var top = r && r.top, part = r && r.height && top < y ? (y - top) / r.height : 0;
+    return function () { if (!el || window.scrollY < 40) return; var q = el.getBoundingClientRect(); window.scrollBy(0, q.top + part * (q.height - r.height) - top); };
   }
   list.addEventListener("click", function (e) {
     var a = e.target.closest("a"); if (!a) return; e.preventDefault();

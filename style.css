@@ -528,3 +528,22 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 .bt-cell{min-width:15rem}
 .wm-team .bt-note{margin-top:8px}
 @media (max-width:700px){ dialog:not(.wm-dlg):has(>.mt){padding-bottom:70px} }
+.bt-heal{border:1px solid var(--line);border-left:3px solid var(--done-ink);border-radius:8px;background:var(--bg);padding:10px 14px;margin:14px 0}
+.bt-heal h4{margin:0 0 4px}
+.bt-heal p{margin:4px 0}
+.bt-heal ul{list-style:none;margin:4px 0;padding:0}
+.bt-heal li{display:flex;align-items:center;gap:6px}
+.bt-heal img{image-rendering:pixelated;flex:none}
+.bt-pick.do{background:none;border:1px dashed var(--line);border-radius:7px;padding:1px 6px 1px 1px}
+.bt-pick small{white-space:normal}
+.bt-fix{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.bt-fix h4{margin:0 0 4px;font-size:1rem}
+.bt-heal .bt-fix ol,.wm-team .bt-fix ol{list-style:decimal;margin:4px 0;padding-left:1.3em;display:block}
+.bt-heal .bt-fix li,.wm-team .bt-fix li{display:list-item;margin:8px 0;padding:0;border:0;background:none}
+.bt-fix p{margin:2px 0;color:inherit}
+.wm-team .bt-fix p{color:var(--ink)} .wm-team .bt-fix .muted{color:var(--muted)}
+.bt-min{display:inline-block;padding:0 7px;border-radius:99px;background:var(--done);color:var(--done-ink);font-size:.8rem;font-weight:600;white-space:nowrap}
+.bt-once{border-left:2px solid var(--accent);padding-left:8px}
+.bt-fix input,.bt-fix select{font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.bt-fix input{width:4.2rem}
+.wm-team{max-width:min(430px,calc(100vw - 16px))}

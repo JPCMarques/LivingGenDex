@@ -249,7 +249,8 @@
   })();
   function headerBottom() { var t = document.querySelector(".top"); return t ? Math.max(0, t.getBoundingClientRect().bottom) : 0; }
   function anchorEls(view) {
-    return view === "tracker" ? $("rows").querySelectorAll("tr") : $(view === "walkthrough" ? "walk" : view).children;
+    return view === "tracker" ? $("rows").querySelectorAll("tr") : view === "walkthrough" ? $("walk").querySelectorAll(":scope > :not(.bt-heal)")   // those boxes come and go with your team
+      : $(view).children;
   }
   function anchorKey(view, el, i) {
     if (view === "tracker") { var c = el.querySelector("input[data-id]"); return c ? "r:" + c.dataset.id : null; }

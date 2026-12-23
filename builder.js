@@ -696,6 +696,7 @@
   }
   window.Builder = {
     learn: learn, stats: stats, natures: Object.keys(NAT),   // used by battle.js
+    sources: function (gn, g) { var was = gen; gen = String(gn); try { return sources(g); } finally { gen = was; } },
     abil: function (g, mv, a, own) { var was = gen; gen = String(g); try { return abil(mv, a, own); } finally { gen = was; } },
     ticked: ticked,
     data: function (g, cb) {   // one generation's data, loaded once
