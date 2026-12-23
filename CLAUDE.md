@@ -27,6 +27,7 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
   `tools/walkthrough/text-gen{N}.md`, map panels in `maps_gen{N}.py` (routes in both games follow floor heights and solve Strength boulders), catch lists and boss tables in `make.py`; see the README there.
 - `money.js`: the Money tab (every gen): hand-written methods, renders through `Money.html(gen)`. Prize amounts for Gens 3–5 were computed from the
   decompilations (last Pokémon's level × 4 × class value, ×2 for doubles, ×2 with the Amulet Coin); Gens 6–9 come from the sources listed in each entry. No glitches.
+  Trainer rows have a "Get there" line (5th value); Gens 3–5 step counts come from `tools/travel` with `goals` (see its README).
 - `moves.js`: the Moves tab (every gen), top to bottom: recommended catcher setups (`C`; levels, places and learnsets checked against PokeAPI), TM lists with
   game / type / how filters (`tmHtml()`, `tmDraw()`), and Move Reminder and Move Deleter places, prices and Heart Scales (`M`). `Moves.html(gen)`, then `Moves.wire()`.
   Black 2's Reminder and Deleter are at the PWT, not Mistralton (that's Black and White).

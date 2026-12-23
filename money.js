@@ -1,5 +1,5 @@
 // Money tab: how to earn money for Poké Balls, one entry per gen. Hand-written; see CLAUDE.md for where the numbers come from.
-// rows: [when, method (HTML), pays (text, already with the doubling item), number for the ball column or 0]. ball: Ultra Ball price.
+// rows: [when, method (HTML), pays (text, already with the doubling item), number for the ball column or 0, quickest way there (optional)]. ball: Ultra Ball price.
 (function () {
   "use strict";
   var M = {
@@ -9,10 +9,10 @@
         "<strong>FireRed:</strong> Oak's aide on the upper floor of the Route 16 gate gives it to you once you own <strong>40 species</strong>. Without it, halve the FireRed amounts below."],
       rows: [
         ["R/S/E, any time", "<strong>Pickup.</strong> Keep a Zigzagoon or two in your party and check them for items. Nuggets sell for 5,000.", "varies", 0],
-        ["R/S/E, after badge 5", "<strong>Rich Boy Winston and Lady Cindy, Route 104.</strong> Winston is north of Petalburg Woods, Cindy is by the beach south of it. Each has one weak Pokémon.", "10,800 each at first, rising to 14,400", 28800],
-        ["R/S/E, after the League", "<strong>Elite Four and Champion.</strong> The best steady income.", "64,800 a run", 64800],
-        ["FireRed, Sevii Islands", "<strong>Lady Jacki and Lady Gillian, Resort Gorgeous</strong> (surf north from Five Island). Use the Vs. Seeker to battle them again and again.", "39,600 for both", 39600],
-        ["FireRed, after the League", "<strong>Elite Four and Champion.</strong> The stronger second-round teams pay more.", "58,200 a run, later 70,200", 58200]
+        ["R/S/E, after badge 5", "<strong>Rich Boy Winston and Lady Cindy, Route 104.</strong> Winston is north of Petalburg Woods, Cindy is by the beach south of it. Each has one weak Pokémon.", "10,800 each at first, rising to 14,400", 28800, "Winston: Fly to Rustboro City and leave south onto Route 104 (about 50 steps). Cindy: Fly to Petalburg City, leave west and go up the beach (about 70 steps). For both, Fly to Rustboro, battle Winston, then walk down through Petalburg Woods to Cindy."],
+        ["R/S/E, after the League", "<strong>Elite Four and Champion.</strong> The best steady income.", "64,800 a run", 64800, "Fly to the Pokémon League in Ever Grande City (about 25 steps to Sidney)."],
+        ["FireRed, Sevii Islands", "<strong>Lady Jacki and Lady Gillian, Resort Gorgeous</strong> (surf north from Five Island). Use the Vs. Seeker to battle them again and again.", "39,600 for both", 39600, "Fly to Five Island and surf straight north through the Water Labyrinth to the beach (about 45 steps). Jacki is on the west side, Gillian 10 steps east."],
+        ["FireRed, after the League", "<strong>Elite Four and Champion.</strong> The stronger second-round teams pay more.", "58,200 a run, later 70,200", 58200, "Fly to the Indigo Plateau and walk in."]
       ],
       tips: ["Winston and Cindy want a rematch at random. In Emerald, once they're in your Match Call list, walk 255 steps, then re-enter Route 104: each has about a 1 in 3 chance.",
         "Cindy's and Winston's payout grows each time you beat them, so start early.",
@@ -24,11 +24,11 @@
         "<strong>Luck Incense</strong> does the same: Ravaged Path, with Rock Smash and Surf. The two don't stack.",
         "<strong>Vs. Seeker:</strong> from your assistant friend on Route 207."],
       rows: [
-        ["Platinum, from Hearthome", "<strong>Gentleman Jeremy and Socialite Reina, Route 212 (north),</strong> by the Pokémon Mansion wall. One Pokémon each.", "21,600 for both", 21600],
-        ["After Spear Pillar", "The same couple, with Lv. 45 teams.", "36,000 for both", 36000],
-        ["After Stark Mountain", "The same couple, with Lv. 61 teams. <strong>The fastest farm in the game.</strong>", "48,800 for both", 48800],
-        ["From Route 222", "<strong>Rich Boy Trey, Route 222.</strong> One Pokémon, towards the west end of the route.", "14,400, later 19,520", 14400],
-        ["After the League", "<strong>Elite Four and Cynthia.</strong> The higher amount starts once you finish Stark Mountain.", "78,560 a run, later 100,320", 78560]
+        ["Platinum, from Hearthome", "<strong>Gentleman Jeremy and Socialite Reina, Route 212 (north),</strong> by the Pokémon Mansion wall. One Pokémon each.", "21,600 for both", 21600, "Fly to Hearthome City, leave by the south gate and go straight down Route 212 (about 150 steps). They stand 3 steps apart."],
+        ["After Spear Pillar", "The same couple, with Lv. 45 teams.", "36,000 for both", 36000, "Same way: Hearthome City, then south."],
+        ["After Stark Mountain", "The same couple, with Lv. 61 teams. <strong>The fastest farm in the game.</strong>", "48,800 for both", 48800, "Same way: Hearthome City, then south."],
+        ["From Route 222", "<strong>Rich Boy Trey, Route 222.</strong> One Pokémon, towards the west end of the route.", "14,400, later 19,520", 14400, "Fly to Sunyshore City, leave by the west gate and follow Route 222 west (about 120 steps)."],
+        ["After the League", "<strong>Elite Four and Cynthia.</strong> The higher amount starts once you finish Stark Mountain.", "78,560 a run, later 100,320", 78560, "Fly to the Pokémon League, north spot (about 10 steps to the Elite Four)."]
       ],
       tips: ["The Vs. Seeker recharges in 100 steps, so ride up and down next to the couple. Each trainer agrees to a rematch half the time.",
         "Rich Boy Jason and Lady Melissa stand on the same stretch of Route 212: with luck one Vs. Seeker use wakes several of them.",
@@ -41,11 +41,11 @@
         "<strong>Black and White: Amulet Coin</strong> in Castelia City, from the dancers once you've beaten all three.",
         "<strong>Luck Incense</strong> does the same: Driftveil Market. The two don't stack."],
       rows: [
-        ["From Nimbasa, daily", "<strong>Big Stadium and Small Court, Nimbasa City.</strong> New trainers every day, and their teams grow as you progress.", "about 5,000 a trainer, later 12,500", 12500],
+        ["From Nimbasa, daily", "<strong>Big Stadium and Small Court, Nimbasa City.</strong> New trainers every day, and their teams grow as you progress.", "about 5,000 a trainer, later 12,500", 12500, "Fly to Nimbasa City and go north. The Big Stadium is straight ahead (about 40 steps), the Small Court to the west (about 55)."],
         ["From Undella, any time", "<strong>Sell stones and pearls to the ore collector</strong> in a house in Undella Town (Black 2). He pays double: Nugget 10,000, Big Nugget 30,000, Star Piece 9,800, Comet Shard 60,000.", "varies", 0],
         ["With Dive, once per cart", "<strong>Relics from the Abyssal Ruins,</strong> under Undella Bay. 32 relics lie on the floors. In Black 2, sell them to the billionaire in Icirrus City's Pokémon Center (after the League).", "1,706,000 in total", 1706000],
-        ["After the League", "<strong>Elite Four and Iris</strong> (Black 2, normal mode). The higher amount is for the rematch teams.", "79,280, then 102,240 a run", 102240],
-        ["After the League, spring", "<strong>Cynthia,</strong> in her Undella Town villa, once a day.", "31,200", 31200]
+        ["After the League", "<strong>Elite Four and Iris</strong> (Black 2, normal mode). The higher amount is for the rematch teams.", "79,280, then 102,240 a run", 102240, "Fly to the Pokémon League and walk in."],
+        ["After the League, spring", "<strong>Cynthia,</strong> in her Undella Town villa, once a day.", "31,200", 31200, "Fly to Undella Town. The villa is just west of the Pokémon Center (about 20 steps)."]
       ],
       tips: ["Don't sell relics at a Poké Mart: only the collector pays these prices. The current sweeps you out of the ruins after a while, so plan a few trips.",
         "<strong>Black:</strong> sell the relics in Undella Town instead. The Riches family in the same town also battles you daily, with one more member each day.",
@@ -57,9 +57,9 @@
         "<strong>Prize Money Power</strong> (O-Power) from Mr. Bonding in Cyllage City's hotel. It stacks with the coin and gets stronger as you use it: ×1.5, then ×2, then ×3. It lasts about 3 minutes.",
         "<strong>Luck Incense</strong> (Coumarine City) does the same as the coin. The two don't stack."],
       rows: [
-        ["Story, from Route 7", "<strong>Battle Chateau.</strong> Trainers come and go all the time, and richer ones appear as your title rises.", "varies: 2,400 to 24,000 a battle", 0],
-        ["After the League", "<strong>Elite Four and Diantha,</strong> with the coin only. With a level 3 Prize Money Power on for every battle it would be 385,920.", "about 128,600 a run", 128640],
-        ["After the League", "<strong>Restaurant Le Wow, Lumiose City</strong> (Hibernal Avenue). Entry costs 100,000. A perfect meal gives 25 Balm Mushrooms, which sell for 156,250. The prize money comes on top.", "56,250 profit plus prizes", 56250]
+        ["Story, from Route 7", "<strong>Battle Chateau.</strong> Trainers come and go all the time, and richer ones appear as your title rises.", "varies: 2,400 to 24,000 a battle", 0, "Fly to Camphrier Town and go west along Route 7. The Chateau is halfway down the route."],
+        ["After the League", "<strong>Elite Four and Diantha,</strong> with the coin only. With a level 3 Prize Money Power on for every battle it would be 385,920.", "about 128,600 a run", 128640, "Fly to the Pokémon League and walk in."],
+        ["After the League", "<strong>Restaurant Le Wow, Lumiose City</strong> (Hibernal Avenue). Entry costs 100,000. A perfect meal gives 25 Balm Mushrooms, which sell for 156,250. The prize money comes on top.", "56,250 profit plus prizes", 56250, "Fly to Lumiose City and take a Gogoat or taxi to the restaurant."]
       ],
       tips: ["Turn the Prize Money Power on just before a champion-level battle, not before a walk or a cutscene.",
         "At Le Wow, each course gives fewer mushrooms if your Pokémon faint or if you miss the turn target, so bring two strong Pokémon.",
@@ -91,10 +91,10 @@
         ["Sword/Shield, story", "<strong>Sell Max Raid rewards and Wild Area treasures.</strong> Stardust and spare TRs sell well. Keep the Exp. Candy you need.", "varies", 0],
         ["Stow-on-Side, daily", "<strong>The buyer by the market</strong> asks for one item a day and pays far more than a shop.", "2,000 to 30,000", 0],
         ["Bridge Field", "<strong>Digging Duo.</strong> Pay them Watts and sell the pearls, Nuggets and bones they find. Use this if you have Watts to spare.", "varies", 0],
-        ["After the League", "<strong>Champion Cup, Wyndon Stadium.</strong> You can repeat it, and each win also gives random Poké Balls.", "varies", 0],
-        ["After both DLC stories", "<strong>Galarian Star Tournament.</strong> The first win pays a one-time bonus.", "1,000,000 once, then 200,000–300,000 a run", 1000000],
+        ["After the League", "<strong>Champion Cup, Wyndon Stadium.</strong> You can repeat it, and each win also gives random Poké Balls.", "varies", 0, "Fly to Wyndon Stadium and talk to the receptionist inside."],
+        ["After both DLC stories", "<strong>Galarian Star Tournament.</strong> The first win pays a one-time bonus.", "1,000,000 once, then 200,000–300,000 a run", 1000000, "Fly to Wyndon Stadium and talk to Leon inside."],
         ["Legends: Arceus, after the Crimson Mirelands", "<strong>Space-time distortions.</strong> Collect the Red, Blue and Green Shards and Stardust, craft <strong>Star Pieces</strong> and sell them for 5,000 each. The recipe costs 10,000 in Jubilife Village.", "10,000–20,000 a distortion", 0],
-        ["Legends: Arceus, late story", "<strong>The Miss Fortune sisters.</strong> These bandits drop Nuggets (10,000 each). They move around Obsidian Fieldlands: go back to the village to reset them.", "varies", 0]
+        ["Legends: Arceus, late story", "<strong>The Miss Fortune sisters.</strong> These bandits drop Nuggets (10,000 each). They move around Obsidian Fieldlands: go back to the village to reset them.", "varies", 0, "Travel to the Obsidian Fieldlands, open the map there and jump to the camp closest to them."]
       ],
       tips: ["<strong>Legends: Arceus:</strong> you craft most of your balls, and every catch you report pays money. Selling items matters only for bag space and the Gingko Guild.",
         "Distortions also hold Pokémon this guide needs, so enter every one you see.",
@@ -108,9 +108,9 @@
       rows: [
         ["Story", "<strong>Pick up sparkling items</strong> and sell the Stardust, Star Pieces and Nuggets. Sell spare Pokémon materials too.", "varies", 0],
         ["Story and later", "<strong>Tera Raids.</strong> Sell the mushrooms and pearls. Higher-star raids drop better ones.", "250 to 10,000 an item", 0],
-        ["After all three stories", "<strong>Academy Ace Tournament.</strong> Four single battles in a row. One strong Pokémon with the coin is enough.", "about 105,600 a run", 105600],
+        ["After all three stories", "<strong>Academy Ace Tournament.</strong> Four single battles in a row. One strong Pokémon with the coin is enough.", "about 105,600 a run", 105600, "Fly to Mesagoza and go up the long stairs to the academy."],
         ["Same, with Happy Hour", "Open each battle with a Hisuian Zoroark's Happy Hour, then sweep.", "about 217,600 a run", 217600],
-        ["The Teal Mask, once", "<strong>Billy and O'Nare.</strong> Find the rich couple seven times around Kitakami.", "600,000 to 814,000 in money and items", 600000]
+        ["The Teal Mask, once", "<strong>Billy and O'Nare.</strong> Find the rich couple seven times around Kitakami.", "600,000 to 814,000 in money and items", 600000, "In Kitakami, fly to Mossui Town to start. They move to a new place after each meeting."]
       ],
       tips: ["Some teachers in the tournament pay more once you've caught Terapagos in The Indigo Disk.",
         "Item-copying glitches are left out on purpose: this site doesn't use exploits."],
@@ -127,7 +127,7 @@
         "<h3>Best methods, in the order you unlock them</h3>" +
         '<div class="tablewrap"><table class="stack"><tr><th>When</th><th>How</th><th>Pays</th><th>Ultra Balls</th></tr>' +
         m.rows.map(function (r) {
-          return "<tr><td>" + r[0] + "</td><td>" + r[1] + '</td><td data-l="Pays">' + r[2] + '</td><td class="n' + (r[3] ? "" : " none") + '" data-l="Ultra Balls">' + (r[3] ? "≈ " + Math.floor(r[3] / m.ball).toLocaleString("en-US") : "—") + "</td></tr>";
+          return "<tr><td>" + r[0] + "</td><td>" + r[1] + (r[4] ? '<span class="way"><b>Get there:</b> ' + r[4] + "</span>" : "") + '</td><td data-l="Pays">' + r[2] + '</td><td class="n' + (r[3] ? "" : " none") + '" data-l="Ultra Balls">' + (r[3] ? "≈ " + Math.floor(r[3] / m.ball).toLocaleString("en-US") : "—") + "</td></tr>";
         }).join("") + "</table></div>" +
         '<p class="muted small">Prize money is shown with the Amulet Coin. An Ultra Ball costs ' + m.ball.toLocaleString("en-US") + (g === "8" ? " in Sword and Shield" : "") + ".</p>" +
         "<h3>Good to know</h3>" + ul(m.tips) +

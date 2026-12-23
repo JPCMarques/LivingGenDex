@@ -101,6 +101,8 @@ button{cursor:pointer}
 .tracker .evo{font-size:.85rem;min-width:9rem}
 .tracker .evo-from{display:block;color:var(--muted);font-size:.8rem}
 .tracker .enc-line{display:block}
+.way{display:block;margin-top:4px;font-size:.84rem;line-height:1.4;color:var(--muted)}
+.way b{font-weight:600;color:var(--ink)}
 .tracker .way{display:block;margin-top:4px;font-size:.84rem;line-height:1.4;color:var(--muted);min-width:15rem}
 .tracker .way b{font-weight:600;color:var(--ink)}
 .tracker .steps{white-space:nowrap}

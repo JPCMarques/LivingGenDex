@@ -62,14 +62,17 @@ def nb(m,x,y,e):
         if w and not w0 and e not in (3,0) : ok=False
         if w0 and not w and el not in (3,0): ok=False
         if ok: yield (*q,e if el==15 else (el or 0)),1
-def run(m,x,y,lim=1800):
+def run(m,x,y,lim=1800,goals=None):   # goals {(map,x,y): name}: the second result is then the way to a tile next to each goal
     H=[(0,0,(m,x,y,3))]; D={H[0][2]:0}; P={}; n=0; F={}; gr={}
     while H:
         d,_,k=heapq.heappop(H)
         if D[k]<d: continue
         if d>lim: break
         m,x,y,e=k; F.setdefault(m,(d,k)); b=cell(m,x,y)[2]
-        if b in('MB_TALL_GRASS','MB_LONG_GRASS'): gr.setdefault(m,(d,k))
+        if goals:
+            for a,b2 in ((x+1,y),(x-1,y),(x,y+1),(x,y-1)):
+                if (m,a,b2) in goals: gr.setdefault(goals[m,a,b2],(d,k))
+        elif b in('MB_TALL_GRASS','MB_LONG_GRASS'): gr.setdefault(m,(d,k))
         N=list(nb(m,x,y,e))
         for w in M[m].get('warp_events') or []:
             if abs(w['x']-x)+abs(w['y']-y)<=1:

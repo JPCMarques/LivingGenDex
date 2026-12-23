@@ -36,7 +36,7 @@ class G45:
         return s.W[sid]
     def zones_of(s,S,z): 
         o={c for r in S.zone for c in r if c}; o.add(z); return o
-    def run(s,z,x,y,lim=2500):
+    def run(s,z,x,y,lim=2500,goals=None):   # goals {(space key,x,y): name}: the second result is then the way to a tile next to each goal
         g=s.g; S=s.space(z); sid0=s.key(z)
         H=[]; D={}; P={}; n=0; first={}; grass={}; info={sid0:(S,s.warpmap(sid0,s.zones_of(S,z) if sid0!=z else {z}),z)}
         for a,b,h in s.land(S,x,y): heapq.heappush(H,(0,n,sid0,a,b,h)); n+=1; D[sid0,a,b,h]=0
@@ -47,7 +47,10 @@ class G45:
             if d>lim: break
             S,wm,dz=info[sid]; zn=(S.zone[y][x] or dz) if sid!=dz else dz
             if zn not in first: first[zn]=(d,k)
-            if S.g[y][x] in 'gd' and zn not in grass: grass[zn]=(d,k)
+            if goals:
+                for a,b in ((x+1,y),(x-1,y),(x,y+1),(x,y-1)):
+                    if (sid,a,b) in goals: grass.setdefault(goals[sid,a,b],(d,k))
+            elif S.g[y][x] in 'gd' and zn not in grass: grass[zn]=(d,k)
             nx=[]
             for X,Y,H2,c,j in s.c.steps(S,x,y,h,AB,()): nx.append((d+(2 if j else 1),(sid,X,Y,H2)))
             for (a,b) in ((x,y),(x+1,y),(x-1,y),(x,y+1),(x,y-1)):

@@ -8,3 +8,5 @@ Measures how far every map is from each Fly landing spot, with all field moves. 
 - `check.js`: run from this folder; lists tracker rows without directions and unused keys in `travel.js`.
 
 Output goes to `TRAVEL_OUT` (default: current folder); don't commit it. Boulders that must fill a hole and maps on rails (Castelia, the bridges) aren't crossed.
+
+`run(..., goals={(map, x, y): name})` in both files measures the way to a tile next to a person instead of to the first grass (used for the Money tab).
