@@ -80,7 +80,7 @@ for l in open(H+'/lamoves.txt',encoding='utf8'):
 exec(open(H+'/rules.py',encoding='utf8').read())
 def move(i,vg,g):
     """[name, type, class 0 physical / 1 special / 2 status, power, accuracy (0 = never misses), PP, story value, competitive value, special damage rule, tags, note]"""
-    s=M[i]['identifier']; t=TYPES[int(at(i,'type_id',vg))-1] if int(at(i,'type_id',vg))<=18 else 'Normal'; pw=int(at(i,'power',vg) or 0); ac=int(at(i,'accuracy',vg) or 0); pp=int(at(i,'pp',vg) or 0); c=M[i]['damage_class_id']; n=MN[i]
+    s=M[i]['identifier']; t=TYPES[int(at(i,'type_id',vg))-1] if int(at(i,'type_id',vg))<=18 else 'Normal'; pw=102 if s=='return' else int(at(i,'power',vg) or 0); ac=int(at(i,'accuracy',vg) or 0); pp=int(at(i,'pp',vg) or 0); c=M[i]['damage_class_id']; n=MN[i]
     cls=2 if c=='1' else (0 if t in PHYS else 1) if g==3 else 0 if c=='2' else 1
     if vg=='24' and n in LA: pw,ac,pp=LA[n]; ac=0 if ac==101 else ac; cls=0 if cls==2 and pw else cls
     st,cp,kind,tags,note=rule(s,g,vg,cls,pw,ac,pp,META.get(i,{}),SC.get(i,[]),{x['move_flag_id'] for x in FL.get(i,[])},M[i])

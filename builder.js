@@ -4,7 +4,7 @@
    formula; a set is worth the average of its best hit per opponent, plus a small value for status moves (rules.py). */
 (function () {
   "use strict";
-  var KEY = "livingdex:builder", VER = "?v=2";   // raise VER when the data format changes
+  var KEY = "livingdex:builder", VER = "?v=3";   // raise VER when the data format changes
   var NAT = { Hardy: [0, 0], Lonely: [1, 2], Adamant: [1, 3], Naughty: [1, 4], Brave: [1, 5], Bold: [2, 1], Docile: [0, 0], Impish: [2, 3], Lax: [2, 4], Relaxed: [2, 5],
     Modest: [3, 1], Mild: [3, 2], Bashful: [0, 0], Rash: [3, 4], Quiet: [3, 5], Calm: [4, 1], Gentle: [4, 2], Careful: [4, 3], Quirky: [0, 0], Sassy: [4, 5],
     Timid: [5, 1], Hasty: [5, 2], Jolly: [5, 3], Naive: [5, 4], Serious: [0, 0] };
