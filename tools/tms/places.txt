@@ -370,7 +370,7 @@ H08 Route 217 (then show it to the Hiker nearby) | r HMs never break
 58 Mistralton City runway
 59 Pokémon World Tournament | BP6
 60 Pokémon World Tournament | BP24
-61 Celestial Tower 3F
+61 Celestial Tower 2F
 62 Mistralton Gym, from Skyla
 63 Driftveil Market
 64 Pokémon World Tournament | BP24

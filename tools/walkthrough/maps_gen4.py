@@ -104,7 +104,45 @@ def make():
     P('st2','Stark Mountain, main cave','stark_mountain_room_2',[['stark_mountain_room_1','stark_mountain_room_3']],[('stark_mountain_room_1','From the first room'),('stark_mountain_room_3','Heatran’s room')],ab=('surf','fall','climb','push'))
     P('pal','Routes 219 to 221','route_219 route_220 route_221',[['route_219|sandgem_town','+surf','pal_park_lobby']],[('route_219|sandgem_town','Sandgem Town'),('pal_park_lobby','Pal Park')],ab=no)
     honey(g,C,D,P)
+    # optional areas
+    A=('surf','fall','climb','push','bike')
+    def O(pid,t,z,legs,pins,**k):   # legs of tiles or warps; Strength boulders are pushed where the route needs it
+        k.setdefault('ab',A); P(pid,t,z,legs,pins,**k)
+    O('oOg','Oreburgh Gate B1F','oreburgh_gate_b1f',[['oreburgh_gate_1f','@57,12'],['oreburgh_gate_1f','@23,10'],['@23,10','@7,21'],['@7,21','@8,9']],[('oreburgh_gate_1f','Stairs from 1F'),('@57,12','TM70 Flash'),('@23,10','TM31 Brick Break'),('@7,21','Earth Plate'),('@8,9','TM01 Focus Punch')])
+    O('oRp','Ravaged Path, whole cave','ravaged_path',[['route_204_south','@7,38'],['route_204_north','@17,11'],['route_204_south','@28,5']],[('route_204_south','Route 204 (south)'),('route_204_north','Route 204 (north)'),('@7,38','TM39 Rock Tomb'),('@17,11','Luck Incense'),('@28,5','TM03 Water Pulse')],ab=('surf',))
+    O('oWc','Wayward Cave, main entrance','wayward_cave_1f',[['route_206#1','@44,15'],['route_206#1','@8,44']],[('route_206#1','Main entrance'),('@8,44','TM32 Double Team'),('@44,15','Escape Rope'),('route_206#0','Hidden entrance (Gible)')])
+    P('oC1','Old Chateau, entrance hall','old_chateau',[['eterna_forest','old_chateau_corridor'],['eterna_forest','old_chateau_dining_area'],['eterna_forest','old_chateau_side_rooms#0']],[('eterna_forest','Entrance'),('old_chateau_dining_area','Dining room'),('old_chateau_corridor','Upstairs corridor'),('old_chateau_side_rooms#0','Side room (Old Gateau)')],ab=no)
+    P('oC2','Old Chateau, dining room','old_chateau_dining_area',[],[('old_chateau','Hall'),('@5,3','Rare Candy'),('@37,6','Big Pearl')],ab=no)
+    P('oC3','Old Chateau, upstairs corridor','old_chateau_corridor',[],[('old_chateau','Hall'),('old_chateau_back_west_room','Room 1'),('old_chateau_back_middle_west_room','Room 2'),('old_chateau_back_middle_room','Room 3'),('old_chateau_back_middle_east_room','Room 4'),('old_chateau_back_east_room','Room 5')],ab=no)
+    for i,(a,b) in enumerate([('route_209','route_209_lost_tower_2f'),('route_209_lost_tower_1f','route_209_lost_tower_3f'),('route_209_lost_tower_2f','route_209_lost_tower_4f'),('route_209_lost_tower_3f','route_209_lost_tower_5f')],1):
+        P(f'oL{i}',f'Lost Tower {i}F',f'route_209_lost_tower_{i}f',[[a,b]],[(a,'In'),(b,f'Up to {i+1}F')]+([('@6,12','TM27 Return')] if i==4 else [('@8,7','Oval Stone')] if i==2 else []),ab=no)
+    O('oMc','Ruin Maniac Cave, short','ruin_maniac_cave_short',[],[('route_214','Entrance'),('@4,3','TM28 Dig')])
+    O('oMl','Maniac Tunnel','maniac_tunnel',[['route_214','solaceon_ruins_maniac_tunnel_room']],[('route_214','Route 214'),('solaceon_ruins_maniac_tunnel_room','Room of ! and ?')])
+    O('oFo','Fuego Ironworks, outside','floaroma_town route_205_south valley_windworks_outside fuego_ironworks_outside',[['floaroma_town_pokecenter_1f','fuego_ironworks_building']],[('floaroma_town_pokecenter_1f','Floaroma Pokémon Center'),('fuego_ironworks_building','Fuego Ironworks')],ab=('surf',))
+    O('oFi','Fuego Ironworks, inside','fuego_ironworks_building',[],[('fuego_ironworks_outside','Entrance'),('@21,21','TM35 Flamethrower'),('@51,6','Fire Stone'),('@46,20','Rock Incense')])
+    O('oI1','Iron Island B1F (left)','iron_island_b1f_left_room',[['iron_island_1f','@5,6']],[('iron_island_1f','From 1F'),('@5,6','Protector')])
+    O('oI2','Iron Island B2F (right)','iron_island_b2f_right_room',[['iron_island_b1f_right_room','@7,17']],[('iron_island_b1f_right_room','Lift from B1F'),('@7,17','TM23 Iron Tail')])
+    for f,a,b,n in [('b1f','snowpoint_temple_1f','snowpoint_temple_b2f','B1F'),('b2f','snowpoint_temple_b1f','snowpoint_temple_b3f','B2F'),('b3f','snowpoint_temple_b2f','snowpoint_temple_b4f','B3F'),('b4f','snowpoint_temple_b3f','snowpoint_temple_b5f','B4F')]:
+        P('oS'+f[1],'Snowpoint Temple '+n,'snowpoint_temple_'+f,[slide(g,C,'snowpoint_temple_'+f,a,b)],[(a,'You arrive here'),(b,'Down')],ab=no)
+    P('oS5','Snowpoint Temple B5F','snowpoint_temple_b5f',[slide(g,C,'snowpoint_temple_b5f','snowpoint_temple_b4f','regigigas')],[('snowpoint_temple_b4f','You arrive here'),('regigigas','Regigigas')],ab=no)
+    O('oOr','Mt. Coronet 4F: the orbs','mt_coronet_4f_rooms_1_and_2',[['mt_coronet_outside_south#1','mt_coronet_4f_rooms_1_and_2#0'],['mt_coronet_4f_rooms_1_and_2#1','@57,2'],['@57,2','@61,2']],[('mt_coronet_outside_south#1','From the mountainside'),('mt_coronet_4f_rooms_1_and_2#0','Warp'),('mt_coronet_4f_rooms_1_and_2#1','Warp'),('@57,2','Adamant Orb'),('@61,2','Lustrous Orb')])
+    P('oSe','Sendoff Spring','sendoff_spring',[['spring_path','turnback_cave_entrance']],[('spring_path','Spring Path'),('turnback_cave_entrance','Turnback Cave')],ab=('surf','fall','climb'))
     return D,C.err
+def slide(g,C,z,a,b):
+    """Ice: once you step on it you slide until a wall stops you or the ice ends. Returns the stops, so every leg is a straight line."""
+    S=g.space(g.space_id(z)); p,q=C.anchor([z],a,None,S),C.anchor([z],b,None,S); solid={(m[1],m[2]) for m in g.marks(z) if m[0] in 'ro'}
+    free=lambda X,Y:0<=X<S.W and 0<=Y<S.H and ((X,Y)==q or S.g[Y][X] in '.sbniD' and (X,Y) not in solid)
+    pr={p:None}; Q=[p]
+    for u in Q:
+        for dx,dy in OPP:
+            x,y=u[0]+dx,u[1]+dy
+            if not free(x,y): continue
+            while S.g[y][x]=='i' and (x,y)!=q and free(x+dx,y+dy): x,y=x+dx,y+dy
+            if (x,y) not in pr: pr[(x,y)]=u; Q.append((x,y))
+    if q not in pr: raise ValueError(f'no way over the ice in {z}')
+    r=[q]
+    while pr[r[-1]]: r.append(pr[r[-1]])
+    r=r[::-1]; return [f'@{x},{y}' for x,y in r]
 # ---------- Honey Trees ----------
 # The tile below each tree, in route order: (game's tree number, place, x, y). Tree numbers: sHoneyTreeMapHeaderIDs in
 # pokeplatinum's honey_tree.c; positions: the honey_tree prop in the map files.

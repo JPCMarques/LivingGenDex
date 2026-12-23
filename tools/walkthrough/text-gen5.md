@@ -261,3 +261,78 @@ Aim for **Lv. 58–62**. You can take the Elite Four in any order, but there's n
 @ nac
 !catch
 [Bulbapedia Part 16](B16) · [Part 17](B17) · [Part 18](B18)
+# Optional areas
+None of these are needed to finish the game. They're in the order you can first reach them, with what makes each one worth the trip. The numbered pins mark the best items.
+### After Clay: Mistralton Cave's Guidance Chamber
+**TM80 Rock Slide** is at the top of the last room. The way through the first two floors is in the badge 6 section; you need Surf and Strength.
+@ oGc
+### After Skyla: Celestial Tower
+Ghosts and Litwick on every floor, and good training. Stairs are drawn as gaps because they wind around the wall. **TM61 Will-O-Wisp** is on 2F and **TM65 Shadow Claw** is on 4F. Ring the bell on the roof if you like.
+@ oT1 oT2 oT3
+### Lentimas Town: Strange House
+A ghost girl moves the furniture around you, so each visit to a floor is laid out differently. You can leave at any time.
+1. Go down to the library at the west end.
+2. Take the **Spell Tag** that blocks the way, then go up at the east end.
+3. Walk right round the ground floor and down the west stairs again. The west room has a Full Heal.
+4. The library has changed: the **Dusk Stone** is within reach now. Go up at the east end.
+5. The middle room has the **Lunar Wing**, which you need for Cresselia after the League. The east room has a **Rare Candy**.
+@ oH1 oH2 oH3 oH4 oH5
+### Reversal Mountain: Heatran's chamber
+Come in from Lentimas Town. After the League, bring the **Magma Stone** from Route 18 and **Heatran** (Lv. 68) appears here. This is the Black 2 map; in White 2 the chamber is marked on the map in the badge 7 section.
+@ oHe
+### After you get Surf and Strength: Seaside Cave B1F
+A boulder puzzle for a **Rare Candy**. Push the boulders in the order of the pins. **TM06 Toxic** is up on 1F, in the north-west corner.
+@ oS1 oS2
+### Victory Road's entrance: TM01
+Once N gives you Waterfall, climb the falls outside the badge gates for **TM01 Hone Claws**.
+@ oV1
+### After the League: Pinwheel Forest to Striaton City
+The towns where Black and White began open up again.
+1. **Pinwheel Forest.** The inner forest has **TM22 Solar Beam**, **TM86 Grass Knot** and a **Sun Stone**.
+2. **Wellspring Cave**, Route 3. Surf across, then go down for **TM47 Low Sweep**, **TM52 Focus Blast** and a **Protector**.
+3. **Dreamyard**, Striaton City. You need Cut for **TM85 Dream Eater**. The basement has a **Dawn Stone**. **Latias** (White 2: Latios) appears here.
+@ oP1
+@ oW1 oW2
+@ oD1 oD2
+### After the League: Route 18 and the P2 Laboratory
+Surf west from Route 1 along Route 17. Route 18 has the **Magma Stone** for Heatran and **TM19 Telekinesis**. The scientist in the **P2 Laboratory** gives you a Drive for Genesect each time you beat him, and a **Dubious Disc** lies there for Porygon2.
+@ oE1
+### After the League: Abundant Shrine
+Off Route 14, with Vulpix, Cottonee and Petilil. It has **TM92 Trick Room** and a **Shiny Stone**.
+@ oA1
+### After the League: Clay Tunnel and the Underground Ruins
+This is the way to **Regirock**. You need **Rock Smash** (TM94), Surf and **Strength**. The tunnel starts north of Driftveil City.
+1. Go north to the three diggers. With a Pokémon that knows Rock Smash you break through together.
+2. Follow the middle part north.
+3. In the far end, go up the west side to the mine cart. Talk to the worker to ride it.
+4. You're behind the rocks from map 1. Push the boulder **right** into the hole, then ride the next cart.
+5. Ride a third cart, take the door, push the boulder **right** into the hole and ride the last cart. Push one more boulder **left** into the hole to reach the ruins.
+6. In the ruins, stand in front of the great door. Walk **6 steps down and 9 steps right**, face the spot and press A to step on the switch. The door now leads to **Regirock** (Lv. 65).
+@ oC1 oC2 oC5
+@ oC6 oC3 oC4
+**Registeel and Regice.** Once you've battled Regirock, you get the Iron Key (White 2: the Iceberg Key). Choose it under Unova Link, Key System, on the title screen, and the same door leads to **Registeel** (White 2: **Regice**). The other key has to be sent from the other version.
+### After the League: Twist Mountain
+With all three Regis in your party, go to the bottom of Twist Mountain for **Regigigas** (Lv. 68). This is the short way in from Icirrus City. **TM71 Stone Edge** is in the same room, and the icy rock that evolves **Eevee into Glaceon** is in the small cave off the pit.
+@ oM2 oM3 oM4 oM1
+### After the League: Moor of Icirrus and Dragonspiral Tower
+1. **Moor of Icirrus**, off Route 8. Push the boulder **left** into the hole on the way to **TM84 Poison Jab**.
+2. **Dragonspiral Tower**, north of Icirrus City. The third floor needs Strength. Higher up are **TM02 Dragon Claw** and the **Adamant**, **Lustrous** and **Griseous Orbs**. The dragon waits on the roof once N has given you its stone.
+@ oI1
+@ oR2 oR3 oR4
+### After the League: Abyssal Ruins
+Use **Dive** on the dark water in Undella Bay. The Relic items are worth about 1.7 million in all: sell them to the billionaire in Icirrus City's Pokémon Center, never at a Poké Mart (White 2: see the Money tab). Most of the type Plates lie here too.
+- You have **500 steps** before the water sweeps you out. You keep what you found and can dive again right away.
+- **To 2F:** reach the pillar in the middle of 1F in **fewer than 190 steps**, so skip the items on that trip.
+- **To 3F:** use **Flash** at the purple pillar in the central west of 2F.
+- **To 4F:** use **Strength** at the purple pillar in the central east of 3F. There's a crown there: the most valuable relic.
+@ oB1
+@ oB2 oB3
+### See the whole Unova Pokédex: Nature Preserve
+See every Unova Pokémon except the Mythical ones, then show Professor Juniper. She gives you the **Permit**, and Skyla flies you there from Mistralton City. A **shiny Haxorus** (Lv. 60) stands by the grass. The items need Surf, and the Rare Candy needs Waterfall. This site leaves shinies out, so keep it for fun.
+@ oN1
+### Small stops
+| Place | Why go | What you need
+| Cave of Being, Route 20 | Makes Uxie, Mesprit and Azelf fly out over Unova | After the League; Surf
+| Pledge Grove, north of Floccesy Town | Teaches Keldeo Secret Sword | Keldeo in your party
+| Black Tower, Black City (White 2: White Treehollow, White Forest) | Tough battles in a maze, up to Alder's grandson Benga | After the League
+Sources for this section: the game data below, and Bulbapedia for the Abyssal Ruins, Underground Ruins and Nature Preserve rules.

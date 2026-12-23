@@ -13,6 +13,7 @@ data is used (tile types, warps, items, trainers, encounters); no game graphics 
 - `build.py`: `Ctx.panel(id, title, zones, routes, pins, abilities)` crops a map and adds markers. Castelia has no tile grid; `rail_space` draws its rails.
 - `maps_gen4.py`, `maps_gen5.py`: every map panel. An anchor is a warp target, `zone>target#n`, `zoneA|zoneB` (border), `@x,y` or a character's id. A leg without a walkable path is left out and reported. Ability `push` also solves Strength boulders and numbers each push as a pin; `fit=n` crops the map to the route.
 - `text-gen4.md`, `text-gen5.md`: the text. `@ id id` = maps, `> trainer_file` = boss table, `!catch` = catch list, `!honey` = Munchlax tree finder, `[] ` = checklist, `(B3)` = Bulbapedia part 3.
+- Optional areas: `O()` panels in both map files (Strength boulders are solved for you); `slide()` in `maps_gen4.py` solves ice floors (Snowpoint Temple).
 - Honey Trees: `TREES` and `honey()` in `maps_gen4.py`; the list order is the route order.
 - `make.py`: weaknesses (Gen 2-5 chart), catch lists (first area in story order; `Z4`/`Z5` areas per section, `X4`/`X5` gifts and events).
 

@@ -317,3 +317,52 @@ Sinnoh has **21 Honey Trees**, one per area. This loop visits all of them in ten
 @ h11
 **On the second lap,** go in the same order: tree 1 is ready first. Lead with a Pokémon that knows False Swipe or a sleep move, and bring Net Balls for Burmy and Combee.
 !catch
+# Optional areas
+None of these are needed to finish the game. They're in the order you can first reach them, with what makes each one worth the trip. The numbered pins mark the best items.
+### Before the third badge: Ravaged Path and Oreburgh Gate
+1. **Ravaged Path** (Route 204). Smash the rocks on the west side for **TM39 Rock Tomb**. Come back with Surf for **TM03 Water Pulse** in the north-east. For the **Luck Incense**, which raises prize money, use Surf too: circle up the west side, over the top and down the ledges.
+2. **Oreburgh Gate B1F.** Smash the rocks by the stairs on 1F. You need Surf, Strength and the Bicycle to see all of it: **TM01 Focus Punch**, **TM31 Brick Break**, **TM70 Flash** and the **Earth Plate**.
+@ oRp oOg
+### After Eterna City: Old Chateau
+Cut the small trees in Eterna Forest to reach it. No trainers live here, only Gastly and its family.
+1. **Dining room.** A Rare Candy and a Big Pearl.
+2. **Side room**, west of the hall: an Old Gateau.
+3. **Upstairs corridor.** Room 1, on the far left, has the **Dread Plate**. Room 5, on the far right, has **TM90 Substitute**.
+4. **Rotom** (Lv. 20) hides in the TV upstairs. Come at night.
+@ oC1 oC2 oC3
+### After Eterna City: Wayward Cave, main entrance
+It's dark, so bring **Flash** and the Bicycle. **Mira** is lost inside: walk her back to the exit and you battle side by side on the way. The cave also has **TM32 Double Team** and shards in five spots.
+@ oWc
+### Route 209: Lost Tower
+Five floors of Ghost Pokémon and trainers. The top two are foggy, and the two old ladies on **5F** only talk to you once you use **Defog**: one gives you a **Spell Tag**, the other a **Cleanse Tag**. **TM27 Return** is on 4F, and an **Oval Stone** (for Happiny) is on 2F.
+@ oL1 oL2 oL3 oL4
+### Solaceon Town: the rest of the ruins
+Unown live here, one shape per dead end. From the first room, take the stairs in this order: **top right, bottom left, top right, top left, top left, bottom left**. The last room has HM05 Defog, the Mind Plate, the Odd Incense and a Nugget.
+- Hidden in the dead ends: a **Fire Stone** (first room, top left), a **Water Stone** (third room, bottom left) and a **Thunder Stone** (fifth room, bottom right).
+### Route 214: Ruin Maniac Cave
+A digger here is after Unown. The more shapes you've **seen**, the longer his tunnel gets.
+- **Fewer than 10:** a short cave with **TM28 Dig**.
+- **10 or more:** a longer cave.
+- **All 26 letters:** the **Maniac Tunnel**, which reaches a new room of the Solaceon Ruins with the **!** and **?** Unown.
+@ oMc oMl
+### After you get Surf: Fuego Ironworks
+Surf across the river from Valley Windworks. Arrow tiles push you around inside. It has **TM35 Flamethrower**, a **Fire Stone**, the Rock Incense and four shards.
+@ oFo oFi
+### Iron Island's side rooms
+From 1F, the left stairs lead to the **Protector**, which evolves Rhydon when you trade it. From B1F, the right lift leads to **TM23 Iron Tail**.
+@ oI1 oI2
+### After the Distortion World: Turnback Cave
+From Route 214, take Spring Path to **Sendoff Spring** and follow the shore to the cave. You need Rock Climb.
+- Each room picks the next one at random. You must pass **three rooms with a pillar** within **30 rooms**; the room after the third is the last.
+- Never leave by the door you came in: it takes you back to the start.
+- A pillar shows its number and how many rooms you've passed.
+- If you didn't catch **Giratina** in the Distortion World, it waits at the end. Otherwise you find an item: a **Reaper Cloth** if you only needed 3 rooms, a Rare Bone for 4 to 15, or Stardust for 16 to 30.
+@ oSe
+### Mt. Coronet 4F: the orbs
+From the mountainside, use the eastern door. You need Surf and Waterfall. The **Adamant Orb** and **Lustrous Orb** make Dialga and Palkia appear at Spear Pillar after the League.
+@ oOr
+### After the League: Snowpoint Temple
+The guard lets you in once you've beaten the League and have the National Pokédex. On ice you slide until something stops you, so follow the red line: every corner is a stop. Going down needs no HM.
+@ oS1 oS2 oS3 oS4 oS5
+**Regigigas** (Lv. 1) is on the bottom floor. It only wakes with Regirock, Regice and Registeel in your party.
+Sources for this section: the game data below, and Bulbapedia for the Turnback Cave and Solaceon Ruins rules.

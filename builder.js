@@ -13,7 +13,7 @@
 
   function load() {
     var o; try { o = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { o = {}; }
-    return Object.assign({ mode: "one", goal: "story", list: "all", src: {}, game: {}, mon: {}, level: 50, tlevel: 50, nature: "Hardy", legends: false }, o);
+    return Object.assign({ mode: "one", goal: "story", list: "all", src: {}, game: {}, mon: {}, level: 50, tlevel: 50, nature: "Hardy", legends: false, sure: false }, o);
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(opt)); } catch (e) { /* ignore */ } }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
@@ -153,6 +153,7 @@
     if (mv[2] === 2 || !val) return null;
     var stab = me.y.indexOf(a.t) >= 0 ? (me.a === "adaptability" ? 2 : 1.5) : (me.a === "protean" || me.a === "libero") ? 1.5 : 1;
     if (opt.goal === "story" && a.acc < 0.8) val *= 0.92;
+    if (opt.sure && a.acc < 1) val *= 0.4;   // still picked when nothing reliable comes close
     for (var i = 0; i < n; i++) {
       var t = T[i], e = 1, c = mv[2], p = mv[3], A, B;
       for (var j = 0; j < t.y.length; j++) e *= +D.chart[a.t][t.y[j]] / 2;
@@ -181,7 +182,7 @@
       if (h) {
         var s = 0; for (var k = 0; k < n; k++) s += h[k];
         if (s) dmg.push({ m: m, h: h, s: s / n, c: c, q: mv[9].indexOf("q") >= 0, u: mv[9].indexOf("u") >= 0, x: mv[9].indexOf("x") >= 0, t: abil(mv, ab, me.y).t });
-      } else if (mv[2] === 2 && mv[7]) util.push({ m: m, c: c, mv: mv });
+      } else if (mv[2] === 2 && mv[7]) util.push({ m: m, c: c, mv: mv, f: opt.sure && abil(mv, ab, me.y).acc < 1 ? 0.4 : 1 });
     });
     // keep the best few of each type: the rest can't win
     dmg.sort(function (a, b) { return b.s - a.s; });
@@ -229,7 +230,7 @@
         if (k === "a") v = (comp ? x === "t" ? 0.075 * bulk : 0.07 : x === "t" ? 0.008 : 0.024) * w;
         if (k === "z") v = comp ? 0.075 * w : 0;
         if (k === "m") v = (comp ? 0.055 : 0.006) * w;
-        return { m: u.m, k: k, v: v - u.c * 0.0007 };
+        return { m: u.m, k: k, v: v * u.f - u.c * 0.0007 };
       }).sort(function (a, b) { return b.v - a.v; }), out = [], used = {};
       list.forEach(function (u) { if (out.length < max && u.v > 0 && !(used[u.k] >= (u.k === "m" && bulk > 1 ? 2 : 1))) { out.push(u); used[u.k] = (used[u.k] || 0) + 1; } });
       return out;
@@ -272,7 +273,7 @@
   }
   function moveHtml(g, r, x) {
     var mv = g.moves[x.m], t = mv[2] === 2 ? mv[1] : abil(mv, r.me.a, r.me.y).t, w = why(g, r, x);
-    return '<li><p class="bd-mv"><strong>' + mv[0] + "</strong> " + types([t]) + ' <span class="bd-num">' + (mv[2] === 2 ? "Status" : (mv[3] ? mv[3] + " " : "") + ["Physical", "Special"][mv[2]]) + (mv[4] && mv[4] < 100 ? " · " + mv[4] + "% accuracy" : "") + "</span></p>" +
+    return '<li><p class="bd-mv"><strong>' + mv[0] + "</strong> " + types([t]) + ' <span class="bd-num">' + (mv[2] === 2 ? "Status" : (mv[3] ? mv[3] + " " : "") + ["Physical", "Special"][mv[2]]) + (mv[4] ? " · " + mv[4] + "% accuracy" : mv[2] === 2 ? "" : " · Never misses") + "</span></p>" +
       '<p class="bd-why">' + [w, mv[10]].filter(Boolean).join(". ") + ".</p>" + srcHtml(g, r.i, x.m, r.P[x.m]) + "</li>";
   }
   function natures(r) {
@@ -439,6 +440,7 @@
         : '<label>Team level<input id="bd-tlevel" type="number" inputmode="numeric" min="1" max="100" value="' + opt.tlevel + '"></label><label class="bd-check"><input type="checkbox" id="bd-leg"' + (opt.legends ? " checked" : "") + "> Allow legendary and mythical Pokémon</label>") + "</div>" +
       (one ? "<fieldset><legend>Search in</legend>" + seg("list", [["all", "All in this game"], ["got", "Obtainable in Gen " + gen], ["dex", "This site's tracker"]], opt.list) + "</fieldset>" : "") +
       "<fieldset><legend>Good for</legend>" + seg("goal", [["story", "Story and Elite Four"], ["comp", "Competitive"]], opt.goal) + "</fieldset>" +
+      '<label class="bd-check"><input type="checkbox" id="bd-sure"' + (opt.sure ? " checked" : "") + "> Prefer moves with 100% accuracy or that never miss</label>" +
       '<fieldset><legend>Moves may come from</legend><div class="bd-srcs">' + S.map(function (s) { return '<label class="bd-check"><input type="checkbox" data-src="' + s[0] + '"' + (src(s[0]) ? " checked" : "") + "> " + s[1] + "</label>"; }).join("") + "</div></fieldset>" +
       (one ? '<details class="bd-stats" hidden><summary>Enter its exact stats (optional)</summary><p class="small muted">Copy them from its summary screen. Empty boxes use the average for its level and nature.</p><div class="bd-form">' + SN.map(function (s, k) { return "<label>" + s + '<input type="number" inputmode="numeric" min="1" max="999" data-st="' + k + '"></label>'; }).join("") + "</div></details>" : "") +
       '<div class="bd-out" aria-live="polite"></div><details class="bd-how"><summary>How it chooses</summary><p>It tries every move the Pokémon can have on the likely opponents of that game at the same level, using the damage formula, its stats, types and Ability. Moves that miss, recoil, recharge or lower your stats count for less. Story sets favor steady damage; competitive sets give more room to setup, healing, status and entry hazards. Held items and Effort Values aren\'t counted, so treat the result as a strong starting point.</p><p class="small">Learnsets, stats and move data: PokéAPI. Legends: Arceus move data: Serebii. TM and tutor places: see the Moves tab.</p></details>';
@@ -463,6 +465,7 @@
       if (t.id === "bd-game") { opt.game[gen] = +t.value; G = D.games[+t.value]; save(); page(); }
       if (t.id === "bd-nature") { opt.nature = t.value; save(); showOne(); }
       if (t.id === "bd-ab") showOne();
+      if (t.id === "bd-sure") { opt.sure = t.checked; save(); if (opt.mode === "one") showOne(); else build(); }
       if (t.id === "bd-leg") { opt.legends = t.checked; save(); build(); }
       if (t.dataset.src === "late") { (opt.late = opt.late || {})[opt.goal] = t.checked; save(); if (opt.mode === "one") showOne(); else build(); }
       else if (t.dataset.src) { (opt.src[gen] = opt.src[gen] || {})[t.dataset.src] = t.checked; save(); if (opt.mode === "one") showOne(); else build(); }

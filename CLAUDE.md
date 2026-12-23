@@ -24,7 +24,7 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
   "Class Name (double battle): Species Lv, ..."; sprite, types and weaknesses come from the generated `mon` list, indexed by the marker's 5th field; `mon()` in make.py uses that game's type chart and the trainer Pokémon's Ability;
   the 6th field is Def, Sp. Def per Pokémon: `stats()` in make.py repeats the games' own Nature and IV sums. Boss tables use it too).
 - `walkthrough-gen4.js` (Platinum), `walkthrough-gen5.js` (Black 2, White 2 notes): **generated**, don't edit. Text lives in
-  `tools/walkthrough/text-gen{N}.md`, map panels in `maps_gen{N}.py` (routes in both games follow floor heights and solve Strength boulders), catch lists and boss tables in `make.py`; see the README there.
+  `tools/walkthrough/text-gen{N}.md`, map panels in `maps_gen{N}.py` (routes in both games follow floor heights and solve Strength boulders), catch lists and boss tables in `make.py`; see the README there. The last section, "Optional areas" (map ids start with `o`), covers side caves, towers and ruins.
 - `money.js`: the Money tab (every gen): hand-written methods, renders through `Money.html(gen)`. Prize amounts for Gens 3–5 were computed from the
   decompilations (last Pokémon's level × 4 × class value, ×2 for doubles, ×2 with the Amulet Coin); Gens 6–9 come from the sources listed in each entry. No glitches.
   Trainer rows have a "Get there" line (5th value); Gens 3–5 step counts come from `tools/travel` with `goals` (see its README).
@@ -36,7 +36,7 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
   Gens 3–5 places were checked against the decompilations (Diamond, Pearl, Black and White lists come from Pokémon Database), Gens 6–9 come from the sources on the page.
 - `tms.js` also holds HMs and move tutor lists (`use: "tutor"`, named "Game: tutors"). `Moves.jump()` handles `#gen3/moves/<list>_<moveslug>`, `/reminder`, `/egg`, `/tms`, `/catcher`.
 - `builder.js`: the Builder tab (every gen): four moves for one Pokémon, or a team from the ticked slots. `best()` scores sets with the damage formula against
-  likely opponents (`targets()`), `late()`/`LATE` lists places that open after the League, `src()` the move-source switches. Raise `VER` when the data format changes.
+  likely opponents (`targets()`), `late()`/`LATE` lists places that open after the League, `src()` the move-source switches, `opt.sure` prefers moves that can't miss. Raise `VER` when the data format changes.
 - `builder-gen{3..9}.js`: **generated** by `tools/builder/make.py` (format in its README), loaded only when the tab opens. Move values live in `tools/builder/rules.py`.
 - Sprites load from PokeAPI at runtime (nothing stored in the repo).
 
