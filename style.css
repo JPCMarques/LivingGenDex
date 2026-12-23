@@ -370,3 +370,9 @@ tr.is-done td.tleft span{color:var(--done-ink);font-weight:600}
 /* Wide screens: use the full width */
 @media (min-width:1000px){ .top-inner,main,.foot{padding-left:clamp(20px,2vw,48px);padding-right:clamp(20px,2vw,48px)}
   .wm-row{display:flex;flex-wrap:wrap;gap:4px 28px} .wm{width:max(260px,var(--mw))} }
+.bd-badges button{padding:7px 10px}
+.bd-hint{margin:6px 0 0}
+.bd-warn{border:1px solid var(--accent);border-radius:8px;padding:8px 12px}
+.bd-ev{margin:6px 0;padding-left:1.2em}
+.bd-evs summary{cursor:pointer;font-weight:600;padding:6px 0}
+.tm-yen{white-space:nowrap;color:var(--muted)}

@@ -37,7 +37,9 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - `tms.js` also holds HMs and move tutor lists (`use: "tutor"`, named "Game: tutors"). `Moves.jump()` handles `#gen3/moves/<list>_<moveslug>`, `/reminder`, `/egg`, `/tms`, `/catcher`.
 - `builder.js`: the Builder tab (every gen): four moves for one Pokémon, or a team from the ticked slots. `best()` scores sets with the damage formula against
   likely opponents (`targets()`), `late()`/`LATE` lists places that open after the League, `src()` the move-source switches, `opt.sure` prefers moves that can't miss. Raise `VER` when the data format changes.
-- `builder-gen{3..9}.js`: **generated** by `tools/builder/make.py` (format in its README), loaded only when the tab opens. Move values live in `tools/builder/rules.py`.
+- `builder-gen{3..9}.js`: **generated** by `tools/builder/make.py` (format in its README), loaded only when the tab opens. Move values live in `tools/builder/rules.py`;
+  what opens with N badges in `tools/builder/progress.txt` (places, field moves, evolution items), used by the badge filter (`cap()`, `within()`, `minLevel()` in builder.js) and for EV spots (`G.ev`).
+  EV items are hand-written in `ITEMS` in builder.js.
 - Sprites load from PokeAPI at runtime (nothing stored in the repo).
 
 ## Saved state (browser only)

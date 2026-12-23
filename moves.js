@@ -164,7 +164,7 @@
   var CUR = { C: ["coins", "Game Corner Coins"], BP: ["BP", "Battle Points"], W: ["W", "Watts"], LP: ["LP", "League Points"] };
   var NOTE = {
     tutor: "A tutor teaches the move on the spot, no TM needed. " + ONCE + " means that tutor teaches it only once per save file. Prices are per Pokémon.",
-    used: "<strong>A TM breaks after one use here.</strong> Think twice before using one marked " + ONCE + ". HMs never break.",
+    used: "<strong>A TM breaks after one use here.</strong> Think twice before using one marked " + ONCE + ". HMs never break. The price in brackets after Game Corner Coins is what they cost if you buy them at the counter (50 for 1,000), without playing.",
     keep: "TMs never break in these games, so one copy is enough. " + ONCE + " means there is a single copy to find; you can't miss out by using it. HMs work the same way.",
     tr: "TRs break after one use, but none of them is one of a kind: the Watt Traders' stock changes every day, and raids drop them too.",
     craft: "TMs break after one use, but once you've found one you can craft it again at any TM Machine for League Points and materials. Beating Team Star also unlocks many recipes. Places are where to find the first copy."
@@ -176,7 +176,7 @@
     if (!m) return ["again", AGAIN, h.slice(2)];
     var n = (+m[2]).toLocaleString("en-US");
     if (m[1] === "$") return ["buy", MONEY, n];
-    return [m[1] === "LP" ? "again" : "buy", '<span class="tm-cur" title="' + CUR[m[1]][1] + '">' + CUR[m[1]][0] + "</span>", n];
+    return [m[1] === "LP" ? "again" : "buy", '<span class="tm-cur" title="' + CUR[m[1]][1] + '">' + CUR[m[1]][0] + "</span>", n + (m[1] === "C" ? ' <span class="tm-yen">(' + MONEY + " " + (m[2] * 20).toLocaleString("en-US") + ")</span>" : "")];   // 50 Coins cost 1,000 at every Game Corner
   }
   function slug(n) { return n.toLowerCase().replace(/[^a-z0-9]/g, ""); }
   function tmTable(L, type, show) {

@@ -4,7 +4,7 @@
    formula; a set is worth the average of its best hit per opponent, plus a small value for status moves (rules.py). */
 (function () {
   "use strict";
-  var KEY = "livingdex:builder", VER = "?v=1";   // raise VER when the data format changes
+  var KEY = "livingdex:builder", VER = "?v=2";   // raise VER when the data format changes
   var NAT = { Hardy: [0, 0], Lonely: [1, 2], Adamant: [1, 3], Naughty: [1, 4], Brave: [1, 5], Bold: [2, 1], Docile: [0, 0], Impish: [2, 3], Lax: [2, 4], Relaxed: [2, 5],
     Modest: [3, 1], Mild: [3, 2], Bashful: [0, 0], Rash: [3, 4], Quiet: [3, 5], Calm: [4, 1], Gentle: [4, 2], Careful: [4, 3], Quirky: [0, 0], Sassy: [4, 5],
     Timid: [5, 1], Hasty: [5, 2], Jolly: [5, 3], Naive: [5, 4], Serious: [0, 0] };
@@ -13,7 +13,7 @@
 
   function load() {
     var o; try { o = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { o = {}; }
-    return Object.assign({ mode: "one", goal: "story", list: "all", src: {}, game: {}, mon: {}, level: 50, tlevel: 50, nature: "Hardy", legends: false, sure: false }, o);
+    return Object.assign({ mode: "one", goal: "story", list: "all", src: {}, game: {}, mon: {}, level: 50, tlevel: 50, nature: "Hardy", legends: false, sure: false, badges: {}, start: {} }, o);
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(opt)); } catch (e) { /* ignore */ } }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
@@ -29,10 +29,59 @@
     "Sword, Shield": /Battle Tower|Champion/, "Scarlet, Violet": /Blueberry|^Area Zero/ };
   function late(g, where) { var r = LATE[g.n]; return !!r && where.split(/; (?:also )?/).every(function (p) { return r.test(p); }); }
   function src(k) {   // which kinds of moves are allowed; one-of-a-kind TMs break in Gens 3 and 4, so they start off there
-    var s = opt.src[gen] || {}, def = { level: true, tm: true, once: +gen > 4, tutor: true, egg: false, late: opt.goal === "comp" };
+    var s = opt.src[gen] || {}, def = { level: true, pre: true, tm: true, once: +gen > 4, tutor: true, egg: false, late: opt.goal === "comp" };
+    if (k === "late" && cap() != null) return true;   // the badge filter already decides
     if (k === "late") { s = opt.late || {}; k = opt.goal; def[k] = def.late; }
     return k in s ? s[k] : def[k];
   }
+  // ---------- progress: badges, starter, level ----------
+  function key() { return gen + ":" + (G ? D.games.indexOf(G) : 0); }
+  function cap() { var b = opt.badges[key()]; return b == null || b === "" ? null : +b; }   // badges held; null = no limit
+  function within(st) { var c = cap(); return c == null || (st && st.length ? Math.min.apply(null, st) : st || 0) <= c; }
+  function reachable(s) {   // the places of a TM or tutor you can get to now, and its price if that's one of them
+    var st = G.tm[s.link], w = s.where.split("; "), k = st && st.length && cap() != null ? w.filter(function (_, i) { return within(st[i]); }) : w;
+    return { where: k.join("; ").replace(/^also (from )?/, "$1"), how: k[0] === w[0] ? s.how : null };
+  }
+  function root0(i) { while (D.mon[i][7] >= 0) i = D.mon[i][7]; return i; }
+  function isStarter(r) { return G.start.some(function (L) { return L.indexOf(r) >= 0; }); }
+  function lockedStarter(r) {   // a starter line you didn't pick
+    var pick = opt.start[key()] || [];
+    return G.start.some(function (L, k) { return pick[k] != null && pick[k] !== "" && L.indexOf(r) >= 0 && r !== +pick[k]; });
+  }
+  function evoLevel(i) {   // lowest level at which it can have evolved from its previous stage
+    var t = D.mon[i][8], l = /Lv\. (\d+)/.exec(t), k = /knowing ([A-Z][A-Za-z' -]+?)(?:,|$| in )/.exec(t), best = 101, L;
+    if (l) return +l[1];
+    if (k && (L = learn(G, D.mon[i][7]))) L.level.forEach(function (x) { if (G.moves[x[0]][0] === k[1] && x[1] < best) best = Math.max(2, x[1]); });
+    return best < 101 ? best : /^Level up|Raise/.test(t) ? 2 : 1;
+  }
+  // Lowest level you can have this Pokémon at with your badges and starter, or Infinity if you can't have it yet.
+  function minLevel(i) {
+    var k = cap() + "/" + JSON.stringify(opt.start[key()] || 0), c = G.min && G.min.k === k ? G.min : (G.min = { k: k, v: {} });
+    if (i in c.v) return c.v[i];
+    var r = root0(i), line = [];
+    D.mon.forEach(function (_, j) { if (G.learn[j] && root0(j) === r) line.push(j); });
+    function own(j) {   // caught, given or evolved, not bred
+      var b = Infinity, m = D.mon[j], p;
+      (G.src[j] || []).forEach(function (x) { if (within(x[0]) && x[1] < b) b = x[1]; });
+      if (m[7] < 0 && isStarter(j) && !lockedStarter(j)) b = Math.min(b, 5);
+      if (evolves(j) && (p = own(m[7])) < Infinity) b = Math.min(b, Math.max(p, evoLevel(j)));
+      return b;
+    }
+    function evolves(j) { var m = D.mon[j]; return m[7] >= 0 && m[9] & 16 && within(G.evo[j]); }
+    // Eggs: any grown member of the line gives you the first stage at a low level
+    var bred = within(G.egg) && G.egg < 99 && line.some(function (j) { return !(D.mon[j][9] & 3) && D.mon[j][10].indexOf(15) < 0 && own(j) < Infinity; });
+    // not in this game at all: only by trading, so only without a badge limit
+    var traded = cap() == null && !lockedStarter(r) && !isStarter(r) && !line.some(function (j) { return G.src[j]; });
+    function low(j) {
+      var m = D.mon[j], b = own(j);
+      if (m[7] < 0) return bred || traded ? 1 : b;
+      if (evolves(j)) b = Math.min(b, Math.max(low(m[7]), evoLevel(j)));
+      return !(m[9] & 16) && traded ? 1 : b;
+    }
+    return (c.v[i] = low(i));
+  }
+  function unit() { return gen === "7" ? "trial" : G.vg === 24 ? "noble" : "badge"; }
+  function when() { var c = cap(); return c == null ? "" : c > G.badges.length ? "after the League" : c ? "with " + c + " " + unit() + (c > 1 ? "s" : "") : "before the first " + unit(); }
   function dec(s) { return parseInt(s, 36); }
   function sources(g) {   // move name -> where the Moves tab lists it, for this game
     if (g.at) return g.at;
@@ -69,23 +118,32 @@
     var me = learn(g, i);
     if (src("level")) {
       me.level.forEach(function (x) {
-        if (x[1] <= level) add(x[0], { t: "level", text: x[1] === 0 ? "When it evolves" : x[1] === 1 ? "Lv. 1: from the start, or the Move Reminder" : "Lv. " + x[1], cost: x[1] < level ? 1 : 0, rem: x[1] < level && x[1] !== 1, href: x[1] === 1 && g.vg !== 24 && g.vg !== 25 ? "reminder" : "" });
+        if (x[1] === 1 && mon[i][7] >= 0 && !within(g.rem) && !(G.src[i] || []).length) return;   // evolved forms only get these from the Move Reminder
+        if (x[1] <= level) add(x[0], { t: "level", text: x[1] === 0 ? "When it evolves" : x[1] === 1 ? within(g.rem) ? "Lv. 1: from the start, or the Move Reminder" : "Lv. 1: from the start" : "Lv. " + x[1], cost: x[1] < level ? 1 : 0, rem: x[1] < level && x[1] !== 1 && within(g.rem), href: x[1] === 1 && g.vg !== 24 && g.vg !== 25 && within(g.rem) ? "reminder" : "" });
       });
       me.rem.forEach(function (m) { add(m, mon[i][1] === 479 ? { t: "level", text: "Learned when it changes form", cost: 0 } : { t: "level", text: "Change Moves in its summary", href: "reminder", cost: 1 }); });
+      var up = i;
       while ((j = mon[j][7]) >= 0) {
         var p = learn(g, j); if (!p) break;
-        p.level.forEach(function (x) { if (x[1] <= level && !(out[x[0]] || []).some(function (s) { return s.t === "level" || s.t === "pre"; })) add(x[0], { t: "pre", text: "As " + mon[j][2] + (x[1] > 1 ? ", Lv. " + x[1] + ", before it evolves" : ", before it evolves"), cost: x[1] > 1 ? 14 : 5 }); });
+        var by = evoLevel(up), fixed = /Lv\. /.test(mon[up][8]);
+        p.level.forEach(function (x) {
+          if (x[1] > level || (out[x[0]] || []).some(function (s) { return s.t === "level" || s.t === "pre"; })) return;
+          var wait = x[1] > 1 && (fixed ? x[1] > by : x[1] > Math.max(by, minLevel(j)));   // only by holding the evolution back
+          if (wait && !src("pre")) return;
+          add(x[0], { t: "pre", text: "As " + mon[j][2] + (x[1] > 1 ? ", Lv. " + x[1] : "") + (wait ? ": delay its evolution" : ", before it evolves"), cost: wait ? 14 : x[1] > 1 ? 3 : 5 });
+        });
+        up = j;
       }
     }
     me.tm.forEach(function (m) {
-      var s = at.tm[M[m][0]]; if (!s || !src(s.once ? "once" : "tm") || s.late && !src("late") || taken && taken[s.link]) return;
-      add(m, { t: s.once ? "once" : "tm", text: s.id + ": " + s.where, icon: s.how, href: s.link, cost: s.breaks ? 8 : 2, one: s.breaks && s.link });
+      var s = at.tm[M[m][0]]; if (!s || !src(s.once ? "once" : "tm") || !within(g.tm[s.link]) || s.late && !src("late") || taken && taken[s.link]) return;
+      add(m, { t: s.once ? "once" : "tm", text: s.id + ": " + reachable(s).where, icon: reachable(s).how, href: s.link, cost: s.breaks ? 8 : 2, one: s.breaks && s.link });
     });
     if (src("tutor")) me.tutor.forEach(function (m) {
-      var s = at.tutor[M[m][0]]; if (!s || s.late && !src("late") || taken && taken[s.link]) return;
-      add(m, { t: "tutor", text: "Tutor: " + s.where, icon: s.how, href: s.link, cost: s.breaks ? 6 : 3, one: s.breaks && s.link });
+      var s = at.tutor[M[m][0]]; if (!s || !within(g.tm[s.link]) || s.late && !src("late") || taken && taken[s.link]) return;
+      add(m, { t: "tutor", text: "Tutor: " + reachable(s).where, icon: reachable(s).how, href: s.link, cost: s.breaks ? 6 : 3, one: s.breaks && s.link });
     });
-    if (src("egg")) for (j = i; j >= 0; j = mon[j][7]) {
+    if (src("egg") && within(g.egg)) for (j = i; j >= 0; j = mon[j][7]) {
       var e = learn(g, j); if (!e) break;
       e.egg.forEach(function (m) { if (!(out[m] || []).some(function (s) { return s.t === "egg"; })) add(m, { t: "egg", text: "Egg Move", href: "egg", cost: 9, egg: j }); });
     }
@@ -284,9 +342,66 @@
     return b[1] >= b[3] ? ["Naive", "Lonely"] : ["Hasty", "Mild"];
   }
 
+  // ---------- EVs ----------
+  function spread(r) {   // [[stat, EVs]]
+    var b = D.mon[r.i][4], at = r.phys > 0.5 ? 1 : 3, both = r.phys > 0.34 && r.phys < 0.67, soft = b[2] >= b[4] ? 4 : 2,
+      wall = opt.goal === "comp" && r.bulk > 1.15 && b[5] < 75 && Math.max(b[1], b[3]) < 100;
+    if (b[0] === 1) return [[at, 252], [5, 252], [2, 4]];   // Shedinja: HP is always 1
+    if (wall) return [[0, 252], [6 - soft, 252], [soft, 4]];
+    if (b[5] >= 75) return [[at, 252], [5, 252], [both ? 4 - at : 0, 4]];
+    return [[0, 252], [at, 252], [soft, 4]];
+  }
+  function spreadText(r) { return spread(r).map(function (x) { return "<strong>" + x[1] + "</strong> " + SN[x[0]]; }).join(", "); }
+  function spotHtml(st) {   // best place you can reach
+    var x = null;
+    ((gen === "9" ? SV : G.ev)[st] || []).forEach(function (y) { if (within(y[0])) x = y; });
+    return x ? "<strong>" + esc(x[1]) + "</strong>: " + esc(x[3]) + " (" + (x[2] ? "about " + x[2] + " per battle" : "1 or 2 each") + ", from Lv. " + x[4] + ")" : "No good place " + (when() || "in this game") + ". Use vitamins or other items.";
+  }
+  function evHtml(r) {
+    if (G.vg === 24) return "";
+    return "<p><strong>EVs:</strong> " + spreadText(r) + '.</p><ul class="bd-ev">' + spread(r).slice(0, 2).map(function (x) { return "<li>" + SN[x[0]] + ": " + spotHtml(x[0]) + "</li>"; }).join("") + "</ul>";
+  }
+  function evGuide() {
+    var I = ITEMS[G.n].map(function (x) { return "<li>" + x + "</li>"; }).join("");
+    if (G.vg === 24) return '<details class="bd-evs"><summary>Raising stats in this game</summary><ul>' + I + "</ul></details>";
+    return '<details class="bd-evs"><summary>EV training: best places and items</summary><p>Every Pokémon it defeats gives EVs. A stat uses up to 252 and a Pokémon 510 in total. At Lv. 100, 252 EVs add 63 points; at Lv. 50, about 32.</p>' +
+      '<div class="tablewrap"><table><tr><th>Stat</th><th>Best place' + (when() ? " " + when() : "") + "</th></tr>" + SN.map(function (n, k) { return "<tr><td>" + n + "</td><td>" + spotHtml(k) + "</td></tr>"; }).join("") + "</table></div>" +
+      "<p><strong>Items and tricks that speed it up</strong></p><ul>" + I + '</ul><p class="small muted">' + (gen === "9" ? "Places come from the game's spawn tables, which don't give exact rates." : "Places are worked out from encounter rates and EV yields: the most EVs of that stat per battle with few of the others. Percentages are how often you meet each one.") + "</p></details>";
+  }
+  var RED = "<strong>To undo EVs:</strong> Pomeg (HP), Kelpsy (Attack), Qualot (Defense), Hondew (Sp. Atk), Grepa (Sp. Def) and Tamato (Speed) Berries take 10 away.",
+    RED4 = "<strong>To undo EVs:</strong> Pomeg (HP), Kelpsy (Attack), Qualot (Defense), Hondew (Sp. Atk), Grepa (Sp. Def) and Tamato (Speed) Berries. Above 110, the first one drops the stat to 100.",
+    RUS = "<strong>Pokérus</strong> doubles all EVs. It's a very rare infection from wild battles that spreads through your party.",
+    V9 = "<strong>Vitamins</strong> (HP Up, Protein, Iron, Calcium, Zinc, Carbos) give 10 EVs each but stop at 100 in a stat, so use up to ten, and use them first. ",
+    PW = "Power Weight (HP), Bracer (Attack), Belt (Defense), Lens (Sp. Atk), Band (Sp. Def) or Anklet (Speed)",
+    PI = "<strong>Power items</strong> add 4 EVs of their stat after every battle, whatever you defeat: " + PW + ". ",
+    MW = "<strong>Macho Brace</strong> doubles EVs. ", WIN = MW + "Beat the whole Winstrate family in the house on Route 111.", COM = MW + "Show a male and a female Combee together to the boy in Pastoria City's middle house.",
+    WNG = "<strong>Wings</strong> give 1 EV each, past 100 too. Step on the shadows on Driftveil Drawbridge or Marvelous Bridge.";
+  var ITEMS = {
+    "Emerald": [WIN, V9 + "Slateport market or Lilycove Department Store 3F, 9,800 each, or 1 BP each at the Battle Frontier.", RUS, RED],
+    "Ruby, Sapphire": [WIN, V9 + "Slateport market or Lilycove Department Store 3F, 9,800 each.", RUS],
+    "FireRed": [MW + "It's hidden in Viridian Gym, where Giovanni stood.", V9 + "Celadon Department Store 5F, 9,800 each.", RUS],
+    "Platinum": [COM, PI + "Battle Frontier, 16 BP each.", V9 + "Veilstone Department Store, 9,800 each, or 1 BP each at the Battle Frontier.", RUS, RED4],
+    "Diamond, Pearl": [COM, PI + "Battle Park, 16 BP each.", V9 + "Veilstone Department Store, 9,800 each, or 1 BP each at the Battle Park.", RUS, RED4],
+    "Black 2, White 2": [MW + "Nimbasa City, in the eastern gate.", PI + "Battle Subway or Pokémon World Tournament, 16 BP each. The Plasma Frigate has a Power Belt and a Power Band lying around.", V9 + "Shopping Mall Nine on Route 9, 9,800 each.", WNG, RUS, RED],
+    "Black, White": [MW + "Nimbasa City, in the eastern gate.", PI + "Battle Subway, 16 BP each.", V9 + "Shopping Mall Nine on Route 9, 9,800 each.", WNG, RUS, RED],
+    "X, Y": ["<strong>Hordes</strong> give the EVs of all five Pokémon. Call one with Sweet Scent or Honey and hit them all with a move like Surf.", "<strong>Super Training</strong> on the lower screen gives EVs without battling.", MW + "Route 15.", PI + "Battle Maison, 16 BP each.", V9 + "Laverre City's Poké Mart, 9,800 each.", RUS, RED],
+    "Ultra Sun, Ultra Moon": ["<strong>Power items</strong> add 8 EVs of their stat after every battle here: " + PW + ". Battle Royal Dome, 16 BP each.", "<strong>SOS battles:</strong> Pokémon that were called for help give double EVs. Use an Adrenaline Orb and leave the caller standing.", V9 + "Mount Hokulani's Pokémon Center, 10,000 each.", RUS, RED],
+    "Sword, Shield": ["<strong>Vitamins</strong> give 10 EVs each with no limit of 100, so 26 fill a stat. Spend BP on them in Hammerlocke, or buy them from the Master Dojo's upgraded vending machine on the Isle of Armor: 10,000 each, or 25 for 125,000.", "<strong>Power items</strong> add 8 EVs of their stat after every battle: " + PW + ". Hammerlocke, 10 BP each.", MW + "Hammerlocke, 10 BP.", "<strong>Poké Jobs:</strong> send Pokémon to a seminar from any Pokémon Center's Rotomi. They gain EVs while you're away.", RUS, RED],
+    "Scarlet, Violet": ["<strong>Power items</strong> add 8 EVs of their stat for each Pokémon you defeat: " + PW + ". Delibird Presents, 10,000 each.", "<strong>Vitamins</strong> give 10 EVs each with no limit of 100, so 26 fill a stat. Chansey Supply, 10,000 each, once you have 3 badges.", "<strong>Feathers</strong> give 1 EV each. <strong>Mochi</strong> (The Teal Mask) give 10, and a Fresh-Start Mochi resets them all.", "There's no Pokérus and no Macho Brace here.", RED],
+    "Legends: Arceus": ["EVs do nothing in this game. Each stat has an <strong>effort level</strong> from 0 to 10 instead.", "Raise it with <strong>grit</strong> from your Satchel: Grit Dust up to level 3, Grit Gravel up to 6, Grit Pebbles up to 9 and Grit Rocks up to 10.", "You get grit by releasing Pokémon at the Pastures and from alpha Pokémon.", "Start with the stat it attacks with, then HP and Speed."]
+  };
+  // Scarlet and Violet: [badges, place, 0, who, lowest level], from the spawn tables in PKHeX
+  var SV = [[[0, "South Province (Area One)", 0, "Lechonk, Happiny", 4], [2, "West Province (Area Two)", 0, "Chansey, Oinkologne", 22]],
+    [[0, "South Province (Area Three)", 0, "Yungoos, Shinx", 12], [1, "East Province (Area One)", 0, "Gumshoos, Growlithe", 17]],
+    [[0, "South Province (Area One)", 0, "Tarountula, Scatterbug", 4], [1, "Asado Desert", 0, "Orthworm, Hippopotas, Bronzor", 20]],
+    [[0, "South Province (Area Four)", 0, "Houndour, Gastly, Psyduck", 16]],
+    [[0, "South Province (Area One)", 0, "Hoppip", 4], [2, "West Province (Area Three)", 0, "Floette, Toedscool", 28]],
+    [[0, "South Province (Area One)", 0, "Fletchling, Pawmi, Wingull, Buizel", 2], [1, "East Province (Area One)", 0, "Basculin, Cyclizar", 18]]];
+
   // ---------- one Pokémon ----------
   function inList(i) {
     var f = D.mon[i][9];
+    if (G.learn[i] && minLevel(i) === Infinity) return false;
     return !!G.learn[i] && (opt.list === "all" || (opt.list === "got" ? f & 4 : f & 8));
   }
   function showOne() {
@@ -294,16 +409,17 @@
     if (i == null || !m || !G.learn[i]) {
       out.innerHTML = '<p class="muted">' + (m ? esc(m[2]) + " isn't in " + G.n.replace(", ", " or ") + ". Pick another Pokémon or game." : "Type a name to start.") + "</p>"; fillAb(null); $(".bd-stats").hidden = true; return;
     }
+    if (minLevel(i) === Infinity) { out.innerHTML = "<p>You can't have " + esc(m[2]) + " " + (when() || "with this starter") + ". Pick another Pokémon, or change your progress above.</p>"; fillAb(null); $(".bd-stats").hidden = true; return; }
     fillAb(m);
-    var lv = level($("#bd-level").value), base = stats(m, lv, opt.nature, 15, G.vg === 24), st = base.slice();
+    var low = minLevel(i), lv = level($("#bd-level").value), base = stats(m, lv, opt.nature, 15, G.vg === 24), st = base.slice();
     $(".bd-stats").hidden = false;
     root.querySelectorAll("[data-st]").forEach(function (e) { var k = +e.dataset.st; e.placeholder = base[k]; if (+e.value > 0) st[k] = +e.value; });
     var ab = $("#bd-ab").value || m[5][0], r = best(G, i, lv, st, ab), n = natures(r), have = NAT[opt.nature], need = r.phys > 0.67 ? 1 : r.phys < 0.34 ? 3 : 0;
     var bad = need && have[0] !== have[1] && have[1] === need;
-    out.innerHTML = '<div class="bd-head"><img src="' + SPR + m[0] + '.png" width="96" height="96" alt=""><div><h3>' + esc(m[2]) + "</h3><p>" + types(m[3]) + '</p><p class="muted small">' + SN.map(function (s, k) { return s + " " + st[k]; }).join(" · ") + "</p></div></div>" +
+    out.innerHTML = (low > lv ? '<p class="bd-warn">' + esc(m[2]) + " can't be Lv. " + lv + (when() ? " " + when() : "") + ". The lowest you can have it at is <strong>Lv. " + low + "</strong>.</p>" : "") + '<div class="bd-head"><img src="' + SPR + m[0] + '.png" width="96" height="96" alt=""><div><h3>' + esc(m[2]) + "</h3><p>" + types(m[3]) + '</p><p class="muted small">' + SN.map(function (s, k) { return s + " " + st[k]; }).join(" · ") + "</p></div></div>" +
       (r.moves.length ? '<ol class="bd-moves">' + r.moves.map(function (x) { return moveHtml(G, r, x); }).join("") + "</ol>" : m[1] === 235 ? "<p>Smeargle only learns Sketch, which copies a move for good. It can have almost any set: see <a href=\"#gen" + gen + "/moves/catcher\">the catcher setups</a> for its best use.</p>" : "<p>No usable moves with these settings. Turn on more move sources.</p>") +
       (r.rest.length ? "<p><strong>Also good:</strong> " + r.rest.map(function (x) { var s = r.P[x.m][0]; return G.moves[x.m][0] + " (" + (s.href ? '<a href="#gen' + gen + "/moves/" + s.href + '">' + esc(s.text.split(":")[0]) + "</a>" : esc(s.text)) + ")"; }).join(", ") + ".</p>" : "") +
-      (r.moves.length ? "<p><strong>Best natures for this set:</strong> " + n.join(" or ") + "." + (bad ? " Yours, " + opt.nature + ", lowers the " + SN[need] + " it attacks with." : "") + "</p>" : "");
+      (r.moves.length ? "<p><strong>Best natures for this set:</strong> " + n.join(" or ") + "." + (bad ? " Yours, " + opt.nature + ", lowers the " + SN[need] + " it attacks with." : "") + "</p>" + evHtml(r) : "") + evGuide();
     out.querySelectorAll("img").forEach(function (g) { g.addEventListener("error", function () { g.style.visibility = "hidden"; }); });
   }
   function level(v) { v = Math.round(+v); return v >= 1 && v <= 100 ? v : 50; }
@@ -321,7 +437,7 @@
     });
     hitsList.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
     box.innerHTML = hitsList.slice(0, 8).map(function (h, k) { var m = D.mon[h[1]]; return '<li role="option" id="bd-h' + k + '" data-i="' + h[1] + '" aria-selected="' + (k === 0) + '"><img src="' + SPR + m[0] + '.png" width="40" height="40" alt="" loading="lazy"><span>' + esc(m[2]) + '</span><span class="muted small">#' + String(m[1]).padStart(4, "0") + "</span></li>"; }).join("") ||
-      (f ? '<li class="none">No match. ' + (opt.list === "all" ? "It may not exist in this game." : "Try “All in this game” below.") + "</li>" : "");
+      (f ? '<li class="none">No match. ' + (opt.list === "all" ? (cap() == null ? "It may not exist in this game." : "Maybe you can't have it " + when() + ".") : "Try “All in this game” below.") + "</li>" : "");
     box.hidden = !f; q.setAttribute("aria-expanded", !box.hidden); q.setAttribute("aria-activedescendant", hitsList.length ? "bd-h0" : "");
   }
   function choose(i) {
@@ -335,14 +451,14 @@
     var p; try { p = JSON.parse(localStorage.getItem("livingdex:gen" + gen)) || {}; } catch (e) { p = {}; }
     var seen = {}, out = [], by = {}, bySlug = {};
     D.mon.forEach(function (m, i) { bySlug[m[11]] = i; if (!(m[1] in by)) by[m[1]] = i; });
-    var name = {}; D.mon.forEach(function (m, i) { var n = fold(m[2].replace(/ \(.*/, "")); if (!(n in name)) name[n] = i; });
     rows.forEach(function (x) {
       if (!p[x[1]]) return;
-      var r = x[0], f = r[7] && r[7].f, i = f && f in bySlug ? bySlug[f] : by[r[0]], b = name[fold(r[3])];
+      var r = x[0], f = r[7] && r[7].f, i = f && f in bySlug ? bySlug[f] : by[r[0]];
       if (i == null) return;
-      // what is really in the box: the base form, if the slot is an evolution of it
-      var j = i, ok = false; while (j >= 0) { if (j === b) { ok = true; break; } j = D.mon[j][7]; }
-      var s = ok ? b : i; if (!seen[s]) { seen[s] = 1; out.push(s); }
+      // what is really in the box: "Male Gible" in the Garchomp slot is a Gible
+      var j = i, s = i, box = " " + fold(r[3]) + " ";
+      while (j >= 0) { if (box.indexOf(" " + fold(D.mon[j][2].replace(/ \(.*/, "").replace(/^(Alolan|Galarian|Hisuian|Paldean) /, "")) + " ") >= 0) s = j; j = D.mon[j][7]; }
+      if (!seen[s]) { seen[s] = 1; out.push(s); }
     });
     return out;
   }
@@ -350,7 +466,7 @@
     var out = [];
     (function go(j, steps) {
       var next = []; D.mon.forEach(function (m, k) { if (m[7] === j && m[9] & 16 && G.learn[k]) next.push(k); });
-      next = next.filter(function (k) { var l = /Lv\. (\d+)/.exec(D.mon[k][8]); return !l || +l[1] <= lv; });
+      next = next.filter(function (k) { return evoLevel(k) <= lv && within(G.evo[k]); });
       if (!next.length) { if (G.learn[j]) out.push([j, steps]); return; }
       next.forEach(function (k) { go(k, steps.concat(k)); });
     })(i, []);
@@ -360,9 +476,9 @@
   function build() {
     var out = $(".bd-out"), lv = level($("#bd-tlevel").value), my = ++run, box = ticked();
     if (!box.length) { out.innerHTML = '<p>Nothing is ticked in this generation yet. Mark Pokémon as collected in the <a href="#gen' + gen + '/tracker">Tracker</a>, then come back.</p>'; return; }
-    var cand = [], dup = {};
-    box.forEach(function (b) { finals(b, lv).forEach(function (f) { var m = D.mon[f[0]]; if (dup[f[0]] || !opt.legends && m[9] & 3) return; dup[f[0]] = 1; cand.push({ b: b, i: f[0], steps: f[1] }); }); });
-    if (!cand.length) { out.innerHTML = "<p>None of your ticked Pokémon can be used in " + G.n.replace(", ", " or ") + (opt.legends ? "" : " without legendaries") + ". Try another game" + (opt.legends ? "" : ", or allow legendaries") + ".</p>"; return; }
+    var cand = [], dup = {}, left = 0;
+    box.forEach(function (b) { if (!G.learn[b] || minLevel(b) > lv) { left++; return; } finals(b, lv).forEach(function (f) { var m = D.mon[f[0]]; if (dup[f[0]] || !opt.legends && m[9] & 3) return; dup[f[0]] = 1; cand.push({ b: b, i: f[0], steps: f[1] }); }); });
+    if (!cand.length) { out.innerHTML = "<p>None of your ticked Pokémon can be used in " + G.n.replace(", ", " or ") + " at Lv. " + lv + (when() ? " " + when() : "") + (opt.legends ? "" : " without legendaries") + ". Try another game" + (opt.legends ? "" : ", or allow legendaries") + ".</p>"; return; }
     var k = 0, T = targets(G, lv), n = T.length;
     out.innerHTML = '<p class="muted" role="status">Comparing ' + cand.length + " Pokémon…</p>";
     (function step() {
@@ -412,13 +528,13 @@
       });
       var hit = {}; team.forEach(function (c) { c.r.dmg.forEach(function (d) { strong(d.t).forEach(function (b) { hit[b] = 1; }); }); });
       var miss = D.types.filter(function (t, b) { return !hit[b] && (b < 17 || +gen > 5); });
-      out.innerHTML = "<p>From " + box.length + " collected Pokémon, for " + (opt.goal === "comp" ? "competitive battles" : "the story and the Elite Four") + " at Lv. " + lv + ". " + (miss.length ? "No strong attack against " + miss.join(", ") + "." : "Together they have a strong attack against every type.") + (shared ? " Each one-of-a-kind TM or tutor is used only once." : "") + "</p>" +
+      out.innerHTML = "<p>From " + box.length + " collected Pokémon, for " + (opt.goal === "comp" ? "competitive battles" : "the story and the Elite Four") + " at Lv. " + lv + (when() ? ", " + when() : "") + ". " + (left ? "Left out: " + left + " you can't have at that level" + (when() ? " or that early" : "") + " in this game. " : "") + (miss.length ? "No strong attack against " + miss.join(", ") + "." : "Together they have a strong attack against every type.") + (shared ? " Each one-of-a-kind TM or tutor is used only once." : "") + "</p>" +
         '<div class="bd-team">' + team.map(function (c) {
           var m = D.mon[c.i], b = D.mon[c.b];
           return '<section class="bd-card"><div class="bd-head"><img src="' + SPR + m[0] + '.png" width="96" height="96" alt=""><div><h3>' + esc(m[2]) + "</h3><p>" + types(m[3]) + "</p>" + (c.steps.length ? '<p class="small">In your box: <strong>' + esc(b[2]) + "</strong>. To evolve it: " + c.steps.map(function (s) { return esc(D.mon[s][8] || "see Bulbapedia"); }).join(", then ") + ".</p>" : "") +
-            '<p class="small">Nature: ' + natures(c.r).join(" or ") + (c.ab && m[5].length > 1 ? " · Ability: " + esc(D.abil[c.ab]) : "") + "</p></div></div>" +
+            '<p class="small">Nature: ' + natures(c.r).join(" or ") + (c.ab && m[5].length > 1 ? " · Ability: " + esc(D.abil[c.ab]) : "") + "</p>" + (G.vg === 24 ? "" : '<p class="small">EVs: ' + spreadText(c.r) + "</p>") + "</div></div>" +
             '<ol class="bd-moves">' + c.r.moves.map(function (x) { return moveHtml(G, c.r, x); }).join("") + '</ol><p><button type="button" class="bd-open" data-i="' + c.i + '">Open in the builder</button></p></section>';
-        }).join("") + "</div>" + (team.length < 6 ? "<p>That's everyone you can use so far. Tick more Pokémon for a full team.</p>" : "");
+        }).join("") + "</div>" + (team.length < 6 ? "<p>That's everyone you can use so far. Tick more Pokémon for a full team, or change your level and progress.</p>" : "") + evGuide();
       out.querySelectorAll("img").forEach(function (g) { g.addEventListener("error", function () { g.style.visibility = "hidden"; }); });
     }
   }
@@ -427,11 +543,25 @@
   function seg(name, list, val) {
     return '<div class="bd-seg" role="group" aria-label="' + name + '">' + list.map(function (x) { return '<button type="button" data-set="' + name + '" data-v="' + x[0] + '" aria-pressed="' + (x[0] === val) + '">' + x[1] + "</button>"; }).join("") + "</div>";
   }
+  function progHtml() {
+    var B = G.badges, c = cap(), pick = opt.start[key()] || [], what = gen === "7" ? "Trials cleared" : G.vg === 24 ? "Nobles calmed" : "Badges you have", L = [["", "No limit"], [0, "None"]];
+    B.forEach(function (b, k) { L.push([k + 1, b === String(k + 1) ? b : (k + 1) + " " + b]); });
+    L.push([B.length + 1, G.vg === 24 ? "Finished" : "League beaten"]);
+    return "<fieldset><legend>" + what + '</legend><div class="bd-seg bd-badges" role="group" aria-label="' + what + '">' + L.map(function (x) {
+      var on = c == null ? x[0] === "" : x[0] !== "" && (x[0] === 0 ? c === 0 : x[0] <= c);
+      return '<button type="button" data-badge="' + x[0] + '" aria-pressed="' + on + '">' + x[1] + "</button>";
+    }).join("") + '</div><p class="small muted bd-hint">' + (c == null ? "Pick how far you are to see only Pokémon and moves you can get by then." : c > B.length ? "Everything this game has." : "Only what you can get " + when() + (c < B.length ? ", up to the next one" : "") + "." + (gen === "9" ? " Paldea is open from the start, so this goes by the level you can catch with those badges." : "")) + "</p></fieldset>" +
+      G.start.map(function (S, k) {
+        return "<fieldset><legend>" + (k ? "Second starter (Kanto)" : "Your starter") + '</legend><div class="bd-seg" role="group">' + [["", "Any"]].concat(S.map(function (i) { return [i, D.mon[i][2]]; })).map(function (x) {
+          return '<button type="button" data-start="' + x[0] + '" data-k="' + k + '" aria-pressed="' + (String(pick[k] == null ? "" : pick[k]) === String(x[0])) + '">' + x[1] + "</button>";
+        }).join("") + "</div></fieldset>";
+      }).join("");
+  }
   function page() {
     var one = opt.mode === "one", m = D.mon[opt.mon[gen]];
-    var S = [["level", "Level-up"], ["tm", "TMs you can buy or get again, and HMs"], ["once", "One-of-a-kind TMs" + (+gen < 5 ? " (they break after one use)" : "")], ["tutor", "Move tutors"], ["egg", "Egg Moves (breeding)"]];
-    S.push(["late", "Places that open after the League"]);
-    if (G.vg === 24) S = [S[0], S[3]]; if (gen === "9") S = [S[0], ["tm", "TMs"], S[4], ["late", "Places that need Area Zero or The Indigo Disk"]];
+    var S = [["level", "Level-up"], ["pre", "Delaying evolution"], ["tm", "TMs you can buy or get again, and HMs"], ["once", "One-of-a-kind TMs" + (+gen < 5 ? " (they break after one use)" : "")], ["tutor", "Move tutors"], ["egg", "Egg Moves (breeding)"]];
+    if (G.vg === 24) S = [S[0], S[1], S[4]]; if (gen === "9") S = [S[0], S[1], ["tm", "TMs"], S[5]];
+    if (cap() == null) S.push(["late", gen === "9" ? "Places that need Area Zero or The Indigo Disk" : "Places that open after the League"]);
     root.innerHTML = '<h2>Pokémon builder</h2><p>Get a good set of moves for one Pokémon, or let it build a team from the Pokémon you\'ve ticked as collected.</p>' + seg("mode", [["one", "One Pokémon"], ["team", "Auto build a team"]], opt.mode) +
       '<div class="bd-form">' + (D.games.length > 1 ? '<label>Game<select id="bd-game">' + D.games.map(function (g, i) { return '<option value="' + i + '"' + (g === G ? " selected" : "") + ">" + g.n + "</option>"; }).join("") + "</select></label>" : "") +
       (one ? '<label class="bd-name">Pokémon<input id="bd-q" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="bd-hits" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Name or Dex number" value="' + (m ? esc(m[2]) : "") + '"><ul id="bd-hits" role="listbox" hidden></ul></label>' +
@@ -440,16 +570,20 @@
         : '<label>Team level<input id="bd-tlevel" type="number" inputmode="numeric" min="1" max="100" value="' + opt.tlevel + '"></label><label class="bd-check"><input type="checkbox" id="bd-leg"' + (opt.legends ? " checked" : "") + "> Allow legendary and mythical Pokémon</label>") + "</div>" +
       (one ? "<fieldset><legend>Search in</legend>" + seg("list", [["all", "All in this game"], ["got", "Obtainable in Gen " + gen], ["dex", "This site's tracker"]], opt.list) + "</fieldset>" : "") +
       "<fieldset><legend>Good for</legend>" + seg("goal", [["story", "Story and Elite Four"], ["comp", "Competitive"]], opt.goal) + "</fieldset>" +
-      '<label class="bd-check"><input type="checkbox" id="bd-sure"' + (opt.sure ? " checked" : "") + "> Prefer moves with 100% accuracy or that never miss</label>" +
+      progHtml() + '<label class="bd-check"><input type="checkbox" id="bd-sure"' + (opt.sure ? " checked" : "") + "> Prefer moves with 100% accuracy or that never miss</label>" +
       '<fieldset><legend>Moves may come from</legend><div class="bd-srcs">' + S.map(function (s) { return '<label class="bd-check"><input type="checkbox" data-src="' + s[0] + '"' + (src(s[0]) ? " checked" : "") + "> " + s[1] + "</label>"; }).join("") + "</div></fieldset>" +
       (one ? '<details class="bd-stats" hidden><summary>Enter its exact stats (optional)</summary><p class="small muted">Copy them from its summary screen. Empty boxes use the average for its level and nature.</p><div class="bd-form">' + SN.map(function (s, k) { return "<label>" + s + '<input type="number" inputmode="numeric" min="1" max="999" data-st="' + k + '"></label>'; }).join("") + "</div></details>" : "") +
-      '<div class="bd-out" aria-live="polite"></div><details class="bd-how"><summary>How it chooses</summary><p>It tries every move the Pokémon can have on the likely opponents of that game at the same level, using the damage formula, its stats, types and Ability. Moves that miss, recoil, recharge or lower your stats count for less. Story sets favor steady damage; competitive sets give more room to setup, healing, status and entry hazards. Held items and Effort Values aren\'t counted, so treat the result as a strong starting point.</p><p class="small">Learnsets, stats and move data: PokéAPI. Legends: Arceus move data: Serebii. TM and tutor places: see the Moves tab.</p></details>';
+      '<div class="bd-out" aria-live="polite"></div><details class="bd-how"><summary>How it chooses</summary><p>It tries every move the Pokémon can have on the likely opponents of that game at the same level, using the damage formula, its stats, types and Ability. Moves that miss, recoil, recharge or lower your stats count for less. Story sets favor steady damage; competitive sets give more room to setup, healing, status and entry hazards. The progress filter follows the usual story order for places, field moves, rods, evolution items, TMs and tutors, and assumes you can trade. Held items and EVs aren\'t counted in the damage, so treat the result as a strong starting point.</p><p class="small">Learnsets, stats and move data: PokéAPI. Legends: Arceus move data: Serebii. Scarlet, Violet and Legends: Arceus wild Pokémon: PKHeX. TM and tutor places: see the Moves tab.</p></details>';
     if (one) showOne(); else build();
   }
   function wire() {
     root.addEventListener("click", function (e) {
       var b = e.target.closest("[data-set]"), h = e.target.closest("#bd-hits [data-i]"), o = e.target.closest(".bd-open");
       if (b) { opt[b.dataset.set] = b.dataset.v; save(); page(); var again = root.querySelector('[data-set="' + b.dataset.set + '"][data-v="' + b.dataset.v + '"]'); if (again) again.focus({ preventScroll: true }); }
+      var g = e.target.closest("[data-badge]"), st = e.target.closest("[data-start]"), q;
+      if (g) { q = '[data-badge="' + g.dataset.badge + '"]'; opt.badges[key()] = g.dataset.badge; }
+      if (st) { q = '[data-start="' + st.dataset.start + '"][data-k="' + st.dataset.k + '"]'; (opt.start[key()] = opt.start[key()] || [])[+st.dataset.k] = st.dataset.start; }
+      if (q) { save(); page(); $(q).focus({ preventScroll: true }); }
       if (h) choose(+h.dataset.i);
       if (o) { opt.mode = "one"; opt.level = opt.tlevel; opt.mon[gen] = +o.dataset.i; save(); page(); root.scrollIntoView(); window.scrollBy(0, -140); }
     });

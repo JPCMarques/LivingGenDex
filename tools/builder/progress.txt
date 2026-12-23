@@ -1,0 +1,185 @@
+# When each place opens, in badges held, in the usual story order. Used by make.py for the builder's badge filter.
+# == game name | badge names (what the buttons say) | field moves and rods: badges needed | egg: first Day Care, rem: Move Reminder
+# N: places first reached with N badges, before the next one. One more than the badge count means after the League.
+# A name matches the start of a PokeAPI location ("route 119 weather institute") and anywhere in a TM's place. The longest name wins.
+# items N: evolution items and places first available with N badges; "other" covers the rest.
+== Emerald | Stone, Knuckle, Dynamo, Heat, Balance, Feather, Mind, Rain | surf 5, old rod 1, good rod 5, super rod 6, rock smash 3, strength 4, cut 1, dive 7, seaweed 7, rock climb 9, mach bike 5, devon scope 5, feebas tile fishing 5, wailmer pail 9 | egg 2, rem 3
+0: littleroot, oldale, route 101, route 102, route 103, route 104, petalburg, petalburg woods, rustboro, route 116
+1: rusturf tunnel, dewford, route 106, route 107, granite cave
+2: slateport, slateport market, route 109, route 110, trick house, mauville, mauville game corner, route 117, verdanturf
+3: rusturf tunnel after clearing the rocks, route 111, route 112, fiery path, route 113, fallarbor, route 114, meteor falls, jagged pass, lavaridge, mt chimney
+4: route 111 desert, mirage tower
+5: route 111 walk, petalburg city wally s house, route 105, route 108, abandoned ship, route 115, route 118, route 119, route 120, scorched slab, fortree, route 121, safari zone, lilycove, mt pyre, route 122, route 123, new mauville, wattson after new mauville
+6: magma hideout, aqua hideout, team magma hideout, team aqua hideout, route 124, route 125, mossdeep, shoal cave, route 127
+7: route 126, route 128, route 129, route 130, route 131, route 132, route 133, route 134, seafloor cavern, sootopolis, pacifidlog, cave of origin, sky pillar, desert ruins, island cave, ancient tomb, abandoned ship hidden rooms
+8: ever grande, victory road, meteor falls b1f, meteor falls back, meteor falls backsmall room
+9: safari zone expansion, battle frontier, artisan cave, altering cave, southern island, roaming, terra cave, marine cave, mossdeep city stevens house, mossdeep city steven s house, littleroot town gift, desert underpass, birth island, faraway island, navel rock, mirage island, pokecenter, s s tidal
+items 3: moon stone, fire stone
+items 5: leaf stone, thunder stone, water stone, metal coat, beauty
+items 6: sun stone, king s rock
+items 7: deep sea tooth, deep sea scale, dragon scale
+items 9: other
+== Ruby, Sapphire | Stone, Knuckle, Dynamo, Heat, Balance, Feather, Mind, Rain | surf 5, old rod 1, good rod 5, super rod 6, rock smash 3, strength 4, cut 1, dive 7, seaweed 7, rock climb 9, mach bike 5, devon scope 5, feebas tile fishing 5 | egg 2, rem 3
+0: littleroot, oldale, route 101, route 102, route 103, route 104, petalburg, petalburg woods, rustboro, route 116
+1: rusturf tunnel, dewford, route 106, route 107, granite cave
+2: slateport, slateport market, route 109, route 110, trick house, mauville, mauville game corner, route 117, verdanturf
+3: rusturf tunnel after clearing the rocks, route 111, route 112, fiery path, route 113, fallarbor, route 114, meteor falls, jagged pass, lavaridge, mt chimney
+4: route 111 desert, route 111 walk
+5: petalburg city wally s house, route 105, route 108, abandoned ship, route 115, route 118, route 119, route 120, scorched slab, fortree, route 121, safari zone, lilycove, mt pyre, route 122, route 123, new mauville, wattson after new mauville
+6: magma hideout, aqua hideout, team magma hideout, team aqua hideout, route 124, route 125, mossdeep, shoal cave, route 127
+7: route 126, route 128, route 129, route 130, route 131, route 132, route 133, route 134, seafloor cavern, sootopolis, pacifidlog, cave of origin, desert ruins, island cave, ancient tomb, abandoned ship hidden rooms
+8: ever grande, victory road, meteor falls b1f, meteor falls back, meteor falls backsmall room, sky pillar
+9: southern island, roaming, mossdeep city stevens house, mossdeep city steven s house, mirage island, pokecenter, s s tidal
+items 3: moon stone, fire stone
+items 5: leaf stone, thunder stone, water stone, metal coat, beauty
+items 6: sun stone, king s rock
+items 7: deep sea tooth, deep sea scale, dragon scale
+items 9: other
+== FireRed | Boulder, Cascade, Thunder, Rainbow, Soul, Marsh, Volcano, Earth | surf 5, old rod 2, good rod 4, super rod 4, rock smash 7, strength 4, cut 2, pokeflute 4, waterfall 7, dive 9 | egg 9, rem 7
+0: pallet, route 1, route 22, viridian city, route 2, viridian forest, pewter
+1: route 3, route 4, mt moon, cerulean, route 24, route 25
+2: route 5, route 6, vermilion, route 11, digletts cave, ss anne, s s anne, underground path, route 2 north, route 2 gate
+3: route 9, route 10, rock tunnel, lavender, route 8, route 7, celadon, celadon game corner, route 16 house, rocket hideout
+4: pokemon tower, saffron, silph co, route 12, route 13, route 14, route 15, route 16, route 17, route 18, fuchsia, safari zone
+5: route 19, route 20, route 21, seafoam, cinnabar, power plant, pokemon mansion
+7: one island, two island, three island, cape brink, kindle road, treasure beach, mt ember, bond bridge, berry forest, three isle port, viridian gym
+8: route 23, victory road
+9: four island, five island, six island, seven island, cerulean cave, canyon entrance, dilford chamber, liptoo chamber, monean chamber, rixy chamber, scufib chamber, viapos chamber, weepth chamber, five isle meadow, green path, icefall cave, altering cave, lost cave, memorial pillar, navel rock, birth island, outcast island, pattern bush, resort gorgeous, roaming, ruin valley, sevault canyon, tanoby ruins, trainer tower, water labyrinth, water path, pokecenter, mt ember 1f, mt ember b1f, mt ember b2f, mt ember b3f, nowhere else
+items 1: moon stone
+items 3: fire stone, water stone, thunder stone, leaf stone
+items 9: other
+== Platinum | Coal, Forest, Relic, Cobble, Fen, Mine, Icicle, Beacon | surf 5, old rod 0, good rod 3, super rod 9, rock smash 1, cut 2, honey tree 1, rock climb 7, waterfall 8, strength 6, bicycle 2, feebas tile fishing 6, roaming water 9, pokemon ranger 9, defog 3 | egg 3, rem 4
+0: twinleaf, route 201, lake verity, sandgem, route 202, jubilife, route 203, oreburgh, oreburgh gate, oreburgh mine, route 204, ravaged path, route 207
+1: route 204 north, floaroma, valley windworks, route 205, eterna forest, eterna city, old chateau gift, mt coronet 1f route 211, mt coronet route 211 side, mt coronet top cave, route 211 west, honey tree
+2: old chateau, route 206, wayward cave, route 208, hearthome, amity square, mt coronet 1f route 207, eterna city west gate, eterna city condominiums, eterna city eterna condominiums, eterna city from cynthia, eterna city north east, oreburgh city oreburgh mining museum
+3: route 209, lost tower, solaceon, route 210 south, route 215, veilstone, veilstone game corner, veilstone department store, trophy garden, route 212 north, pokemon mansion
+4: route 214, ruin maniac cave, maniac tunnel, valor lakefront, route 213, pastoria, great marsh, route 212, route 212 east, route 212 south
+5: route 210, route 210 west, route 210 north, grandma wilma, celestic, route 211 east, route 218, canalave, fuego ironworks, route 219, route 220, route 221, iron island, route 209 static
+6: route 216, route 217, acuity lakefront, snowpoint, mt coronet 1f route 216, mt coronet b1f, lake valor
+7: galactic hq, mt coronet, distortion world, lake acuity, lake valor cavern, lake valor walk, route 222, sunyshore, sendoff spring, turnback cave, spring path, roaming sinnoh mesprit
+8: route 223, victory road, pokemon league
+9: victory road inside, route 224, route 225, route 226, route 227, route 228, route 229, route 230, stark mountain, survival area, resort area, fight area, battle frontier, snowpoint temple, spear pillar, roaming, newmoon island, fullmoon island, flower paradise, hall of origin, pokemart, twinleaf super
+items 1: moon stone, leaf stone, mt coronet, moss rock
+items 2: dusk stone, fire stone, water stone, thunder stone
+items 3: oval stone, metal coat
+items 4: sun stone, magmarizer, razor fang, beauty
+items 5: shiny stone, dawn stone, protector, king s rock, electirizer
+items 6: ice rock, reaper cloth
+items 7: razor claw, dubious disc
+items 9: other
+== Diamond, Pearl | Coal, Forest, Cobble, Fen, Relic, Mine, Icicle, Beacon | surf 5, old rod 0, good rod 2, super rod 9, rock smash 1, cut 2, honey tree 1, rock climb 7, waterfall 8, strength 6, bicycle 2, feebas tile fishing 6, roaming water 9, pokemon ranger 9, defog 4 | egg 2, rem 3
+0: twinleaf, route 201, lake verity, sandgem, route 202, jubilife, route 203, oreburgh, oreburgh gate, oreburgh mine, route 204, ravaged path, route 207
+1: route 204 north, floaroma, valley windworks, route 205, eterna forest, eterna city, mt coronet 1f route 211, mt coronet route 211 side, mt coronet top cave, route 211 west, honey tree
+2: old chateau, route 206, wayward cave, route 208, hearthome, amity square, mt coronet 1f route 207, eterna city condominiums, eterna city eterna condominiums, eterna city from cynthia, eterna city north east, oreburgh city oreburgh mining museum, route 209, lost tower, solaceon, route 210 south, route 215, veilstone, veilstone game corner, veilstone department store, trophy garden, route 212 north, pokemon mansion
+3: route 214, ruin maniac cave, maniac tunnel, valor lakefront, route 213, pastoria, great marsh, route 212, route 212 east, route 212 south
+4: route 210, route 210 west, grandma wilma, celestic, route 211 east
+5: route 218, canalave, fuego ironworks, route 219, route 220, route 221, iron island, route 209 static, hearthome gym
+6: route 216, route 217, acuity lakefront, snowpoint, mt coronet 1f route 216, mt coronet b1f, lake valor
+7: galactic hq, mt coronet, spear pillar, lake acuity, lake valor cavern, lake valor walk, route 222, sunyshore, roaming sinnoh mesprit, galactic warehouse
+8: route 223, victory road, pokemon league
+9: victory road inside, route 224, route 225, route 226, route 227, route 228, route 229, route 230, stark mountain, survival area, resort area, fight area, battle park, snowpoint temple, sendoff spring, turnback cave, roaming, newmoon island, fullmoon island, flower paradise, hall of origin, pokemart, old chateau 2f static
+items 1: moon stone, leaf stone, mt coronet, moss rock
+items 2: dusk stone, fire stone, water stone, thunder stone
+items 3: oval stone, metal coat
+items 4: sun stone, magmarizer, razor fang, beauty
+items 5: shiny stone, dawn stone, protector, king s rock, electirizer
+items 6: ice rock, reaper cloth
+items 7: razor claw, dubious disc
+items 9: other
+== Black 2, White 2 | Basic, Toxic, Insect, Bolt, Quake, Jet, Legend, Wave | surf 5, surf spots 5, super rod 9, super rod spots 9, cut 2, strength 2, waterfall 8, dive 9, keldeo 9, meloetta 9 | egg 9, rem 5
+0: aspertia, route 19, route 20, floccesy
+1: virbank
+2: castelia, castelia sewers, relic passage castelia
+3: route 4, desert resort, relic castle, nimbasa, route 16, lostlorn forest, join avenue
+4: route 5, driftveil, driftveil drawbridge
+5: pokemon world tournament, relic passage, relic castle c, relic castle d, route 6, chargestone cave, mistralton, mistralton cave, guidance chamber, route 7, celestial tower, driftveil city gift, twist mountain near
+6: mistralton city runway after beating, lentimas, reversal mountain, strange house, undella, undella bay, route 13, lacunosa, route 12, village bridge, route 11, route 14, abundant shrine, opelucid, route 9, shopping mall nine, tubeline bridge
+7: humilau, marine tube, route 21, seaside cave
+8: route 22, giant chasm, route 23, victory road, victory road 2, plasma frigate
+9: castelia city gift, castelia sewers unknown, floccesy town gift, accumula, striaton, dreamyard, nacrene, pinwheel forest, wellspring cave, route 1, route 2, route 3, route 15, route 17, route 18, marvelous bridge, icirrus, moor of icirrus, route 8, twist mountain, dragonspiral tower, clay tunnel, glacier room, iron room, rocky mountain room, underground ruins, nature sanctuary, p2 laboratory, reversal mountain b1f, giant chasm forest cave static, ns castle, n s castle, victory road 7f, celestial tower 5f static, route 23 static azelf, after catching everything
+items 2: fire stone, water stone, thunder stone, leaf stone, moon stone, sun stone, dusk stone, dawn stone, shiny stone
+items 5: chargestone cave, metal coat
+items 6: razor fang
+items 8: razor claw, dragon scale, electirizer, magmarizer
+items 9: other
+== Black, White | Trio, Basic, Insect, Bolt, Quake, Jet, Freeze, Legend | surf 6, surf spots 6, super rod 9, super rod spots 9, cut 1, strength 4, waterfall 9, dive 9, keldeo 9, meloetta 9 | egg 1, rem 5
+0: nuvema, route 1, accumula, route 2, striaton, dreamyard
+1: route 3, wellspring cave, nacrene
+2: pinwheel forest, skyarrow bridge, castelia
+3: route 4, desert resort, relic castle, nimbasa, battle subway, route 16, lostlorn forest, nacrene city nacrene museum
+4: route 5, driftveil, driftveil drawbridge, cold storage
+5: route 6, chargestone cave, mistralton, route 7, celestial tower
+6: mistralton cave, guidance chamber, twist mountain, icirrus, dragonspiral tower, moor of icirrus, route 8, route 17, route 18, p2 laboratory
+7: tubeline bridge, route 9, shopping mall nine, opelucid, relic castle b, dragonspiral tower 7f, team flare secret hq
+8: route 10, victory road, ns castle, trial chamber
+9: castelia city gift, liberty garden, abundant shrine, challengers cave, challenger s cave, giant chasm, marvelous bridge, route 11, route 12, route 13, route 14, route 15, undella, undella bay, village bridge, relic castle c, relic castle d, relic castle from a sage, dreamyard static, dreamyard from a sage, dreamyard b1f, pinwheel forest rumination field, after the league, pokemon musical, lostlorn forest static
+items 1: fire stone, water stone, thunder stone, leaf stone, moon stone, sun stone, dusk stone, dawn stone, shiny stone
+items 2: moss rock
+items 5: chargestone cave, metal coat
+items 6: ice rock
+items 9: other
+== X, Y | Bug, Cliff, Rumble, Plant, Voltage, Fairy, Psychic, Iceberg | surf 3, old rod 1, good rod 3, super rod 7, rock smash 1, strength 2, cut 1, waterfall 7, horde 0 | egg 1, rem 6
+0: aquacorde, vaniville, santalune, santalune forest, route 2, route 3, route 22
+1: route 4, lumiose, route 5, camphrier, parfum palace, route 6, route 7, berry fields, connecting cave, route 8, ambrette, glittering cave, route 9, cyllage
+2: route 10, geosenge, route 11, reflection cave, shalour
+3: tower of mastery, route 12, coumarine, azure bay
+4: route 13, kalos power plant, lumiose city south boulevard shop
+5: route 14, laverre
+6: route 15, lost hotel, dendemille, frost cavern, route 16, route 17, anistar
+7: lysandre labs, team flare secret hq, geosenge town team, route 18, couriway, terminus cave, route 19, snowbelle, route 20, pokemon village
+8: route 21, victory road
+9: friend safari, kiloude, battle maison, roaming, sea spirits den, unknown dungeon
+items 1: fire stone, water stone, leaf stone, moon stone, sun stone
+items 2: thunder stone
+items 3: shiny stone
+items 4: route 13
+items 5: dusk stone
+items 6: ice rock, king s rock
+items 7: dawn stone, moss rock
+items 9: other
+== Ultra Sun, Ultra Moon | Ilima, Hala, Lana, Kiawe, Mallow, Olivia, Sophocles, Acerola, Nanu, Kommo-o, Mina, Hapu | surf 2, super rod 3, bubbling spots 3, sos from bubbling spot 3, berry trees 0, sos 0, island scan 1 | egg 2, rem 12
+0: route 1, hau oli, hauoli, trainers school, route 2, sandy cave, berry fields, verdant cavern, iki town, professor kukui, big wave beach
+1: route 3, melemele meadow, seaward cave
+2: kalae bay, kala e bay, melemele sea, ten carat hill, heahea, route 4, paniola, route 5, route 6, brooklet hill
+3: royal avenue, wela volcano park, route 7
+4: route 8, dividing peak tunnel, lush jungle
+5: digletts tunnel, diglett s tunnel, route 9, konikoni, memorial hill, akala outskirts
+6: hano, malie, route 10, mount hokulani, aether paradise, hauoli city main, hauoli city shopping district static, poke pelago ulaula island reached
+7: blush mountain, route 11, route 12, geothermal power plant, route 13, tapu village, route 14, route 15, ulaula beach, ula ula beach, mount lanakila base, haina desert
+8: aether house, route 15 aether house, route 16, ula ula meadow, ulaula meadow, route 17, po town, thrifty megamart, shady house
+9: ruins of abundance, heahea beach gift, lake of the moone, lake of the sunne, seafolk village, poni wilds, ancient poni path, poni breaker coast, exeggutor island, vast poni canyon, poke pelago poni island reached, secluded shore
+10: mahalo trail, altar of the sunne, ultra megalopolis, ultra space wilds, ultra space
+12: mount lanakila, lush jungle east cave, pokemon league
+13: battle tree, poni coast, poni gauntlet, poni grove, poni meadow, poni plains, resolution cave, ruins of conflict, ruins of hope, ruins of life, ruins of abundance static, poke pelago elite four defeated, ancient poni path gift, route 16 main gift, team rockets castle, seafolk village huntail boat, lake of the moone gift, lake of the sunne gift, malie city static, konikoni city static, route 9 main static, route 9 police station, mount lanakila crater, heahea city surf association, champion, after the league
+items 4: moss rock
+items 5: fire stone, water stone, thunder stone, leaf stone
+items 6: moon stone, dusk stone, shiny stone, metal coat
+items 7: vast poni canyon, sun stone
+items 8: ice stone, dawn stone
+items 12: mount lanakila, ice rock
+items 9: other
+== Sword, Shield | Grass, Water, Fire, Fighting or Ghost, Fairy, Rock or Ice, Dark, Dragon | overworld water 6, wanderer water 6, chase water 6, bubbling spots 0, dynamax adventure 8 | egg 1, rem 0
+0: postwick, wedgehurst, slumbering weald, route 1, route 2, wild area, wild area max dens, rolling fields, dappled grove, watchtower ruins, west lake axewell, east lake axewell, giants seat, giant s seat, axews eye, axew s eye, north lake miloch, south lake miloch, motostoke, route 3, galar mine, route 4, turffield, meetup spot, watt trader, watt traders, fields of honor, soothing wetlands, forest of focus, challenge beach, brawlers cave, challenge road, courageous cavern, loop lagoon, training lowlands, warm up tunnel, potbottom desert, workout sea, stepping stone sea, insular sea, honeycalm sea, honeycalm island, master dojo, isle of armor, isle of armor caves, roaming isle of armor, slippery slope, freezington, frostpoint field, giants bed, old cemetery, snowslide slope, tunnel to the top, path to the peak, crown shrine, giants foot, roaring sea caves, frigid sea, three point pass, ballimere lake, lakeside cave, dyna tree hill, max lair, crown tundra, iceberg ruins, iron ruins, rock peak ruins, split decision ruins, roaming crown tundra
+1: route 5, hulbury
+2: galar mine no 2, motostoke outskirts, motostoke riverbank, bridge field
+3: hammerlocke, stony wilderness, dusty bowl, giants mirror, giant s mirror, giants cap, giant s cap, hammerlocke hills, route 6, stow on side, roaming galar wild area
+4: glimwood tangle, ballonlea
+5: route 7, route 8, circhester
+6: route 9, spikemuth, route 2 lake, lake of outrage, route 9 circhester bay
+8: route 10, wyndon
+9: slumbering weald deep, energy plant, battle tower, postwick leons room, route 2 lakeside, after becoming champion, champion cup
+items 0: galarica cuff, galarica wreath, scroll of darkness, scroll of waters
+items 3: other
+== Legends: Arceus | Kleavor, Lilligant, Arcanine, Electrode, Avalugg | surf 2 | egg 99, rem 0
+0: obsidian fieldlands, jubilife village
+1: crimson mirelands
+2: cobalt coastlands, seaside hollow, turnback cave, ramanas island
+3: coronet highlands, wayward cave
+4: alabaster icelands, snowpoint temple, hibernal cave, lake acuity, secret hollow
+6: temple of sinnoh
+items 1: other
+items 3: razor claw
+== Scarlet, Violet | 1, 2, 3, 4, 5, 6, 7, 8 | surf 0 | egg 0, rem 0
+0: paldea
+9: area zero, blueberry, terarium, coastal biome, canyon biome, savanna biome, polar biome
+items 0: other
