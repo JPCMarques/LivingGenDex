@@ -361,8 +361,8 @@
           body.appendChild(f);
         });
         var kinds = {}; maps.forEach(function (m) { m.m.forEach(function (k) { kinds[k[0]] = 1; }); });
-        var key = [["c", "small tree (Cut)"], ["r", "rock (Rock Smash)"], ["o", "boulder (Strength)"]].filter(function (k) { return kinds[k[0]]; });
-        if (key.length) { var kp = el("p", "rt-key"); key.forEach(function (k) { var s = el("span"); s.appendChild(el("i", "wm-dot k-" + k[0])); s.appendChild(document.createTextNode(k[1])); kp.appendChild(s); }); body.insertBefore(kp, body.children[1]); }
+        var marks = [["c", "small tree (Cut)"], ["r", "rock (Rock Smash)"], ["o", "boulder (Strength)"]].filter(function (k) { return kinds[k[0]]; });
+        if (marks.length) { var kp = el("p", "rt-key"); marks.forEach(function (k) { var s = el("span"); s.appendChild(el("i", "wm-dot k-" + k[0])); s.appendChild(document.createTextNode(k[1])); kp.appendChild(s); }); body.insertBefore(kp, body.children[1]); }
         setMode(rdlg);
       }
       if (ids.some(function (i) { return typeof i === "string"; })) load(gen, function (w) { if (!w) return fail(); dex = w.mon || []; put(); }); else put();
