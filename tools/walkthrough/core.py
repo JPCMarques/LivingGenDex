@@ -14,6 +14,11 @@ def species(s):
 class Space:
     def __init__(s,W,H): s.W=W; s.H=H; s.g=[[' ']*W for _ in range(H)]; s.zone=[[None]*W for _ in range(H)]; s.wall={}; s.alt={}; s.lift=(); s.layer={}; s.slip={}; s.hole=set(); s.big=0
 class Game:
+    def label(s,d):   # "Class Name (double battle): Species Lv, ..." (walkthrough.js splits this for the team pop-up)
+        c=d['class'].replace('TRAINER_CLASS_',''); n=d['name'].strip()
+        cl=words(title(re.sub(r'(_SNOW)?(_(M|F|MALE|FEMALE))?(_\d+)?$','',c))).replace('Belle And Pa','Belle & Pa').replace('Pkmn','PKMN')
+        k='double' if d.get('double_battle') else str(d.get('battle_style','')).replace('BTL_STYLE_','').lower()
+        return cl+(' '+n if n and n not in cl else '')+(f' ({k} battle)' if k in('double','triple','rotation') else '')+': '+s.party(d)
     def party(s,t): return ', '.join(f"{species(p['species'])} {p['level']}" for p in t['party'])
 class Plat(Game):
     key='plat'
@@ -112,7 +117,7 @@ class Plat(Game):
                 nm=words(sc.split('_')[-1]) if sc.startswith('VisibleItems_') else words(title(o['id'][13:]))
                 out.append(('i',x,y,nm))
             elif o.get('trainer_type','TRAINER_TYPE_NONE')!='TRAINER_TYPE_NONE':
-                t=o['id'].replace('LOCALID_','').lower(); out.append(('t',x,y,s.trainer(t)))
+                t=o.get('trainer') or {}; out.append(('t',x,y,s.trainer((t.get('id') if isinstance(t,dict) else str(t)) or o['id'].replace('LOCALID_',''))))
             elif g in('ROCK_SMASH','CUT_TREE','STRENGTH_BOULDER'): out.append(({'ROCK_SMASH':'r','CUT_TREE':'c','STRENGTH_BOULDER':'o'}[g],x,y,''))
         for b in e.get('bg_events',[]):
             if 'hidden_item' in b:
@@ -125,13 +130,7 @@ class Plat(Game):
     @functools.lru_cache(None)
     def zones(s): return [os.path.basename(os.path.dirname(p)) for p in glob.glob(P+'res/field/maps/*/header.json')]
     def trainer(s,t):
-        t=re.sub(r'^tr(ainer)?_','',t); p=P+f'res/trainers/data/{t}.json'
-        cl=words(title(re.sub(r'_[mf](?=_)','',t)))
-        if not os.path.exists(p): 
-            c=glob.glob(P+f'res/trainers/data/{t}*.json') or glob.glob(P+'res/trainers/data/'+re.sub(r'_(m|f|male|female)(?=_)','*',t)+'.json')
-            if not c: return cl
-            p=c[0]
-        return cl+': '+s.party(json.load(open(p)))
+        return s.label(json.load(open(P+f"res/trainers/data/{re.sub('^trainer_','',t.lower())}.json")))
 class BW2(Game):
     key='bw2'
     def __init__(s):
@@ -244,8 +243,7 @@ class BW2(Game):
             if str(b['script']).startswith('HiddenItem_') and b.get('grid'): out.append(('h',b['grid']['x'],b['grid']['y'],words(re.sub(r'\d$','',str(b['script']).split('_')[-1]))))
         return out
     def trainer(s,t):
-        p=B+f'res/trainers/data/{t}.json'; d=json.load(open(p)); cl=words(title(re.sub(r'_\d$','',t))).replace('Pkmn','PKMN')
-        return cl+': '+s.party(d)
+        return s.label(json.load(open(B+f'res/trainers/data/{t}.json')))
 
 COST={'.':1,'s':1,'b':1,'n':1.2,'m':1.6,'g':2.2,'d':2.6,'w':1.6,'i':1,'S':1,'D':1,'F':2,'C':2}
 OPP={(0,1):('S','N'),(0,-1):('N','S'),(1,0):('E','W'),(-1,0):('W','E')}

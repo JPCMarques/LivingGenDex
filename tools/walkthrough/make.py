@@ -196,9 +196,13 @@ def make(gen):
     close()
     print('sections',len(toc),len(C),'unused maps',set(maps)-used)
     name='Pokémon Platinum' if gen==4 else 'Pokémon Black 2'
-    intro=f'<h2>{name} walkthrough</h2><p>The whole story in order: one section per badge, then the League and the postgame. Every map is drawn from the game’s own tile data, so one square is one step and north is up'+(' (four steps on the Honey Tree overview)' if gen==4 else '')+'. The red line is a route you can really walk.</p><p>Tap a map to zoom in, and tap a dot to see the item or the trainer’s team. Green boxes list what your living dex needs from that part of the game; tap a sprite to mark it collected.</p><div data-switches></div><h3>Contents</h3><ol class="toc">'+''.join(f'<li><a href="#w{gen}-{i}" data-to="w{gen}-{i}">{inl(t)}</a></li>' for i,t in (("honey" if t.startswith("Honey") else i,t) for i,t in enumerate(toc)))+'</ol>'
+    intro=f'<h2>{name} walkthrough</h2><p>The whole story in order: one section per badge, then the League and the postgame. Every map is drawn from the game’s own tile data, so one square is one step and north is up'+(' (four steps on the Honey Tree overview)' if gen==4 else '')+'. The red line is a route you can really walk.</p><p>Tap a map to zoom in, tap a blue dot to see that trainer’s team, and tap any other dot to see what it is. Green boxes list what your living dex needs from that part of the game; tap a sprite to mark it collected.</p><div data-switches></div><h3>Contents</h3><ol class="toc">'+''.join(f'<li><a href="#w{gen}-{i}" data-to="w{gen}-{i}">{inl(t)}</a></li>' for i,t in (("honey" if t.startswith("Honey") else i,t) for i,t in enumerate(toc)))+'</ol>'
     src_='<h3>Sources</h3><p class="muted small">Maps, items, trainers, levels and encounter rates come from the community decompilation projects '+('<a href="https://github.com/pret/pokeplatinum" target="_blank" rel="noopener">pret/pokeplatinum</a>' if gen==4 else '<a href="https://github.com/fuddlesworth/pokebw2" target="_blank" rel="noopener">pokebw2</a>')+'. Story order was checked against Bulbapedia’s walkthrough.</p>'
     d={'html':intro+''.join(o)+src_,'maps':{k:v for k,v in maps.items() if k in used}}
+    names={re.sub(r' \d+$','',q) for v in d['maps'].values() for m in v['m'] if m[0]=='t' for q in m[3].partition(': ')[2].split(', ')}
+    sp=[l.strip() for l in open((P if gen==4 else B)+'generated/species.txt')]; sp=sp[sp.index('SPECIES_BULBASAUR'):][:493 if gen==4 else 649]
+    num={species(l):i+1 for i,l in enumerate(sp)}; assert num['Pikachu']==25 and num['Arceus']==493
+    d['dex']={n:num[n] for n in sorted(names)}   # for the sprites in the team pop-up
     js='window.WALK=window.WALK||{};window.WALK[%d]='%gen+json.dumps(d,ensure_ascii=False,separators=(',',':'))+';\n'
     open(ROOT+f'/walkthrough-gen{gen}.js','w').write(js); print(gen,len(js.encode()))
     return C

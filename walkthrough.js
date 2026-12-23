@@ -77,7 +77,10 @@
       var t = KINDS[k[0]] + (k[3] ? ": " + k[3] : "");
       if (k[0] === "t") t = k[3];
       b.title = t; b.setAttribute("aria-label", t); b.tabIndex = -1;
-      b.addEventListener("click", function (e) { e.stopPropagation(); info.textContent = t; pick(box, b); });
+      b.addEventListener("click", function (e) {
+        e.stopPropagation(); pick(box, b);
+        if (k[0] === "t") { info.textContent = ""; openTeam(k[3], box.parentNode); } else info.textContent = t;
+      });
       box.appendChild(b);
     });
     m.p.forEach(function (p, i) {
@@ -100,6 +103,47 @@
   }
   function has(m, k) { return m.m.some(function (x) { return x[0] === k; }); }
 
+  // ---------- trainer's team ----------
+  // A real modal dialog, so it also opens on top of the enlarged map; placed over the visible part of the map it came from.
+  var team = null, dex = {};
+  var SPR = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/";
+  function openTeam(text, over) {
+    if (!team) {
+      team = el("dialog", "wm-team"); team.setAttribute("aria-labelledby", "wm-team-t");
+      team.addEventListener("click", function (e) { if (e.target === team) team.close(); });
+      window.addEventListener("resize", function () { if (team.open) place(); });
+      document.body.appendChild(team);
+    }
+    var cut = text.indexOf(": "), who = text.slice(0, cut), kind = / \((\w+) battle\)$/.exec(who);
+    if (kind) who = who.slice(0, kind.index);
+    var mons = text.slice(cut + 2).split(", ");
+    team.innerHTML = "";
+    var head = el("div", "wm-team-h"), name = el("strong", "", who), x = el("button", "iconbtn", "✕");
+    name.id = "wm-team-t"; x.type = "button"; x.setAttribute("aria-label", "Close team");
+    x.addEventListener("click", function () { team.close(); });
+    head.appendChild(name); head.appendChild(x);
+    var ul = el("ul", mons.length > 1 ? "" : "one");
+    mons.forEach(function (s) {
+      var q = /^(.+) (\d+)$/.exec(s), li = el("li"), img = el("img"), n = dex[q[1]];
+      img.alt = ""; img.width = img.height = 64;
+      img.addEventListener("error", function () { img.style.visibility = "hidden"; });
+      if (n) img.src = SPR + n + ".png"; else img.style.visibility = "hidden";
+      li.appendChild(img); li.appendChild(el("b", "", q[1])); li.appendChild(el("span", "", "Lv. " + q[2])); ul.appendChild(li);
+    });
+    team.appendChild(head);
+    if (kind) team.appendChild(el("p", "", kind[1].charAt(0).toUpperCase() + kind[1].slice(1) + " battle"));
+    team.appendChild(ul);
+    if (team.showModal) team.showModal(); else team.setAttribute("open", "");
+    function place() {
+      var r = over.getBoundingClientRect(), W = document.documentElement.clientWidth, H = window.innerHeight, w = team.offsetWidth, h = team.offsetHeight;
+      var cx = (Math.max(r.left, 0) + Math.min(r.right, W)) / 2, cy = (Math.max(r.top, 0) + Math.min(r.bottom, H)) / 2;
+      team.style.left = Math.max(8, Math.min(W - w - 8, cx - w / 2)) + "px";
+      team.style.top = Math.max(8, Math.min(H - h - 8, cy - h / 2)) + "px";
+    }
+    openTeam.place = place; place();
+  }
+  function place() { openTeam.place(); }
+
   // ---------- enlarged view ----------
   var dlg = null, cur = null, zoom = 12;
   function openBig(m, fx, fy) {
@@ -120,7 +164,7 @@
     cur = m;
     var sc = dlg.querySelector(".wm-scroll"), info = dlg.querySelector(".wm-info");
     dlg.querySelector(".wm-dt").textContent = m.t;
-    info.textContent = "Tap a number or a dot to see what it is.";
+    info.textContent = "Tap a number or a dot to see what it is, or a trainer to see their team.";
     sc.innerHTML = ""; sc.appendChild(draw(m, info));
     setMode(dlg);
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
@@ -182,7 +226,7 @@
   }
 
   function build(root, w) {
-    root.innerHTML = w.html;
+    root.innerHTML = w.html; dex = w.dex || {};
     var slot = root.querySelector("[data-switches]");
     if (slot) slot.appendChild(switches(root));
     root.querySelectorAll("[data-honey]").forEach(honey);
