@@ -57,6 +57,27 @@ def mon(gen,p):
         return r
     W=[of(a) for a in ab]; base=W[0]; assert all(w==base for w in W),(p,ab,W)   # an unset Ability would need a note in the pop-up
     return [spr,'/'.join(ty),','.join(t+('4' if base[t]==4 else '') for t in sorted(base,key=lambda t:-base[t]))]
+RNG={}
+def stats(gen,key,d):   # [Def, Sp. Def] of each Pokémon as the battle starts: the games derive Nature and IVs from the trainer's ID, class and party data
+    R=P if gen==4 else B
+    if gen not in RNG:
+        rd=lambda f:[l.split('=')[0].strip() for l in open(R+f'generated/{f}.txt') if l.strip() and l[0]!='#']
+        src=open(R+('include/data/trainer_class_genders.h' if gen==4 else 'src/pml/pml_trainer_tool.c')).read()
+        fem=set(re.findall(r'\[(TRAINER_CLASS_\w+)\]\s*=\s*GENDER_FEMALE',src))
+        sp=rd('species'); RNG[gen]=(rd('trainers'),rd('trainer_classes'),{n:i-sp.index('SPECIES_BULBASAUR')+1 for i,n in enumerate(sp)},fem)
+    tr,cl,sp,fem=RNG[gen]; tid=tr.index('TRAINER_'+key.upper()); c=cl.index(d['class']); out=[]
+    for p in d['party']:
+        iv=p['iv_scale' if gen==4 else 'difficulty']; r=x=iv+p['level']+sp[p['species']]+tid
+        for _ in range(c):
+            if gen==4: x=(x*1103515245+24691)&0xffffffff; r=x>>16
+            else: x=(x*0x5D588B656C078965+2531011)&(2**64-1); r=x>>48
+        n=((r<<8)+(120 if d['class'] in fem else 136))%25 if gen==4 else r%25
+        iv=iv*31//255; f=p.get('form',0); sub=FORM[p['species'][8:],f][0] if f and gen==5 else ''   # Platinum sets the form after working out the stats, so trainers' Wormadam keep Plant Cloak stats
+        b=json.load(open(R+f"res/pokemon/{p['species'][8:].lower()}/"+(f'forms/{sub}/' if sub else '')+'data.json'))['base_stats']
+        def st(k,i):   # Nature n raises stat n//5 and lowers n%5 (Attack, Defense, Speed, Sp. Atk, Sp. Def)
+            v=(2*b[k]+iv)*p['level']//100+5; return v if n//5==n%5 else v*110//100 if n//5==i else v*90//100 if n%5==i else v
+        out.append([st('defense',1),st('special_defense',4)])
+    return out
 def inl(s):
     s=H.escape(s,quote=False)
     s=re.sub(r'\[([^\]]+)\]\(([^)]+)\)',lambda m:f'<a href="{url(m.group(2))}" target="_blank" rel="noopener">{m.group(1)}</a>',s)
@@ -68,9 +89,9 @@ def url(u):
     return u
 def boss(k):
     d=json.load(open((P if G==4 else B)+f'res/trainers/data/{k}.json')); r=''
-    for p in d['party']:
-        n=species(p['species']); r+=f"<tr><td>{n}</td><td>{p['level']}</td><td>{'/'.join(TY[n])}</td><td>{weak(n)}</td></tr>"
-    t='<tr><th>Pokémon</th><th>Lv.</th><th>Type</th><th>Weak to</th></tr>'+r
+    for p,(df,sd) in zip(d['party'],stats(G,k,d)):
+        n=species(p['species']); r+=f"<tr><td>{n}</td><td>{p['level']}</td><td>{df}</td><td>{sd}</td><td>{'/'.join(TY[n])}</td><td>{weak(n)}</td></tr>"
+    t='<tr><th>Pokémon</th><th>Lv.</th><th>Def</th><th>Sp. Def</th><th>Type</th><th>Weak to</th></tr>'+r
     out=f'<div class="tablewrap"><table>{t}</table></div>'
     c=k+('_2' if k.startswith('leader') else '_3')
     if G==5 and k!='elite':
@@ -224,14 +245,14 @@ def make(gen):
     close()
     print('sections',len(toc),len(C),'unused maps',set(maps)-used)
     name='Pokémon Platinum' if gen==4 else 'Pokémon Black 2'
-    intro=f'<h2>{name} walkthrough</h2><p>The whole story in order: one section per badge, then the League and the postgame. Every map is drawn from the game’s own tile data, so one square is one step and north is up'+(' (four steps on the Honey Tree overview)' if gen==4 else '')+'. The red line is a route you can really walk.</p><p>Tap a map to zoom in, tap a blue dot to see that trainer’s team, and tap any other dot to see what it is. Green boxes list what your living dex needs from that part of the game; tap a sprite to mark it collected.</p><div data-switches></div><h3>Contents</h3><ol class="toc">'+''.join(f'<li><a href="#w{gen}-{i}" data-to="w{gen}-{i}">{inl(t)}</a></li>' for i,t in (("honey" if t.startswith("Honey") else i,t) for i,t in enumerate(toc)))+'</ol>'
+    intro=f'<h2>{name} walkthrough</h2><p>The whole story in order: one section per badge, then the League and the postgame. Every map is drawn from the game’s own tile data, so one square is one step and north is up'+(' (four steps on the Honey Tree overview)' if gen==4 else '')+'. The red line is a route you can really walk.</p><p>Tap a map to zoom in, tap a blue dot to see that trainer’s team (Def and Sp. Def are the real stats at that level), and tap any other dot to see what it is. Green boxes list what your living dex needs from that part of the game; tap a sprite to mark it collected.</p><div data-switches></div><h3>Contents</h3><ol class="toc">'+''.join(f'<li><a href="#w{gen}-{i}" data-to="w{gen}-{i}">{inl(t)}</a></li>' for i,t in (("honey" if t.startswith("Honey") else i,t) for i,t in enumerate(toc)))+'</ol>'
     src_='<h3>Sources</h3><p class="muted small">Maps, items, trainers, levels and encounter rates come from the community decompilation projects '+('<a href="https://github.com/pret/pokeplatinum" target="_blank" rel="noopener">pret/pokeplatinum</a>' if gen==4 else '<a href="https://github.com/fuddlesworth/pokebw2" target="_blank" rel="noopener">pokebw2</a>')+'. Story order was checked against Bulbapedia’s walkthrough.</p>'
     d={'html':intro+''.join(o)+src_,'maps':{k:v for k,v in maps.items() if k in used}}
     ids={}; mons=[]   # what the team pop-up shows: [sprite, types, weaknesses ("Water4" is 4x)]
     for v in d['maps'].values():
         for m in v['m']:
             if m[0]!='t': continue
-            m[4:]=[[]]
+            m[4:]=[[],sum(stats(gen,m[3].key,m[3].data),[])]   # m[5]: Def, Sp. Def, Def, Sp. Def, ...
             for p in m[3].mons:
                 t=mon(gen,p); m[4].append(ids.setdefault(json.dumps(t),len(ids)))
                 if len(ids)>len(mons): mons.append(t)

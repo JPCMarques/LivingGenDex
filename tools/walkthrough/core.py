@@ -14,13 +14,15 @@ def species(s):
 class Space:
     def __init__(s,W,H): s.W=W; s.H=H; s.g=[[' ']*W for _ in range(H)]; s.zone=[[None]*W for _ in range(H)]; s.wall={}; s.alt={}; s.lift=(); s.layer={}; s.slip={}; s.hole=set(); s.big=0
 class Team(str):   # a trainer's marker text that also carries the party, for mon()
-    def __new__(c,t,p): o=str.__new__(c,t); o.mons=p; return o
+    def __new__(c,t,p): o=str.__new__(c,t); o.mons=p; return o   # trainer() adds .key and .data for stats()
 class Game:
     def label(s,d):   # "Class Name (double battle): Species Lv, ..." (walkthrough.js splits this for the team pop-up)
         c=d['class'].replace('TRAINER_CLASS_',''); n=d['name'].strip()
         cl=words(title(re.sub(r'(_SNOW)?(_(M|F|MALE|FEMALE))?(_\d+)?$','',c))).replace('Belle And Pa','Belle & Pa').replace('Pkmn','PKMN')
         k='double' if d.get('double_battle') else str(d.get('battle_style','')).replace('BTL_STYLE_','').lower()
         return Team(cl+(' '+n if n and n not in cl else '')+(f' ({k} battle)' if k in('double','triple','rotation') else '')+': '+s.party(d),d['party'])
+    def team(s,R,t):
+        d=json.load(open(R+f'res/trainers/data/{t}.json')); o=s.label(d); o.key,o.data=t,d; return o
     def party(s,t): return ', '.join(f"{species(p['species'])} {p['level']}" for p in t['party'])
 class Plat(Game):
     key='plat'
@@ -132,7 +134,7 @@ class Plat(Game):
     @functools.lru_cache(None)
     def zones(s): return [os.path.basename(os.path.dirname(p)) for p in glob.glob(P+'res/field/maps/*/header.json')]
     def trainer(s,t):
-        return s.label(json.load(open(P+f"res/trainers/data/{re.sub('^trainer_','',t.lower())}.json")))
+        return s.team(P,re.sub('^trainer_','',t.lower()))
 class BW2(Game):
     key='bw2'
     def __init__(s):
@@ -245,7 +247,7 @@ class BW2(Game):
             if str(b['script']).startswith('HiddenItem_') and b.get('grid'): out.append(('h',b['grid']['x'],b['grid']['y'],words(re.sub(r'\d$','',str(b['script']).split('_')[-1]))))
         return out
     def trainer(s,t):
-        return s.label(json.load(open(B+f'res/trainers/data/{t}.json')))
+        return s.team(B,t)
 
 COST={'.':1,'s':1,'b':1,'n':1.2,'m':1.6,'g':2.2,'d':2.6,'w':1.6,'i':1,'S':1,'D':1,'F':2,'C':2}
 OPP={(0,1):('S','N'),(0,-1):('N','S'),(1,0):('E','W'),(-1,0):('W','E')}

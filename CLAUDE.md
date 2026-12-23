@@ -21,7 +21,8 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
   - Row id (used for progress) = `num|name|form|box`. Don't change these casually: saved ticks depend on them.
 - `walkthrough.js`: the Walkthrough tab (Gens 4 and 5 only; `HAS`): loads `walkthrough-gen{N}.js` on first visit and draws its
   tile maps as SVG, plus marker switches, the enlarged view and the trainer's team pop-up (`openTeam()`: splits the marker text
-  "Class Name (double battle): Species Lv, ..."; sprite, types and weaknesses come from the generated `mon` list, indexed by the marker's 5th field; `mon()` in make.py uses that game's type chart and the trainer Pokémon's Ability).
+  "Class Name (double battle): Species Lv, ..."; sprite, types and weaknesses come from the generated `mon` list, indexed by the marker's 5th field; `mon()` in make.py uses that game's type chart and the trainer Pokémon's Ability;
+  the 6th field is Def, Sp. Def per Pokémon: `stats()` in make.py repeats the games' own Nature and IV sums. Boss tables use it too).
 - `walkthrough-gen4.js` (Platinum), `walkthrough-gen5.js` (Black 2, White 2 notes): **generated**, don't edit. Text lives in
   `tools/walkthrough/text-gen{N}.md`, map panels in `maps_gen{N}.py` (routes in both games follow floor heights and solve Strength boulders), catch lists and boss tables in `make.py`; see the README there.
 - `money.js`: the Money tab (every gen): hand-written methods, renders through `Money.html(gen)`. Prize amounts for Gens 3–5 were computed from the

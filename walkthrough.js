@@ -13,7 +13,7 @@
   function load(gen, cb) {
     if (window.WALK[gen]) return cb(window.WALK[gen]);
     var s = document.createElement("script");
-    s.src = "walkthrough-gen" + gen + ".js?v=2";   // raise when the data format changes, so a cached old file isn't used
+    s.src = "walkthrough-gen" + gen + ".js?v=3";   // raise when the data format changes, so a cached old file isn't used
     s.onload = function () { cb(window.WALK[gen]); };
     s.onerror = function () { cb(null); };
     document.head.appendChild(s);
@@ -79,7 +79,7 @@
       b.title = t; b.setAttribute("aria-label", t); b.tabIndex = -1;
       b.addEventListener("click", function (e) {
         e.stopPropagation(); pick(box, b);
-        if (k[0] === "t") { info.textContent = ""; openTeam(k[3], k[4], box.parentNode); } else info.textContent = t;
+        if (k[0] === "t") { info.textContent = ""; openTeam(k[3], k[4], k[5], box.parentNode); } else info.textContent = t;
       });
       box.appendChild(b);
     });
@@ -118,7 +118,7 @@
   // A real modal dialog, so it also opens on top of the enlarged map; placed over the visible part of the map it came from.
   var team = null, dex = [];
   var SPR = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/";
-  function openTeam(text, ids, over) {
+  function openTeam(text, ids, def, over) {
     if (!team) {
       team = el("dialog", "wm-team"); team.setAttribute("aria-labelledby", "wm-team-t");
       team.addEventListener("click", function (e) { if (e.target === team) team.close(); });
@@ -146,7 +146,7 @@
         var x4 = /4$/.test(t); t = t.replace("4", "");
         weak.appendChild(el("i", "ty ty-" + t.toLowerCase(), t + (x4 ? " 4×" : ""))); weak.appendChild(document.createTextNode(" "));
       });
-      box.appendChild(top); box.appendChild(weak); li.appendChild(img); li.appendChild(box); ul.appendChild(li);
+      box.appendChild(top); box.appendChild(el("p", "wm-def", "Def " + def[2 * i] + " · Sp. Def " + def[2 * i + 1])); box.appendChild(weak); li.appendChild(img); li.appendChild(box); ul.appendChild(li);
     });
     team.appendChild(head);
     if (kind) team.appendChild(el("p", "", kind[1].charAt(0).toUpperCase() + kind[1].slice(1) + " battle"));
