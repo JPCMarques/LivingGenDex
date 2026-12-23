@@ -50,6 +50,7 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
   EV items are hand-written in `ITEMS` in builder.js.
 - Builder "EVs it has now" (`evNow()`, `evRange()`): from the typed stats (`data-st`) and optional IVs (`data-iv`) it tries every IV and EV total that gives the number, caps the ranges at 510 in total, then counts battles at the best reachable EV spot (`opt.boost`: Macho Brace, Power item, Pokérus).
 - Test after ANY edit to `openRoute()` that every Show route button in the tracker, Moves and Builder still opens a map.
+- Builder: "Pick from" (`opt.pool`: ticked / obtainable / tracker), "Good for" and the starter show only for teams; `goal()` and `starts()` ignore them for one Pokémon, which always gets a story set.
 - Builder blacklist: the red "no" button on a team card adds the Pokémon's slug to `opt.ban[gen]`; `lineOf()` also blocks what it evolves from and into, not its sister evolutions. Only the suggested teams use it.
 - Sprites load from PokeAPI at runtime (nothing stored in the repo).
 

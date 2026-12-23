@@ -13,13 +13,16 @@
 
   function load() {
     var o; try { o = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { o = {}; }
-    return Object.assign({ mode: "one", goal: "story", list: "all", src: {}, game: {}, mon: {}, level: 50, tlevel: 50, nature: "Hardy", legends: false, sure: false, badges: {}, start: {}, ban: {} }, o);
+    return Object.assign({ mode: "one", goal: "story", pool: "mine", src: {}, game: {}, mon: {}, level: 50, tlevel: 50, nature: "Hardy", legends: false, sure: false, badges: {}, start: {}, ban: {} }, o);
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(opt)); } catch (e) { /* ignore */ } }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
   function fold(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9♀♂%]+/g, " ").trim(); }
   function $(q) { return root.querySelector(q); }
 
+  // "Good for" and the starter only count for a team: one Pokémon always gets a story set, whoever your starter was.
+  function goal() { return opt.mode === "one" ? "story" : opt.goal; }
+  function starts() { return opt.mode === "one" ? [] : opt.start[key()] || []; }
   // ---------- data ----------
   // Places you can only reach after the League, by game. A TM with an earlier place too ("X; also Y") doesn't count as late.
   var LATE = { "Emerald": /Battle Frontier|S\.S\. Tidal|after the League/, "Ruby, Sapphire": /S\.S\. Tidal/, "FireRed": /Four Island|Five Island|Seven Island/,
@@ -29,9 +32,9 @@
     "Sword, Shield": /Battle Tower|Champion/, "Scarlet, Violet": /Blueberry|^Area Zero/ };
   function late(g, where) { var r = LATE[g.n]; return !!r && where.split(/; (?:also )?/).every(function (p) { return r.test(p); }); }
   function src(k) {   // which kinds of moves are allowed; one-of-a-kind TMs break in Gens 3 and 4, so they start off there
-    var s = opt.src[gen] || {}, def = { level: true, pre: true, tm: true, once: +gen > 4, tutor: true, egg: false, late: opt.goal === "comp" };
+    var s = opt.src[gen] || {}, def = { level: true, pre: true, tm: true, once: +gen > 4, tutor: true, egg: false, late: goal() === "comp" };
     if (k === "late" && cap() != null) return true;   // the badge filter already decides
-    if (k === "late") { s = opt.late || {}; k = opt.goal; def[k] = def.late; }
+    if (k === "late") { s = opt.late || {}; k = goal(); def[k] = def.late; }
     return k in s ? s[k] : def[k];
   }
   // ---------- progress: badges, starter, level ----------
@@ -45,7 +48,7 @@
   function root0(i) { while (D.mon[i][7] >= 0) i = D.mon[i][7]; return i; }
   function isStarter(r) { return G.start.some(function (L) { return L.indexOf(r) >= 0; }); }
   function lockedStarter(r) {   // a starter line you didn't pick
-    var pick = opt.start[key()] || [];
+    var pick = starts();
     return G.start.some(function (L, k) { return pick[k] != null && pick[k] !== "" && L.indexOf(r) >= 0 && r !== +pick[k]; });
   }
   function evoLevel(i) {   // lowest level at which it can have evolved from its previous stage
@@ -56,7 +59,7 @@
   }
   // Lowest level you can have this Pokémon at with your badges and starter, or Infinity if you can't have it yet.
   function minLevel(i) {
-    var k = cap() + "/" + JSON.stringify(opt.start[key()] || 0), c = G.min && G.min.k === k ? G.min : (G.min = { k: k, v: {} });
+    var k = cap() + "/" + JSON.stringify(starts()), c = G.min && G.min.k === k ? G.min : (G.min = { k: k, v: {} });
     if (i in c.v) return c.v[i];
     var r = root0(i), line = [];
     D.mon.forEach(function (_, j) { if (G.learn[j] && root0(j) === r) line.push(j); });
@@ -162,12 +165,12 @@
     });
   }
   function targets(g, level) {   // likely opponents: finished Pokémon, or young ones at low levels
-    var k = level + opt.goal; if (g.tk === k) return g.t;
+    var k = level + goal(); if (g.tk === k) return g.t;
     var evolves = {}, la = g.vg === 24, all;
     Object.keys(g.learn).forEach(function (i) { if (D.mon[i][7] >= 0) evolves[D.mon[i][7]] = 1; });
     all = Object.keys(g.learn).map(function (i) { return D.mon[i]; }).filter(function (m) {
       var bst = m[4].reduce(function (a, b) { return a + b; }), done = !evolves[D.mon.indexOf(m)];
-      if (opt.goal === "comp") return done && bst >= 470 && !(m[9] & 2);
+      if (goal() === "comp") return done && bst >= 470 && !(m[9] & 2);
       if (m[9] & 3) return false;
       return level < 22 ? bst < 410 : level < 36 ? bst > 300 && bst < 520 : done && bst > 380;
     });
@@ -207,10 +210,10 @@
     return { x: x, t: t, acc: Math.min(1, acc) };
   }
   function hits(mv, me, T, level) {   // share of each opponent's HP one use takes off, on average
-    var a = abil(mv, me.a, me.y), val = opt.goal === "comp" ? mv[7] : mv[6], n = T.length, out = new Float32Array(n), k = mv[8];
+    var a = abil(mv, me.a, me.y), val = goal() === "comp" ? mv[7] : mv[6], n = T.length, out = new Float32Array(n), k = mv[8];
     if (mv[2] === 2 || !val) return null;
     var stab = me.y.indexOf(a.t) >= 0 ? (me.a === "adaptability" ? 2 : 1.5) : (me.a === "protean" || me.a === "libero") ? 1.5 : 1;
-    if (opt.goal === "story" && a.acc < 0.8) val *= 0.92;
+    if (goal() === "story" && a.acc < 0.8) val *= 0.92;
     if (opt.sure && a.acc < 1) val *= 0.4;   // still picked when nothing reliable comes close
     for (var i = 0; i < n; i++) {
       var t = T[i], e = 1, c = mv[2], p = mv[3], A, B;
@@ -233,7 +236,7 @@
 
   // ---------- choosing four moves ----------
   function best(g, i, level, st, ab, taken) {
-    var T = targets(g, level), mon = D.mon[i], me = { y: mon[3], s: st, a: ab, w: mon[6] }, P = pool(g, i, level, taken), comp = opt.goal === "comp", n = T.length;
+    var T = targets(g, level), mon = D.mon[i], me = { y: mon[3], s: st, a: ab, w: mon[6] }, P = pool(g, i, level, taken), comp = goal() === "comp", n = T.length;
     var dmg = [], util = [];
     Object.keys(P).forEach(function (m) {
       m = +m; var mv = g.moves[m], c = P[m][0].cost, h = hits(mv, me, T, level);
@@ -336,7 +339,7 @@
   }
   function natures(r) {
     var b = D.mon[r.i][4], fast = b[5] >= 75;
-    if (opt.goal === "comp" && r.bulk > 1.15 && b[5] < 75 && Math.max(b[1], b[3]) < 100) return r.phys > 0.5 ? (b[2] >= b[4] ? ["Impish", "Careful"] : ["Careful", "Impish"]) : (b[2] >= b[4] ? ["Bold", "Calm"] : ["Calm", "Bold"]);
+    if (goal() === "comp" && r.bulk > 1.15 && b[5] < 75 && Math.max(b[1], b[3]) < 100) return r.phys > 0.5 ? (b[2] >= b[4] ? ["Impish", "Careful"] : ["Careful", "Impish"]) : (b[2] >= b[4] ? ["Bold", "Calm"] : ["Calm", "Bold"]);
     if (r.phys > 0.67) return fast ? ["Jolly", "Adamant"] : ["Adamant", "Brave"];
     if (r.phys < 0.34) return fast ? ["Timid", "Modest"] : ["Modest", "Quiet"];
     return b[1] >= b[3] ? ["Naive", "Lonely"] : ["Hasty", "Mild"];
@@ -345,7 +348,7 @@
   // ---------- EVs ----------
   function spread(r) {   // [[stat, EVs]]
     var b = D.mon[r.i][4], at = r.phys > 0.5 ? 1 : 3, both = r.phys > 0.34 && r.phys < 0.67, soft = b[2] >= b[4] ? 4 : 2,
-      wall = opt.goal === "comp" && r.bulk > 1.15 && b[5] < 75 && Math.max(b[1], b[3]) < 100;
+      wall = goal() === "comp" && r.bulk > 1.15 && b[5] < 75 && Math.max(b[1], b[3]) < 100;
     if (b[0] === 1) return [[at, 252], [5, 252], [2, 4]];   // Shedinja: HP is always 1
     if (wall) return [[0, 252], [6 - soft, 252], [soft, 4]];
     if (b[5] >= 75) return [[at, 252], [5, 252], [both ? 4 - at : 0, 4]];
@@ -459,9 +462,8 @@
 
   // ---------- one Pokémon ----------
   function inList(i) {
-    var f = D.mon[i][9];
     if (G.learn[i] && minLevel(i) === Infinity) return false;
-    return !!G.learn[i] && (opt.list === "all" || (opt.list === "got" ? f & 4 : f & 8));
+    return !!G.learn[i];
   }
   function showOne() {
     var out = $(".bd-out"), i = opt.mon[gen], m = D.mon[i];
@@ -496,7 +498,7 @@
     });
     hitsList.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
     box.innerHTML = hitsList.slice(0, 8).map(function (h, k) { var m = D.mon[h[1]]; return '<li role="option" id="bd-h' + k + '" data-i="' + h[1] + '" aria-selected="' + (k === 0) + '"><img src="' + SPR + m[0] + '.png" width="40" height="40" alt="" loading="lazy"><span>' + esc(m[2]) + '</span><span class="muted small">#' + String(m[1]).padStart(4, "0") + "</span></li>"; }).join("") ||
-      (f ? '<li class="none">No match. ' + (opt.list === "all" ? (cap() == null ? "It may not exist in this game." : "Maybe you can't have it " + when() + ".") : "Try “All in this game” below.") + "</li>" : "");
+      (f ? '<li class="none">No match. ' + (cap() == null ? "It may not exist in this game." : "Maybe you can't have it " + when() + ".") + "</li>" : "");
     box.hidden = !f; q.setAttribute("aria-expanded", !box.hidden); q.setAttribute("aria-activedescendant", hitsList.length ? "bd-h0" : "");
   }
   function choose(i) {
@@ -542,11 +544,11 @@
   var NO = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="#e3202b" stroke-width="3"><circle cx="12" cy="12" r="9.5"/><path d="M5.3 5.3l13.4 13.4"/></g></svg>';
   function family(i) { while (D.mon[i][7] >= 0) i = D.mon[i][7]; return D.mon[i][1]; }
   function build() {
-    var out = $(".bd-out"), lv = level($("#bd-tlevel").value), my = ++run, box = ticked();
+    var out = $(".bd-out"), lv = level($("#bd-tlevel").value), my = ++run, mine = opt.pool === "mine", box = mine ? ticked() : D.mon.map(function (m, i) { return i; }).filter(function (i) { return D.mon[i][9] & (opt.pool === "dex" ? 8 : 4) && G.learn[i]; });
     if (!box.length) { out.innerHTML = '<p>Nothing is ticked in this generation yet. Mark Pokémon as collected in the <a href="#gen' + gen + '/tracker">Tracker</a>, then come back.</p>'; return; }
     var cand = [], dup = {}, left = 0, no = bans();
     box.forEach(function (b) { if (!G.learn[b] || minLevel(b) > lv) { left++; return; } finals(b, lv).forEach(function (f) { var m = D.mon[f[0]]; if (dup[f[0]] || !opt.legends && m[9] & 3 || no.some(function (x) { return lineOf(x, f[0]) || lineOf(f[0], x); })) return; dup[f[0]] = 1; cand.push({ b: b, i: f[0], steps: f[1] }); }); });
-    if (!cand.length) { out.innerHTML = banHtml() + "<p>None of your ticked Pokémon can be used in " + G.n.replace(", ", " or ") + " at Lv. " + lv + (when() ? " " + when() : "") + (opt.legends ? "" : " without legendaries") + ". Try another game" + (opt.legends ? "" : ", or allow legendaries") + ".</p>"; return; }
+    if (!cand.length) { out.innerHTML = banHtml() + "<p>None of " + (mine ? "your ticked" : "these") + " Pokémon can be used in " + G.n.replace(", ", " or ") + " at Lv. " + lv + (when() ? " " + when() : "") + (opt.legends ? "" : " without legendaries") + ". Try another game" + (opt.legends ? "" : ", or allow legendaries") + ".</p>"; return; }
     var k = 0, T = targets(G, lv), n = T.length;
     out.innerHTML = '<p class="muted" role="status">Comparing ' + cand.length + " Pokémon…</p>";
     (function step() {
@@ -596,10 +598,10 @@
       });
       var hit = {}; team.forEach(function (c) { c.r.dmg.forEach(function (d) { strong(d.t).forEach(function (b) { hit[b] = 1; }); }); });
       var miss = D.types.filter(function (t, b) { return !hit[b] && (b < 17 || +gen > 5); });
-      out.innerHTML = banHtml() + "<p>From " + box.length + " collected Pokémon, for " + (opt.goal === "comp" ? "competitive battles" : "the story and the Elite Four") + " at Lv. " + lv + (when() ? ", " + when() : "") + ". " + (left ? "Left out: " + left + " you can't have at that level" + (when() ? " or that early" : "") + " in this game. " : "") + (miss.length ? "No strong attack against " + miss.join(", ") + "." : "Together they have a strong attack against every type.") + (shared ? " Each one-of-a-kind TM or tutor is used only once." : "") + "</p>" +
+      out.innerHTML = banHtml() + "<p>From " + (mine ? box.length + " collected Pokémon" : opt.pool === "dex" ? "every Pokémon in this site's tracker" : "every Pokémon you can get in Gen " + gen) + ", for " + (goal() === "comp" ? "competitive battles" : "the story and the Elite Four") + " at Lv. " + lv + (when() ? ", " + when() : "") + ". " + (left && mine ? "Left out: " + left + " you can't have at that level" + (when() ? " or that early" : "") + " in this game. " : "") + (miss.length ? "No strong attack against " + miss.join(", ") + "." : "Together they have a strong attack against every type.") + (shared ? " Each one-of-a-kind TM or tutor is used only once." : "") + "</p>" +
         '<div class="bd-team">' + team.map(function (c) {
           var m = D.mon[c.i], b = D.mon[c.b];
-          return '<section class="bd-card"><button type="button" class="bd-no" data-ban="' + m[11] + '" aria-label="Don\'t suggest ' + esc(m[2]) + '" title="Don\'t suggest ' + esc(m[2]) + '">' + NO + '</button><div class="bd-head"><img src="' + SPR + m[0] + '.png" width="96" height="96" alt=""><div><h3>' + esc(m[2]) + "</h3><p>" + types(m[3]) + "</p>" + (c.steps.length ? '<p class="small">In your box: <strong>' + esc(b[2]) + "</strong>. To evolve it: " + c.steps.map(function (s) { return esc(D.mon[s][8] || "see Bulbapedia"); }).join(", then ") + ".</p>" : "") +
+          return '<section class="bd-card"><button type="button" class="bd-no" data-ban="' + m[11] + '" aria-label="Don\'t suggest ' + esc(m[2]) + '" title="Don\'t suggest ' + esc(m[2]) + '">' + NO + '</button><div class="bd-head"><img src="' + SPR + m[0] + '.png" width="96" height="96" alt=""><div><h3>' + esc(m[2]) + "</h3><p>" + types(m[3]) + "</p>" + (c.steps.length ? '<p class="small">' + (mine ? "In your box: " : "Start with: ") + "<strong>" + esc(b[2]) + "</strong>. To evolve it: " + c.steps.map(function (s) { return esc(D.mon[s][8] || "see Bulbapedia"); }).join(", then ") + ".</p>" : "") +
             '<p class="small">Nature: ' + natures(c.r).join(" or ") + (c.ab && m[5].length > 1 ? " · Ability: " + esc(D.abil[c.ab]) : "") + "</p>" + (G.vg === 24 ? "" : '<p class="small">EVs: ' + spreadText(c.r) + "</p>") + "</div></div>" +
             '<ol class="bd-moves">' + c.r.moves.map(function (x) { return moveHtml(G, c.r, x); }).join("") + '</ol><p><button type="button" class="bd-open" data-i="' + c.i + '">Open in the builder</button></p></section>';
         }).join("") + "</div>" + (team.length < 6 ? "<p>That's everyone you can use so far. Tick more Pokémon for a full team, or change your level and progress.</p>" : "") + evGuide();
@@ -612,14 +614,14 @@
     return '<div class="bd-seg" role="group" aria-label="' + name + '">' + list.map(function (x) { return '<button type="button" data-set="' + name + '" data-v="' + x[0] + '" aria-pressed="' + (x[0] === val) + '">' + x[1] + "</button>"; }).join("") + "</div>";
   }
   function progHtml() {
-    var B = G.badges, c = cap(), pick = opt.start[key()] || [], what = gen === "7" ? "Trials cleared" : G.vg === 24 ? "Nobles calmed" : "Badges you have", L = [["", "No limit"], [0, "None"]];
+    var B = G.badges, c = cap(), pick = starts(), what = gen === "7" ? "Trials cleared" : G.vg === 24 ? "Nobles calmed" : "Badges you have", L = [["", "No limit"], [0, "None"]];
     B.forEach(function (b, k) { L.push([k + 1, b === String(k + 1) ? b : (k + 1) + " " + b]); });
     L.push([B.length + 1, G.vg === 24 ? "Finished" : "League beaten"]);
     return "<fieldset><legend>" + what + '</legend><div class="bd-seg bd-badges" role="group" aria-label="' + what + '">' + L.map(function (x) {
       var on = c == null ? x[0] === "" : x[0] !== "" && (x[0] === 0 ? c === 0 : x[0] <= c);
       return '<button type="button" data-badge="' + x[0] + '" aria-pressed="' + on + '">' + x[1] + "</button>";
     }).join("") + '</div><p class="small muted bd-hint">' + (c == null ? "Pick how far you are to see only Pokémon and moves you can get by then." : c > B.length ? "Everything this game has." : "Only what you can get " + when() + (c < B.length ? ", up to the next one" : "") + "." + (gen === "9" ? " Paldea is open from the start, so this goes by the level you can catch with those badges." : "")) + "</p></fieldset>" +
-      G.start.map(function (S, k) {
+      (opt.mode === "one" ? [] : G.start).map(function (S, k) {
         return "<fieldset><legend>" + (k ? "Second starter (Kanto)" : "Your starter") + '</legend><div class="bd-seg" role="group">' + [["", "Any"]].concat(S.map(function (i) { return [i, D.mon[i][2]]; })).map(function (x) {
           return '<button type="button" data-start="' + x[0] + '" data-k="' + k + '" aria-pressed="' + (String(pick[k] == null ? "" : pick[k]) === String(x[0])) + '">' + x[1] + "</button>";
         }).join("") + "</div></fieldset>";
@@ -636,8 +638,8 @@
         '<label>Level<input id="bd-level" type="number" inputmode="numeric" min="1" max="100" value="' + opt.level + '"></label>' +
         (G.vg === 0 ? "" : '<label>Nature<select id="bd-nature">' + Object.keys(NAT).sort().map(function (n) { var x = NAT[n]; return '<option value="' + n + '"' + (n === opt.nature ? " selected" : "") + ">" + n + (x[0] === x[1] ? "" : " (+" + SN[x[0]] + ", −" + SN[x[1]] + ")") + "</option>"; }).join("") + "</select></label>") + '<label hidden>Ability<select id="bd-ab"></select></label>'
         : '<label>Team level<input id="bd-tlevel" type="number" inputmode="numeric" min="1" max="100" value="' + opt.tlevel + '"></label><label class="bd-check"><input type="checkbox" id="bd-leg"' + (opt.legends ? " checked" : "") + "> Allow legendary and mythical Pokémon</label>") + "</div>" +
-      (one ? "<fieldset><legend>Search in</legend>" + seg("list", [["all", "All in this game"], ["got", "Obtainable in Gen " + gen], ["dex", "This site's tracker"]], opt.list) + "</fieldset>" : "") +
-      "<fieldset><legend>Good for</legend>" + seg("goal", [["story", "Story and Elite Four"], ["comp", "Competitive"]], opt.goal) + "</fieldset>" +
+      (one ? "" : "<fieldset><legend>Pick from</legend>" + seg("pool", [["mine", "Pokémon I've collected"], ["got", "All obtainable in Gen " + gen], ["dex", "This site's tracker"]], opt.pool) + "</fieldset>" +
+      "<fieldset><legend>Good for</legend>" + seg("goal", [["story", "Story and Elite Four"], ["comp", "Competitive"]], opt.goal) + "</fieldset>") +
       progHtml() + '<label class="bd-check"><input type="checkbox" id="bd-sure"' + (opt.sure ? " checked" : "") + "> Prefer moves with 100% accuracy or that never miss</label>" +
       '<fieldset><legend>Moves may come from</legend><div class="bd-srcs">' + S.map(function (s) { return '<label class="bd-check"><input type="checkbox" data-src="' + s[0] + '"' + (src(s[0]) ? " checked" : "") + "> " + s[1] + "</label>"; }).join("") + "</div></fieldset>" +
       (one ? '<details class="bd-stats" hidden><summary>Enter its exact stats (optional)</summary><p class="small muted">Copy them from its summary screen. Empty boxes use the average for its level and nature.' + (G.vg === 24 ? "" : " With them it also shows the EVs it already has, so check that its level and nature are right.") + '</p><div class="bd-form">' + SN.map(function (s, k) { return "<label>" + s + '<input type="number" inputmode="numeric" min="1" max="999" data-st="' + k + '"></label>'; }).join("") + "</div>" + (G.vg === 24 ? "" : '<p class="small muted">Its IVs, 0 to 31, if you know them. They make the EV count much more precise.' + (+gen > 6 ? " A Hyper Trained stat counts as 31." : "") + '</p><div class="bd-form">' + SN.map(function (s, k) { return "<label>" + s + ' IV<input type="number" inputmode="numeric" min="0" max="31" data-iv="' + k + '"></label>'; }).join("") + "</div>") + "</details>" : "") +
@@ -673,7 +675,7 @@
       if (t.dataset.boost) { (opt.boost = opt.boost || {})[t.dataset.boost] = t.type === "checkbox" ? t.checked : t.value; save(); showOne(); var bt = root.querySelector('[data-boost="' + t.dataset.boost + '"]'); if (bt) bt.focus({ preventScroll: true }); }
       if (t.id === "bd-sure") { opt.sure = t.checked; save(); if (opt.mode === "one") showOne(); else build(); }
       if (t.id === "bd-leg") { opt.legends = t.checked; save(); build(); }
-      if (t.dataset.src === "late") { (opt.late = opt.late || {})[opt.goal] = t.checked; save(); if (opt.mode === "one") showOne(); else build(); }
+      if (t.dataset.src === "late") { (opt.late = opt.late || {})[goal()] = t.checked; save(); if (opt.mode === "one") showOne(); else build(); }
       else if (t.dataset.src) { (opt.src[gen] = opt.src[gen] || {})[t.dataset.src] = t.checked; save(); if (opt.mode === "one") showOne(); else build(); }
     });
     root.addEventListener("keydown", function (e) {
