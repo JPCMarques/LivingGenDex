@@ -193,7 +193,7 @@
     location.hash = "gen" + gen + (view === "guide" ? "" : "/" + view);
   }
   function fromHash() {
-    var m = /gen(\d+)(?:\/(tracker|walkthrough|money|moves|builder)(?:\/(\w+))?)?/.exec(location.hash);
+    var m = /gen(\d+)(?:\/(tracker|walkthrough|places|money|moves|builder)(?:\/(\w+))?)?/.exec(location.hash);
     var g = m && DEX[m[1]] ? m[1] : (state.gen || GENS[0]);
     var v = m && m[2] || "guide";
     if (v === "walkthrough" && !Walkthrough.has(g)) v = "guide";
@@ -210,7 +210,7 @@
     $("tab-walkthrough").setAttribute("aria-selected", v === "walkthrough");
     $("tab-walkthrough").hidden = !Walkthrough.has(g);
     $("view-walkthrough").hidden = v !== "walkthrough";
-    ["money", "moves", "builder"].forEach(function (t) {
+    ["places", "money", "moves", "builder"].forEach(function (t) {
       $("tab-" + t).setAttribute("aria-selected", v === t);
       $("view-" + t).hidden = v !== t;
     });
@@ -221,6 +221,9 @@
     renderTracker();
     if (v === "walkthrough") renderWalk();
     if (v === "money" || v === "moves") renderExtra(v);
+    if (v === "places") Places.render($("places"), g, function (name, cart) {   // only pages the tracker already links to: those addresses are known to exist
+      var u = placeLink(name, cart); return u && DEX[state.gen].rows.some(function (r) { return placeLink(r[4] || "", r[5]) === u; }) ? u : "";
+    });
     if (v === "builder") Builder.render($("builder"), g, DEX[g].rows.map(function (r) { return [r, rowId(r)]; }));
     if (genChanged || viewChanged || !booted) {
       if (!restoreScroll(g + "/" + v)) {

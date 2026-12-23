@@ -33,6 +33,7 @@
     <button role="tab" id="tab-guide" aria-selected="true" data-view="guide">Guide</button>
     <button role="tab" id="tab-tracker" aria-selected="false" data-view="tracker">Tracker</button>
     <button role="tab" id="tab-walkthrough" aria-selected="false" data-view="walkthrough" hidden>Walkthrough</button>
+    <button role="tab" id="tab-places" aria-selected="false" data-view="places">Places</button>
     <button role="tab" id="tab-money" aria-selected="false" data-view="money">Money</button>
     <button role="tab" id="tab-moves" aria-selected="false" data-view="moves">Moves</button>
     <button role="tab" id="tab-builder" aria-selected="false" data-view="builder">Builder</button>
@@ -58,6 +59,10 @@
 
   <section id="view-walkthrough" class="view" hidden>
     <article id="walk" class="guide walk"></article>
+  </section>
+
+  <section id="view-places" class="view" hidden>
+    <article id="places" class="guide"></article>
   </section>
 
   <section id="view-money" class="view" hidden>
@@ -169,6 +174,7 @@
 <script src="tms.js"></script>
 <script src="moves.js"></script>
 <script src="builder.js"></script>
+<script src="places.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

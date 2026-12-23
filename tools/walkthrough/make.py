@@ -34,6 +34,8 @@ AB={'LEVITATE':('Ground',0),'FLASH_FIRE':('Fire',0),'WATER_ABSORB':('Water',0),'
 AB5={**AB,'LIGHTNING_ROD':('Electric',0),'STORM_DRAIN':('Water',0),'SAP_SIPPER':('Grass',0)}   # the first two only redirect in Gen 4
 FORM={('WORMADAM',1):('sandy','10004'),('WORMADAM',2):('trash','10005'),('BURMY',1):('','412-sandy'),('BURMY',2):('','412-trash'),('SHELLOS',1):('','422-east'),('GASTRODON',1):('','423-east'),('BASCULIN',1):('','10016')}
 NUM={}
+def evs(d):   # EVs it gives when defeated
+    e=d.get('ev_yields') or d.get('ev_yield'); return ', '.join(f'{e[k]} {n}' for k,n in zip(('hp','attack','defense','special_attack','special_defense','speed'),('HP','Attack','Defense','Sp. Atk','Sp. Def','Speed')) if e[k])
 def mon(gen,p):
     R=P if gen==4 else B; n=p['species'][8:]; f=p.get('form',0)
     if gen not in NUM:
@@ -56,7 +58,7 @@ def mon(gen,p):
             if m>1: r[t]=int(m)
         return r
     W=[of(a) for a in ab]; base=W[0]; assert all(w==base for w in W),(p,ab,W)   # an unset Ability would need a note in the pop-up
-    return [spr,'/'.join(ty),','.join(t+('4' if base[t]==4 else '') for t in sorted(base,key=lambda t:-base[t]))]
+    return [spr,'/'.join(ty),','.join(t+('4' if base[t]==4 else '') for t in sorted(base,key=lambda t:-base[t])),evs(d)]
 RNG={}
 def stats(gen,key,d):   # [Def, Sp. Def] of each Pokémon as the battle starts: the games derive Nature and IVs from the trainer's ID, class and party data
     R=P if gen==4 else B
@@ -90,8 +92,8 @@ def url(u):
 def boss(k):
     d=json.load(open((P if G==4 else B)+f'res/trainers/data/{k}.json')); r=''
     for p,(df,sd) in zip(d['party'],stats(G,k,d)):
-        n=species(p['species']); r+=f"<tr><td>{n}</td><td>{p['level']}</td><td>{df}</td><td>{sd}</td><td>{'/'.join(TY[n])}</td><td>{weak(n)}</td></tr>"
-    t='<tr><th>Pokémon</th><th>Lv.</th><th>Def</th><th>Sp. Def</th><th>Type</th><th>Weak to</th></tr>'+r
+        n=species(p['species']); r+=f"<tr><td>{n}</td><td>{p['level']}</td><td>{df}</td><td>{sd}</td><td>{mon(G,p)[3]}</td><td>{'/'.join(TY[n])}</td><td>{weak(n)}</td></tr>"
+    t='<tr><th>Pokémon</th><th>Lv.</th><th>Def</th><th>Sp. Def</th><th>EVs given</th><th>Type</th><th>Weak to</th></tr>'+r
     out=f'<div class="tablewrap"><table>{t}</table></div>'
     c=k+('_2' if k.startswith('leader') else '_3')
     if G==5 and k!='elite':

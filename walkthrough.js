@@ -14,7 +14,7 @@
     if (+gen === 3) window.WALK[3] = window.WALK[3] || { html: '<h2>Special Pokémon of Hoenn</h2><p>Gen 3 has no full walkthrough here. These are the Pokémon that take more than a walk through the grass, step by step.</p><h3>Contents</h3><ol class="toc"></ol>', maps: {} };
     if (window.WALK[gen]) return cb(window.WALK[gen]);
     var s = document.createElement("script");
-    s.src = "walkthrough-gen" + gen + ".js?v=3";   // raise when the data format changes, so a cached old file isn't used
+    s.src = "walkthrough-gen" + gen + ".js?v=4";   // raise when the data format changes, so a cached old file isn't used
     s.onload = function () { cb(window.WALK[gen]); };
     s.onerror = function () { cb(null); };
     document.head.appendChild(s);
@@ -134,7 +134,7 @@
     name.id = "wm-team-t"; x.type = "button"; x.setAttribute("aria-label", "Close team");
     x.addEventListener("click", function () { team.close(); });
     head.appendChild(name); head.appendChild(x);
-    var ul = el("ul");
+    var ul = el("ul"), sum = {};
     mons.forEach(function (s, i) {
       var q = /^(.+) (\d+)$/.exec(s), li = el("li"), img = el("img"), d = dex[ids[i]];   // [sprite, "Rock/Ground", "Water4,Ice"]
       img.alt = ""; img.width = img.height = 64;
@@ -147,11 +147,12 @@
         var x4 = /4$/.test(t); t = t.replace("4", "");
         weak.appendChild(el("i", "ty ty-" + t.toLowerCase(), t + (x4 ? " 4×" : ""))); weak.appendChild(document.createTextNode(" "));
       });
-      box.appendChild(top); box.appendChild(el("p", "wm-def", "Def " + def[2 * i] + " · Sp. Def " + def[2 * i + 1])); box.appendChild(weak); li.appendChild(img); li.appendChild(box); ul.appendChild(li);
+      box.appendChild(top); box.appendChild(el("p", "wm-def", "Def " + def[2 * i] + " · Sp. Def " + def[2 * i + 1])); if (d[3]) { box.appendChild(el("p", "wm-def", "EVs: " + d[3])); d[3].split(", ").forEach(function (e) { var n = parseInt(e, 10), k = e.replace(/^\d+ /, ""); sum[k] = (sum[k] || 0) + n; }); } box.appendChild(weak); li.appendChild(img); li.appendChild(box); ul.appendChild(li);
     });
     team.appendChild(head);
     if (kind) team.appendChild(el("p", "", kind[1].charAt(0).toUpperCase() + kind[1].slice(1) + " battle"));
     team.appendChild(ul);
+    if (mons.length > 1 && Object.keys(sum).length) team.appendChild(el("p", "wm-sum", "Whole team: " + Object.keys(sum).map(function (k) { return sum[k] + " " + k; }).join(", ") + " EVs"));
     if (team.showModal) team.showModal(); else team.setAttribute("open", "");
     function place() {
       var r = over.getBoundingClientRect(), W = document.documentElement.clientWidth, H = window.innerHeight, w = team.offsetWidth, h = team.offsetHeight;
@@ -199,7 +200,7 @@
 
   // ---------- marker switches ----------
   function setMode(root) { ["i", "h", "t"].forEach(function (k) { root.classList.toggle("hide-" + k, !prefs[k]); }); }
-  function switches(root) {
+  function switches(root, short) {   // short: only the kinds this map can have, no trainers
     var f = el("div", "wm-key");
     [["i", "Items"], ["h", "Hidden items"], ["t", "Trainers"]].forEach(function (k) {
       var l = el("label"), c = el("input"); c.type = "checkbox"; c.checked = !!prefs[k[0]];
@@ -208,7 +209,7 @@
         try { localStorage.setItem("livingdex:walkmap", JSON.stringify(prefs)); } catch (e) { /* ignore */ }
         setMode(root);
       });
-      l.appendChild(c); l.appendChild(el("i", "wm-dot k-" + k[0])); l.appendChild(document.createTextNode(k[1])); f.appendChild(l);
+      l.appendChild(c); l.appendChild(el("i", "wm-dot k-" + k[0])); l.appendChild(document.createTextNode(k[1])); if (!short || k[0] !== "t") f.appendChild(l);
     });
     var key = el("div", "wm-colors");
     [["p", "Path"], ["g", "Tall grass"], ["d", "Dark or very tall grass"], ["w", "Water"], ["s", "Sand"], ["n", "Snow"], ["m", "Mud"], ["i", "Ice"], ["br", "Bridge"], ["b", "Building"], ["x", "Trees, walls, cliffs"], ["lg", "Ledge (one way)"], ["rc", "Rock Climb"], ["wf", "Waterfall"], ["sl", "Bike slope"], ["ho", "Hole for a boulder"]].forEach(function (k) {
@@ -321,6 +322,17 @@
     var b = e.target.closest("[data-spot]"); if (!b) return;
     var g = /gen(\d)/.exec(location.hash); if (g) openRoute(g[1], b.dataset.title, b.dataset.place, "", b.dataset.spot);
   });
+  // One map with its Enlarge button and numbered pins, for the Places tab.
+  function figure(m) {
+    var f = el("figure", "wm"), head = el("figcaption", "wm-head"), b = el("button", "iconbtn", "Enlarge"), info = el("p", "wm-info"), hold = el("div", "wm-hold");
+    head.appendChild(el("strong", "", m.t)); b.type = "button"; b.setAttribute("aria-label", "Enlarge map: " + m.t); b.addEventListener("click", function () { openBig(m); }); head.appendChild(b); f.appendChild(head);
+    hold.style.maxWidth = Math.round(Math.min(m.w * 16, window.innerHeight * 0.62 * m.w / m.h)) + "px"; hold.style.margin = "0";
+    var map = draw(m, info); hold.appendChild(map); f.appendChild(hold); info.setAttribute("aria-live", "polite"); f.appendChild(info);
+    map.addEventListener("click", function (e) { var r = map.getBoundingClientRect(); openBig(m, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); });
+    if (m.p.length) f.appendChild(pinList(m));
+    return f;
+  }
+
   function openRoute(gen, title, text, foot, spot) {
     if (!rdlg) {
       rdlg = el("dialog", "wm-dlg rt-dlg");
@@ -371,5 +383,5 @@
     var s = document.createElement("script"); s.src = (spot ? "routes-tm-gen" : "routes-gen") + gen + ".js?v=2";   // raise when the maps change
     s.onload = show; s.onerror = fail; document.head.appendChild(s);
   }
-  window.Walkthrough = { spotBtn: spotBtn, special: special, hasRoute: hasRoute, openRoute: openRoute, has: function (g) { return !!HAS[g]; }, load: load, build: build };
+  window.Walkthrough = { figure: figure, switches: function (r, s) { setMode(r); return switches(r, s); }, spotBtn: spotBtn, special: special, hasRoute: hasRoute, openRoute: openRoute, has: function (g) { return !!HAS[g]; }, load: load, build: build };
 })();
