@@ -34,13 +34,13 @@ def nxt(k):
             if 0<=x+4*dx<S.W and not core.ok(S.g[y][x+2*dx],AB) and core.ok(S.g[y][x+4*dx],AB):
                 for h2 in S.alt.get((x+4*dx,y),{0}): yield (sid,x+4*dx,y,h2),3,[]
     for a,b in((x,y),(x+1,y),(x-1,y),(x,y+1),(x,y-1)):
-        for w in wm.get((a,b),()):
+        for w in wm.get((a,b),()) if G4.door(S,a,b,h) else ():
             try:
                 rr=G4.rawwarps(w[0]); r=rr[w[1]] if g=='5' else next(q for q in rr if q[4]==w[1])
                 if r is None: continue
                 s2,(S2,_,_)=get(w[0])
             except Exception: continue
-            for a2,b2,h2 in ([(*near1(S2,*PIN['Thumb Pier (sewers)']),0)] if w[0]=='castelia_city' else G4.land(S2,r[0],r[1])): yield (s2,a2,b2,h2),2,[]
+            for a2,b2,h2 in ([(*near1(S2,*PIN['Thumb Pier (sewers)']),0)] if w[0]=='castelia_city' else G4.land(S2,r[0],r[1],1)): yield (s2,a2,b2,h2),2,[]
     z=zoneof(k)
     for b,X,Y in LK.get((z,x,y),()):
         s2,(S2,_,_)=get(b)

@@ -13,7 +13,7 @@ SPEC={3:[('the Day Care is east of it','VERDANTURF_TOWN','ROUTE117_POKEMON_DAY_C
  ("Steven's house is in town",'MOSSDEEP_CITY','MOSSDEEP_CITY_STEVENS_HOUSE'),('fish from the water in town','EVER_GRANDE_CITY','EVER_GRANDE_CITY~'),('surf east on Route 131','PACIFIDLOG_TOWN','SKY_PILLAR_ENTRANCE'),
  ('Route 104 and into the woods','RUSTBORO_CITY','PETALBURG_WOODS*'),('surf north on Route 105','DEWFORD_TOWN','ISLAND_CAVE'),('south end of Route 120','LILYCOVE_CITY','ANCIENT_TOMB'),('leave by the north exit','SLATEPORT_CITY','ROUTE110*'),('Fallarbor Town and leave east','FALLARBOR_TOWN','ROUTE113*'),
  ('to Route 111, then into the sand','LAVARIDGE_TOWN','ROUTE111%'),('desert on Route 111. Revive','LAVARIDGE_TOWN','ROUTE111%'),("by the hot springs",'LAVARIDGE_TOWN','LAVARIDGE_TOWN@4,7')],
-4:[('the Day Care is north-west','solaceon_town','pokemon_day_care'),('Then Fly to Oreburgh','oreburgh_city','mining_museum'),('go to the east gate','hearthome_city','route_209_gate_to_hearthome_city'),('her house is next to','hearthome_city','hearthome_city_northwest_house'),("it's one house from",'veilstone_city','veilstone_city_northeast_house'),
+4:[('staying on the ground under the Cycling Road','oreburgh_city','wayward_cave_b1f'),('the Day Care is north-west','solaceon_town','pokemon_day_care'),('Then Fly to Oreburgh','oreburgh_city','mining_museum'),('go to the east gate','hearthome_city','route_209_gate_to_hearthome_city'),('her house is next to','hearthome_city','hearthome_city_northwest_house'),("it's one house from",'veilstone_city','veilstone_city_northeast_house'),
  ('go south on Route 209, past the Lost Tower','solaceon_town','route_209@554,682'),('Cynthia is there after','eterna_city','eterna_city@311,523'),("take the sailor's boat",'canalave_city','canalave_city@45,750'),('the Harbor Inn is north','canalave_city','canalave_city_harbor_inn'),('north on Route 227','survival_area','route_227'),('climb to the top: the Mt. Coronet maps','celestic_town','mt_coronet_1f_north_room_1'),('Sandgem Town and leave west','sandgem_town','route_201*'),('cross the bridge. It stands','floaroma_town','valley_windworks_outside'),('cross the bridge','floaroma_town','valley_windworks_outside*'),("help the sailor's family",'canalave_city','canalave_city_sailor_eldritch_house')],
 5:[('the trade is there','join_avenue','route_4_5'),('leave south onto the sand of Route 4','join_avenue','route_4%'),('leave south onto Route 4: it has','join_avenue','route_4%'),('surf east to the cave','driftveil_city','mistralton_cave'),('to the Day Care on Route 3','nacrene_city','route_3_3'),('Nacrene City and go west','nacrene_city','pinwheel_forest*'),('Lenora is at the museum','nacrene_city','nacrene_city_2'),("he's in the house in the north",'driftveil_city','driftveil_city_6'),('leave by the north-west gate onto Route 5','nimbasa_city','route_5*'),
  ('then up to the shrine','undella_town','abundant_shrine'),("crater forest to Kyurem's cave",'lacunosa_town','giant_chasm_2+gc1,gc2'),('go north onto Route 7 to start it','mistralton_city','route_7'),('take the boat from Liberty Pier','','walk:cast'),('enter the sewers at Thumb Pier','','walk:cast,sew,lot'),('enter Twist Mountain','icirrus_city','twist_mountain_5'),('leave by the east gate','opelucid_city','route_11'),('use the marsh in town','icirrus_city','icirrus_city%')]}[g]
@@ -120,14 +120,14 @@ else:
             nx=[(d+(2 if j else 1),(sid,X,Y,H2)) for X,Y,H2,c_,j in core.steps(S,x,y,h,fly.AB,())]
             for a,b in ((x,y),(x+1,y),(x-1,y),(x,y+1),(x,y-1)):
                 w=wm.get((a,b))
-                if not w or w[0] in AVOID: continue
+                if not w or w[0] in AVOID or not G4.door(S,a,b,h): continue
                 try:
                     rr=G4.rawwarps(w[0]); r=rr[w[1]] if g==5 else next(q for q in rr if q[4]==w[1])
                     if r is None: continue
                     s2=G4.key(w[0]); S2=G4.space(w[0])
                 except Exception: continue
                 if s2 not in info: info[s2]=(S2,G4.warpmap(s2,G4.zones_of(S2,w[0]) if s2!=w[0] else {w[0]}),w[0])
-                for a2,b2,h2 in G4.land(S2,r[0],r[1]): nx.append((d+2,(s2,a2,b2,h2)))
+                for a2,b2,h2 in G4.land(S2,r[0],r[1],1): nx.append((d+2,(s2,a2,b2,h2)))
             for d2,k2 in nx:
                 if d2<D.get(k2,1e9): D[k2]=d2; P[k2]=k; n+=1; heapq.heappush(H_,(d2,n,*k2))
         return {a:(d,(lambda k=k:tr(k))) for a,(d,k) in out.items()}

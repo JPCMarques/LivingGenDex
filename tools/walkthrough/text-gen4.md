@@ -60,7 +60,7 @@ Roark isn't in his gym at first: find him at the bottom of the mine, then go bac
 4. **Before you leave Eterna:** get the **Explorer Kit** from the Underground Man, next to the Pokémon Center, and accept Cynthia's **Togepi Egg** (keep a party slot free). With Cut you can also reach the **Old Chateau** in Eterna Forest; at night the TV there hides **Rotom** (Lv. 20).
 @ r206 cor1
 5. **Route 206, Cycling Road.** Leave by Eterna's south gate and ride down. You need the Bicycle to enter.
-6. **Side trip: Wayward Cave.** From the south gate, walk back north *under* the bridge. The hidden entrance is directly below the road; the visible entrance on the east side leads to a different part of the cave.
+6. **Side trip: Wayward Cave.** From the south gate, cut the small trees on the east side and walk back north *under* the bridge. The hidden entrance is directly below the road, and you can't reach it from the road itself; the visible entrance on the east side leads to a different part of the cave.
 @ way1 way2
 7. **Route 207.** From the south gate, go east. Your assistant friend gives you the **Vs. Seeker** and a Pokétch app here.
 8. **Mt. Coronet.** Walk straight through the bottom floor. Cyrus speaks to you on the way.

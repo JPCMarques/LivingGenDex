@@ -20,11 +20,14 @@ class G45:
             if 'grid' not in w: o.append(None); continue
             q=next(it); o.append((q[1]+(q[3]-1)//2,q[2]+(q[4]-1)//2,str(w['zone'])[5:].lower(),w['warp']))
         return o
-    def land(s,S,x,y):
+    def door(s,S,x,y,h):
+        """can you use the door at x,y from height h? A door under a bridge only opens from the ground"""
+        a=S.alt.get((x,y)); return not a or len(a)<2 or abs(h-min(a))<1.5
+    def land(s,S,x,y,door=0):
         """walkable (x,y,h) on or next to a door/landing tile"""
         o=[]
         for a,b in ((x,y),(x,y+1),(x,y-1),(x+1,y),(x-1,y)):
-            if 0<=a<S.W and 0<=b<S.H and s.c.ok(S.g[b][a],AB): o+=[(a,b,h) for h in S.alt.get((a,b),{0})]
+            if 0<=a<S.W and 0<=b<S.H and s.c.ok(S.g[b][a],AB): o+=[(a,b,h) for h in S.alt.get((a,b),{0}) if not door or s.door(S,x,y,h)]
         return o
     def warpmap(s,sid,zones):
         if sid not in s.W:
@@ -55,14 +58,14 @@ class G45:
             for X,Y,H2,c,j in s.c.steps(S,x,y,h,AB,()): nx.append((d+(2 if j else 1),(sid,X,Y,H2)))
             for (a,b) in ((x,y),(x+1,y),(x-1,y),(x,y+1),(x,y-1)):
                 w=wm.get((a,b))
-                if not w: continue
+                if not w or not s.door(S,a,b,h): continue
                 try: 
                     rr=s.rawwarps(w[0]); r=rr[w[1]] if s.gen==5 else next(q for q in rr if q[4]==w[1])
                     if r is None: continue
                     s2=s.key(w[0]); S2=s.space(w[0])
                 except Exception: continue
                 if s2 not in info: info[s2]=(S2,s.warpmap(s2,s.zones_of(S2,w[0]) if s2!=w[0] else {w[0]}),w[0])
-                for a2,b2,h2 in s.land(S2,r[0],r[1]): nx.append((d+2,(s2,a2,b2,h2)))
+                for a2,b2,h2 in s.land(S2,r[0],r[1],1): nx.append((d+2,(s2,a2,b2,h2)))
                 # doors: also the tile below / around the arrival
             for d2,k2 in nx:
                 if d2<D.get(k2,1e9): D[k2]=d2; P[k2]=k; n+=1; heapq.heappush(H,(d2,n,*k2))

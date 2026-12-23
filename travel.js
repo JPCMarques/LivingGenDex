@@ -115,7 +115,7 @@ window.TRAVEL = {
       "Route 209": ["Fly to Solaceon Town and leave south", 33],
       "Egg from the man by Hearthome's east gate": ["Fly to Hearthome City and go to the east gate"],
       "Hallowed Tower, Route 209 (Odd Keystone + 32 Underground greetings)": ["Fly to Solaceon Town and go south on Route 209, past the Lost Tower"],
-      "Wayward Cave, hidden entrance under the Cycling Road": ["Fly to Eterna City, ride down the Cycling Road from the south gate, then walk back north under it to the hidden entrance", 91],
+      "Wayward Cave, hidden entrance under the Cycling Road": ["Fly to Oreburgh City, leave north onto Route 207 and cycle up the muddy slope. Go north on Route 206, staying on the ground under the Cycling Road, and cut the small trees on the east side. The entrance is right below the road: you can't reach it from the road itself", 181],
       "Bred from your Lucario + Ditto": ["Fly to Solaceon Town: the Day Care is north-west of the Pokémon Center"],
       "Riley's Riolu Egg (Iron Island), evolved once by friendship in daytime": ["Fly to Canalave City and take the sailor's boat from the harbor to Iron Island"],
       "Ruin Maniac Cave (Route 214)": ["Fly to Veilstone City, leave by the south gate and go down Route 214 to the cave on the west side", 82],
