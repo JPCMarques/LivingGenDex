@@ -1311,19 +1311,19 @@ Endeavor: Nacrene City | x 10 Green Shards
 Sleep Talk: Nacrene City | x 10 Green Shards
 Skill Swap: Nacrene City | x 10 Green Shards
 Snatch: Nacrene City | x 10 Green Shards
-Grass Pledge: Pokémon World Tournament: starters, Pansage, Pansear and Panpour lines that like you | r free
-Fire Pledge: Pokémon World Tournament: starters, Pansage, Pansear and Panpour lines that like you | r free
-Water Pledge: Pokémon World Tournament: starters, Pansage, Pansear and Panpour lines that like you | r free
-Frenzy Plant: Pokémon World Tournament: fully evolved starters that like you | r free
-Blast Burn: Pokémon World Tournament: fully evolved starters that like you | r free
-Hydro Cannon: Pokémon World Tournament: fully evolved starters that like you | r free
+Grass Pledge: Pokémon World Tournament, east tutor: starters, Pansage, Pansear and Panpour lines that like you | r free
+Fire Pledge: Pokémon World Tournament, east tutor: starters, Pansage, Pansear and Panpour lines that like you | r free
+Water Pledge: Pokémon World Tournament, east tutor: starters, Pansage, Pansear and Panpour lines that like you | r free
+Frenzy Plant: Pokémon World Tournament, west tutor: fully evolved starters that like you | r free
+Blast Burn: Pokémon World Tournament, west tutor: fully evolved starters that like you | r free
+Hydro Cannon: Pokémon World Tournament, west tutor: fully evolved starters that like you | r free
 Draco Meteor: Opelucid City, from Drayden: Dragon types | r free
 Relic Song: Castelia City, Café Sonata: Meloetta | r free
-Secret Sword: Moor of Icirrus: Keldeo | r free
+Secret Sword: Pledge Grove, north of Floccesy Town: Keldeo in your party | r free
 == 5 | Black, White: tutors | 11 | tutor
-Grass Pledge: Driftveil City, a house: starters | r free
-Fire Pledge: Driftveil City, a house: starters | r free
-Water Pledge: Driftveil City, a house: starters | r free
+Grass Pledge: Driftveil City, house right of the market: starters | r free
+Fire Pledge: Driftveil City, house right of the market: starters | r free
+Water Pledge: Driftveil City, house right of the market: starters | r free
 Frenzy Plant: Route 13, a house: fully evolved starters | r free
 Blast Burn: Route 13, a house: fully evolved starters | r free
 Hydro Cannon: Route 13, a house: fully evolved starters | r free

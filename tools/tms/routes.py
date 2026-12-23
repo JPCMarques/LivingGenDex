@@ -136,6 +136,11 @@ for it in fix.EV[GAME].split('|'):   # EV training places of the builder
     if door: goals[togoal(*door)].append(key); info[key]=(door[0],door[1],door[2],'evdoor'); continue
     gr=hasgrass(z); info[key]=(z,None,None,'water' if water else 'grass' if gr else 'inside')
     gyms[key]=(lambda s,z=z:zoneof(s)==z and tileat(s)=='w') if water else (lambda s,z=z:zoneof(s)==z and tileat(s) in 'gd') if gr else lambda s,z=z:zoneof(s)==z
+for it in fix.TUT.get(GAME,'').split('|'):   # move tutors
+    if not it: continue
+    pl,z=it.split('='); key='tut:'+pl; z,_,at=z.partition('@')
+    if at: x,y=map(int,at.split(',')); goals[togoal(z,x,y)].append(key); info[key]=(z,x,y,'tutor')
+    else: gyms[key]=lambda s,z=z:zoneof(s)==z; info[key]=(z,None,None,'tutor')
 for it in fix.BALL[GAME].split('|'):   # shops with Balls, for the catch calculator
     pl,z=it.split('='); key='ball:'+pl; z,_,at=z.partition('@')
     if at: x,y=map(int,at.split(',')); goals[togoal(z,x,y)].append(key); info[key]=(z,x,y,'ballshop')
@@ -147,6 +152,11 @@ for key,(d,src,path) in hit.items():
     if key in alt:
         e=path[-1]; info[key]=min(alt[key],key=lambda q:(q[0]!=e[3],abs(endxy(*q[:3])[0]-e[1])+abs(endxy(*q[:3])[1]-e[2])))
     z,x,y,kind=info[key]
+    if key[:4]=='tut:':
+        path=path[:-1] if x is None and len(path)>1 and path[-1][3]==z and path[-2][3]!=z else path
+        ms=panels(key,d,None,path,(*endxy(z,x,y),'The tutor') if x is not None else (None,None,fix.TUTEND.get(z,'Go in: the tutor is inside'))); RES[key]=[flyname(src),d,ms,'']
+        if '-v' in sys.argv: print('=',key,round(d),flyname(src),'|',' > '.join(m['t'] for m in ms))
+        continue
     if key[:5]=='ball:':
         d=max(d,1); inside='Go in: the Department Store' if 'Department' in key else 'Go in: '+('the mall' if 'Mall' in key else 'the Pokémon Center: the shop is inside' if re.search('center|league|victory',z,re.I) else 'the shop' if 'house' in z else 'the Poké Mart')
         path=path[:-1] if x is None and len(path)>1 and path[-1][3]==z and path[-2][3]!=z else path   # stop at the door

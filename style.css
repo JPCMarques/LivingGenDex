@@ -463,3 +463,7 @@ tr.is-done td.tleft span{color:var(--done-ink);font-weight:600}
 .pl-bt td{vertical-align:top}
 @media (max-width:700px){ .pl-bt,.pl-bt tbody{display:block} .pl-bt tr{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;border-bottom:1px solid var(--line);padding:4px 0} .pl-bt th,.pl-bt td{border:0} .pl-bt td:first-child{display:contents} .pl-bt td:first-child .pl-buy{grid-column:1/-1;grid-row:2;padding:0 4px} }
 .pl-bt td:nth-child(2){white-space:nowrap}
+.tut-way{display:block;margin-top:.2rem;font-size:.85em;color:var(--muted)}
+.tut-pay{border-left:3px solid var(--accent);padding:.1rem 0 .1rem .9rem;margin:1rem 0}
+.tut-pay h3{margin-top:0}
+.tut-src{font-size:.85em;color:var(--muted)}

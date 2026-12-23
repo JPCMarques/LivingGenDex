@@ -201,8 +201,82 @@
   }
   function slug(n) { return n.toLowerCase().replace(/[^a-z0-9]/g, ""); }
   // Drawn routes to a TM: the first place in its text, then the one after "also".
+  // Move tutors: a drawn route in Gens 3-5 (keys "<game index>_tut:<place>", see tools/tms/fix.py TUT), a page with a map in Gens 6-8.
+  var SER = "https://www.serebii.net/pokearth/alola/", BUL = "https://bulbapedia.bulbagarden.net/wiki/";
+  var TUTORAT = {
+    "Laverre City": ["Fly to Laverre City", BUL + "Laverre_City"],
+    "Snowbelle City": ["Fly to Snowbelle City", BUL + "Snowbelle_City"],
+    "Route 21": ["Fly to Snowbelle City and walk onto Route 21", BUL + "Kalos_Route_21"],
+    "Big Wave Beach": ["Glide to Big Wave Beach, west of Route 2. The tutor is in the blue and white tent", SER + "bigwavebeach.shtml"],
+    "Heahea Beach": ["Glide to Heahea City: the beach is on its west side. The tutor is in the blue and white tent", SER + "heaheabeach.shtml"],
+    "Ula'ula Beach": ["South of Route 12, or ride Mantine there from Heahea Beach. The tutor is in the blue and white tent", SER + "ula'ulabeach.shtml"],
+    "Battle Tree": ["West of Poni Gauntlet, after becoming Champion", BUL + "Battle_Tree"],
+    "Seafolk Village": ["Glide to Seafolk Village", BUL + "Seafolk_Village"],
+    "Hano Grand Resort": ["Glide to the Hano Grand Resort", BUL + "Hano_Grand_Resort"],
+    "Hau'oli City": ["Glide to Hau'oli City", BUL + "Hau%27oli_City"],
+    "Master Dojo, Isle of Armor": ["Take a Flying Taxi to the Master Dojo", BUL + "Master_Dojo"],
+    "Circhester": ["Take a Flying Taxi to Circhester", BUL + "Circhester"],
+    "Wyndon": ["Take a Flying Taxi to Wyndon", BUL + "Wyndon"],
+    "Hammerlocke": ["Take a Flying Taxi to Hammerlocke", BUL + "Hammerlocke"],
+    "Motostoke": ["Take a Flying Taxi to Motostoke", BUL + "Motostoke"],
+    "Zisu, training grounds in Jubilife Village": ["Return to Jubilife Village: the training grounds are inside it", BUL + "Jubilife_Village"]
+  };
+  function tutorWay(g, L, r) {
+    var p = r[5].split(":")[0].replace(/ \([^)]*\)/g, ""), n = L.n.split(":")[0], A = window.TMS[g], i = 0, w;
+    while (i < A.length && A[i].n !== n) i++;
+    w = TUTORAT[p.replace(", after becoming Champion", "")];
+    if (w) return '<span class="tut-way">' + w[0] + '. <a href="' + w[1] + '" target="_blank" rel="noopener" aria-label="Map of ' + p + '">map ↗</a></span>';
+    return window.Walkthrough.spotBtn(g, i + "_tut:" + p, r[1] + " tutor", p);
+  }
+  // What the tutors charge and the quickest way to get it, shown above each tutor list.
+  // Gens 3-5 numbers come from the decompilations (BP table, Underground weights, scripts); the rest from the sources listed.
+  var FREE = "Nothing to farm: every tutor here is free.";
+  var PAY = {
+    "Emerald: tutors": ["Battle Points", "Only the two tutors in Battle Frontier Lounge 7 charge (16, 24 or 48 BP a move). The others are free, once each.", [
+      "<strong>No trained team? Battle Factory.</strong> You borrow Pokémon, so any save can start right away. A round of 7 wins pays 3 BP in Single and 4 in Double, then a little more every other round. In Single, the 21st win in a row is the Factory Head, worth 10 extra: 20 BP for 21 battles.",
+      "<strong>Fewest battles: Battle Pike.</strong> Two rounds of 14 rooms, many without a fight, and the Pike Queen waits at the end of the second: 12 BP in all. Only the first time is this quick, as she's next due after 140 rooms.",
+      "<strong>Strong Lv. 50 team: Battle Palace or Battle Pyramid.</strong> 4 or 5 BP from the very first round, the best starting pay. Three rounds with the boss give 23 and 26 BP.",
+      "<strong>With 3 Silver Symbols, bet.</strong> The gambler in Lounge 3 doubles 5, 10 or 15 BP if you win the challenge he names. It changes every day. Bet 15 on a Battle Dome day: only 4 battles for 15 BP profit.",
+      "Keep your streak going: every facility pays more per round the longer it lasts, up to 15 BP."]],
+    "FireRed: tutors": ["Poké Doll", "Every tutor is free. Only Copycat in Saffron City wants an item, a Poké Doll.", [
+      "Buy one for 1,000 on the 4th floor of the Celadon Department Store. There's nothing to farm."]],
+    "Platinum: tutors": ["Shards", "Most moves cost 8 Shards in the colors shown. Dragon and starter moves are free.", [
+      "<strong>Dig in the Underground.</strong> With the National Dex about 7 in 100 treasures are Shards, the same chance for each color, and 1 in 100 is a Star Piece. Dig everything out of each wall and that is about 1 Shard every 3 walls. Before the National Dex it takes about twice as long, so wait if you can.",
+      "<strong>Keep every Star Piece.</strong> Mr. Fuego at the Fuego Ironworks (north of Floaroma Town, needs Surf) gives you one Shard of each color for each, up to 10 at a time.",
+      "<strong>Once a day:</strong> the man in Area 6 of the Great Marsh gives you a random Shard.",
+      "<strong>Need one color?</strong> Traders in the Underground sometimes sell Shards for a Sphere of size 20 to 25: Red, Blue and Green want their own color, Yellow wants a Prism Sphere. Bury small Spheres to make them grow.",
+      "<strong>On your way:</strong> Mt. Coronet hides several of each color, so use the Dowsing Machine there."]],
+    "Black 2, White 2: tutors": ["Shards", "Each town wants one color: Driftveil Red, Lentimas Blue, Humilau Yellow, Nacrene Green. The special moves are free.", [
+      "<strong>Red Shards: start with 10 free ones</strong> from the gentleman in the Nimbasa City Pokémon Center.",
+      "<strong>Dust clouds in Relic Passage or Reversal Mountain.</strong> In these two places the only items in them are Shards, in 6 of 10 clouds. Walk or cycle back and forth: a cloud has a 1 in 10 chance to appear every 20 steps, so expect a Shard about every 330 steps. Relic Passage starts right by the Pokémon World Tournament.",
+      "<strong>Lose at the Pokémon World Tournament.</strong> You get one random Shard each time you lose, so enter with a weak Pokémon and lose the first battle. Dull, but you never leave empty-handed.",
+      "<strong>Every day, for money:</strong> Antique Shops in Join Avenue. Buy the Chunks (500 to 2,000 each): Shards are among the things inside.",
+      "You can't pick the color with any of these. If you're short of one, keep the others for the next town."]],
+    "Ultra Sun, Ultra Moon: tutors": ["BP", "Beach tutors and the Battle Tree charge 4 to 16 BP a move. The rest are free. Beach Points and Battle Points are the same currency.", [
+      "<strong>Mantine Surf, one long good run.</strong> You can start after Melemele Island. BP rise sharply above about 80,000 points, so one run of 100,000 beats two of 50,000. 145,000 points pay 50 BP, the most you can get.",
+      "<strong>Practice at Ula'ula, then farm at Heahea Beach.</strong> The Ula'ula course is the easiest to score high on. Once you reach about 180,000 there, the Akala course gives the same BP and ends sooner.",
+      "<strong>To score high:</strong> ride straight up and down the waves for speed, and don't repeat a trick right away, as it loses about a third of its value.",
+      "<strong>Prefer battles?</strong> The Battle Tree's normal course pays 48 BP for its 20 battles, 20 of them for the last. The Super course pays 7 a battle after the 50th."]],
+    "Sword, Shield: tutors": ["Armorite Ore", "Only the Master Dojo tutor charges: 5 Armorite Ore a move. The rest are free.", [
+      "<strong>Max Raid Battles on the Isle of Armor.</strong> A win often gives 1 to 3 Ore. No raid lit up? Throw a Wishing Piece into any den on the island.",
+      "<strong>Digging Ma</strong> turns up in a random spot on the island. Pay 1 Ore, and stop while you're ahead: if her shovel breaks you get nothing.",
+      "<strong>Pick up the sparkles</strong> in the Soothing Wetlands, Brawlers' Cave, Courageous Cavern and Potbottom Desert.",
+      "Don't give Ore to Digging Pa until you have your moves: he takes 7 at a time and pays in Watts."]],
+    "Legends: Arceus: tutor": ["Money", "Zisu charges money, up to 4,000 a move.", [
+      'See the <a href="#gen8/money">Money tab</a> for the quickest ways to earn it.']]
+  };
+  var PAYSRC = {
+    "Black 2, White 2: tutors": [["Phenomenon", BUL + "Phenomenon"], ["Join Avenue", BUL + "Join_Avenue"], ["PWT", BUL + "Pok%C3%A9mon_World_Tournament"]],
+    "Ultra Sun, Ultra Moon: tutors": [["PokéBase", "https://pokemondb.net/pokebase/338063/any-tips-for-mantine-surfing"], ["Smogon", "https://www.smogon.com/forums/goto/post?id=7609766"], ["Battle Tree", BUL + "Battle_Tree"]],
+    "Sword, Shield: tutors": [["Game8", "https://game8.co/games/pokemon-sword-shield/archives/290731"], ["Serebii", "https://www.serebii.net/swordshield/diggingpadiggingma.shtml"], ["Armorite Ore", BUL + "Armorite_Ore"]]
+  };
+  function payHtml(n) {
+    var p = PAY[n]; if (!p) return "<p>" + FREE + "</p>";
+    return '<section class="tut-pay"><h3>How to get ' + (p[0] === "Poké Doll" ? "the " : "") + p[0] + "</h3><p>" + p[1] + "</p>" + (p[2].length > 1 ? "<ol><li>" + p[2].join("</li><li>") + "</li></ol>" : "<p>" + p[2][0] + "</p>") +
+      (PAYSRC[n] ? '<p class="tut-src">Sources: ' + PAYSRC[n].map(function (x) { return '<a href="' + x[1] + '" target="_blank" rel="noopener">' + x[0] + "</a>"; }).join(", ") + "</p>" : "") + "</section>";
+  }
   function ways(g, li, L, r) {
-    if (L.use === "tutor") return "";
+    if (L.use === "tutor") return tutorWay(g, L, r);
     return r[5].split("; also ").slice(0, 2).map(function (p, k) { return window.Walkthrough.spotBtn(g, li + "_" + r[0] + "_" + k, r[0] + " " + r[1], p.charAt(0).toUpperCase() + p.slice(1), k ? "Route to the other one" : ""); }).join("");
   }
   function tmTable(L, type, show, g, li) {
@@ -237,7 +311,7 @@
     });
     if (has.once) key.push(ONCE + " only one in the game");
     if (L.rows.some(function (r) { return r[6][0] === "r"; })) key.push(AGAIN + " free, and you can get it again");
-    root.querySelector("[data-tms]").innerHTML = '<p class="tm-key">' + key.map(function (k) { return "<span>" + k + "</span>"; }).join("") + "</p><p>" + NOTE[L.use] + "</p>" + tmTable(L, v("type"), v("show"), g, +v("game") || 0);
+    root.querySelector("[data-tms]").innerHTML = '<p class="tm-key">' + key.map(function (k) { return "<span>" + k + "</span>"; }).join("") + "</p><p>" + NOTE[L.use] + "</p>" + (L.use === "tutor" ? payHtml(L.n) : "") + tmTable(L, v("type"), v("show"), g, +v("game") || 0);
   }
 
   function sec(title, a) { return a.length ? "<h3>" + title + "</h3><ul>" + a.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" : ""; }

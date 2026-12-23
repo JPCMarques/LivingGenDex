@@ -10,3 +10,5 @@
 - `gba.py`: Gen 3 maps (dives, currents, ice, spin tiles, holes, mansion switches). `ds.py`: Gens 4 and 5.
 - `fix.py`: places the scripts can't tell (goals, titles, closed doors, notes) and the EV spots.
 - `-v` lists anything without a route. Expected: FireRed TM10 (Pickup only) and 18 TMs of Black and White, whose maps aren't in the Black 2 decompilation in the same shape.
+
+Other keys: `ev:<place>` (EV spots), `ball:<place>` (Ball shops, `BALL` in fix.py) and `tut:<place>` (move tutors, `TUT` in fix.py; `TUTEND` is the last pin's text when the tutor has no exact tile). Black/White's Driftveil route stops at the market: the house isn't known by tile, only as the one to its right.
