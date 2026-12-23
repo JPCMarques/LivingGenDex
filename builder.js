@@ -507,8 +507,10 @@
     showOne();
   }
 
+  function curGen() { return gen; } function curData() { return D; } function curRows() { return rows; }
   // ---------- team from the ticked slots ----------
-  function ticked() {
+  function ticked(gen_, D_, rows_) {   // also for the HM helpers in the Moves tab, which bring their own data
+    var gen = gen_ || curGen(), D = D_ || curData(), rows = rows_ || curRows();
     var p; try { p = JSON.parse(localStorage.getItem("livingdex:gen" + gen)) || {}; } catch (e) { p = {}; }
     var seen = {}, out = [], by = {}, bySlug = {};
     D.mon.forEach(function (m, i) { bySlug[m[11]] = i; if (!(m[1] in by)) by[m[1]] = i; });
@@ -693,6 +695,12 @@
     document.addEventListener("click", function (e) { var h = $("#bd-hits"); if (h && !e.target.closest(".bd-name")) h.hidden = true; });
   }
   window.Builder = {
+    ticked: ticked,
+    data: function (g, cb) {   // one generation's data, loaded once
+      function get() { return window.BUILD && window.BUILD[g]; }
+      if (get()) return cb(get());
+      var s = document.createElement("script"); s.src = "builder-gen" + g + ".js" + VER; s.onload = function () { cb(get()); }; s.onerror = function () { s.remove(); cb(null); }; document.head.appendChild(s);
+    },
     render: function (el, g, r) {
       rows = r;
       if (!root) { root = el; wire(); }

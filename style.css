@@ -445,3 +445,12 @@ tr.is-done td.tleft span{color:var(--done-ink);font-weight:600}
 }
 .walk .tablewrap td:last-child{min-width:9.5rem}
 .wm-sum{margin:6px 0 0;font-size:.88rem;color:var(--muted)}
+/* HM helpers (Moves tab) */
+.hm fieldset{border:0;padding:0;margin:0 0 10px} .hm legend{font-weight:600;padding:0;margin-bottom:6px}
+.hm-opts{display:flex;flex-wrap:wrap;gap:6px 20px}
+.hm-moves{display:flex;flex-wrap:wrap;gap:6px}
+.hm-moves a{padding:5px 11px;border-radius:999px;background:var(--accent-soft);font-weight:600}
+.hm-alt summary{cursor:pointer;padding:6px 0}
+.hm-alt div{display:flex;flex-wrap:wrap;gap:6px;max-height:17rem;overflow:auto}
+.hm-alt button{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:.9rem;padding:3px 10px 3px 4px;min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.hm-alt img{image-rendering:pixelated}

@@ -38,6 +38,8 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - `moves.js`: the Moves tab (every gen), top to bottom: recommended catcher setups (`C`; levels, places and learnsets checked against PokeAPI), TM lists with
   game / type / how filters (`tmHtml()`, `tmDraw()`), and Move Reminder and Move Deleter places, prices, Heart Scales and how to farm them (`M`, `farm`). `Moves.html(gen)`, then `Moves.wire()`.
   Black 2's Reminder and Deleter are at the PWT, not Mistralton (that's Black and White).
+- `hm.js`: "HM helpers" in the Moves tab (Gens 3–6): the fewest Pokémon that carry the HMs you need, four each (`solve()`; checked against brute force). Works from `Builder.data()` and `Builder.ticked()`; cost = badges needed + evolving (`effort()`).
+  Options (collected only, evolving, starters, legendaries, HMs left out per game) in `localStorage["livingdex:hm"]`. Link: `#gen{N}/moves/hm`.
 - `tms.js`: **generated** `window.TMS[gen] = [{n: game, use, rows: [TM, move, type, P/S/T, power, place, how]}]`, sorted by type, then power. Places and prices live in
   `tools/tms/places.txt`; `tools/tms/make.py` adds type and power as they were in that game (PokeAPI CSVs). Icons: money = can be bought, gold 1 = only one in the game, blue arrow = can be had again.
   Gens 3–5 places were checked against the decompilations (Diamond, Pearl, Black and White lists come from Pokémon Database), Gens 6–9 come from the sources on the page.

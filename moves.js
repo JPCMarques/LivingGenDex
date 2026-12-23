@@ -244,8 +244,8 @@
   window.Moves = {
     html: function (g) {
       var m = M[g]; if (!m) return "";
-      return '<p class="mv-nav"><button type="button" data-go="mv-catch">Catcher</button><button type="button" data-go="mv-tms">TMs and tutors</button><button type="button" data-go="mv-rem">Move Reminder</button>' + (m.farm ? '<button type="button" data-go="mv-farm">Farm its items</button>' : "") + '<button type="button" data-go="mv-egg">Egg Moves</button></p>' +
-        '<h2 id="mv-catch">Recommended catcher</h2>' + catcher(g) + tmHtml(g).replace("<h2>", '<h2 id="mv-tms">') + '<h2 id="mv-rem">Move Reminder and Move Deleter</h2>' + "<p>" + m.quick + "</p>" +
+      return '<p class="mv-nav"><button type="button" data-go="mv-catch">Catcher</button><button type="button" data-go="mv-tms">TMs and tutors</button><button type="button" data-go="mv-hm">HM helpers</button><button type="button" data-go="mv-rem">Move Reminder</button>' + (m.farm ? '<button type="button" data-go="mv-farm">Farm its items</button>' : "") + '<button type="button" data-go="mv-egg">Egg Moves</button></p>' +
+        '<h2 id="mv-catch">Recommended catcher</h2>' + catcher(g) + tmHtml(g).replace("<h2>", '<h2 id="mv-tms">') + window.HM.html(g) + '<h2 id="mv-rem">Move Reminder and Move Deleter</h2>' + "<p>" + m.quick + "</p>" +
         (g === "9" ? "" : "<p>The <strong>Reminder</strong> brings back a move your Pokémon forgot or skipped. The <strong>Deleter</strong> removes a move for good, HM moves included, and is always free.</p>") +
         '<div class="tablewrap"><table class="stack"><tr><th>Game</th><th>Move Reminder</th><th>Costs</th><th>Move Deleter</th></tr>' +
         m.rows.map(function (r) {
@@ -259,7 +259,7 @@
     how: how,
     // #gen3/moves/0_thunderbolt: list index and move; or reminder, egg, tms, catcher.
     jump: function (root, g, key) {
-      var id = { reminder: "mv-rem", egg: "mv-egg", tms: "mv-tms", catcher: "mv-catch" }[key], m = /^(\d+)_(\w+)$/.exec(key), el = id && document.getElementById(id);
+      var id = { reminder: "mv-rem", egg: "mv-egg", tms: "mv-tms", catcher: "mv-catch", hm: "mv-hm" }[key], m = /^(\d+)_(\w+)$/.exec(key), el = id && document.getElementById(id);
       if (m) {
         root.querySelectorAll("[data-tm]").forEach(function (e) { e.value = e.dataset.tm === "game" ? m[1] : ""; });
         tmDraw(root, g);
@@ -271,7 +271,8 @@
       else el.scrollIntoView();
     },
     // Called after html() is on the page.
-    wire: function (root, g) {
+    wire: function (root, g, rows) {
+      window.HM.wire(root, g, rows);
       root.querySelectorAll("[data-tm]").forEach(function (e) { e.addEventListener("change", function () { tmDraw(root, g); }); });
       root.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () { document.getElementById(b.dataset.go).scrollIntoView(); }); });
       tmDraw(root, g);

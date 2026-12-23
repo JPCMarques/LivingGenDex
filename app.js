@@ -321,11 +321,11 @@
   // ---------- Money and Moves tabs (text in money.js and moves.js) ----------
   function renderExtra(v) {
     var root = $(v);
-    if (root.dataset.gen === state.gen) return;
+    if (root.dataset.gen === state.gen) { if (v === "moves") HM.refresh(); return; }
     root.dataset.gen = state.gen;
     root.innerHTML = (v === "money" ? Money : Moves).html(state.gen);
     linkNames(root, DEX[state.gen]);
-    if (v === "moves") Moves.wire(root, state.gen);
+    if (v === "moves") Moves.wire(root, state.gen, DEX[state.gen].rows.map(function (r) { return [r, rowId(r)]; }));
   }
 
   // ---------- walkthrough (walkthrough.js draws it; the text and maps load on first visit) ----------
