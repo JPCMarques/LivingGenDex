@@ -60,6 +60,8 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - `battle.js`: the "My team" overlay (bottom right, every page and generation) and the picks against each trainer Pokémon: in the trainer pop-up (`popup()`, called by `openTeam()`), in the boss tables (`tables()`, `[data-boss]` = the trainer's
   marker text) and through the overlay's search (any trainer in Gens 3–5, any "Pokémon level" list in every gen). `damage()` was checked against @smogon/calc; `plan()` ranks by turns needed + HP lost. Also adds "Strong against" (types its attacks hit for double) and its moves.
   `battle()` plays a whole battle turn by turn (beam search): HP carries over, switches and items give a free hit, only items the shops sell by then (`SHOPS`, by the trainer's badge count) are used; under 5% HP counts as fainted.
+  PP count in every plan (`pp`/`mk` in the state; moves' own PP, no PP Ups, Pressure takes 2) and carry over between League fights, since shops sell nothing that restores them.
+  Items setting (`mode()`, Gens 3–5, "Healing items" in the overlay): 0 allowed, 1 none in battles, 2 none in the League either. In mode 2 `league()` plays all five fights in a row (`journey()`: HP, fainted and PP carry over; in Gen 5 it also finds the best order), used by the boss tables (`bare()`) and by the pop-ups of League members in every Gens 3–5 game; `retry()` is the quick version for `advise()`.
   `fight()` is what's shown: `battle()` once per team member as the one sent out first, best result wins (the party's order is never assumed); `starts()` says who to put first. `advise()` uses plain `battle()` for speed.
   Opponents follow each generation's trainer AI: `sendOut()` (who comes after a KO) and `switches()` (chance of switching mid-battle), ported from pokeemerald `battle_ai_switch_items.c`, pokeplatinum `trainer_ai.c` + `battle_lib.c` and
   github.com/fuddlesworth/pokebw2 `src/battle/client/client.c`, bugs included, and checked against a line-by-line port on ~3,000 random match-ups. Random switches happen on the turn their chances add up to 50%, lower ones show as "may switch to". Gens 6–9: Gen 5's rule for KOs only (a guess).
@@ -75,7 +77,7 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - `livingdex:sprites` caches form sprite URLs.
 - `livingdex:walkmap` = `{i, h, t}`: which map markers show (items, hidden items, trainers).
 - `livingdex:builder`: the Builder tab's choices (Pokémon per gen, level, nature, goal, sources).
-- `livingdex:team` = `{gen: {g: game index, m: [{i: slug, l: level, a: ability index, v: [move names], auto}]}}`: the team overlay. `livingdex:index` = "0" when the index is hidden on wide screens.
+- `livingdex:team` = `{gen: {g: game index, m: [{i: slug, l: level, a: ability index, v: [move names], auto}], it: items setting 0/1/2}}`: the team overlay. `livingdex:index` = "0" when the index is hidden on wide screens.
 - `livingdex:honeyid`: Trainer ID typed into the Munchlax tree finder (`honey()` in walkthrough.js).
 - `livingdex:scroll` = `{last: "gen/view", pos: {"gen/view": {y, a, o}}}`: scroll spot per gen and view, restored on
   reload. `a` anchors to the tracker row (`r:rowId`) or guide block (`g:index`) at the top of the screen, `o` its

@@ -551,3 +551,5 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 .bt-in b{color:var(--ink)}
 .bt-in:first-child{margin-top:0}
 .bt-lead{margin:3px 0 4px;font-size:.88rem;color:var(--ink)}
+.mt-it{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.85rem;color:var(--muted);margin:6px 0 8px}
+.mt-it select{flex:0 1 auto;min-width:0}
