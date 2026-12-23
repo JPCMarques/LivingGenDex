@@ -695,6 +695,8 @@
     document.addEventListener("click", function (e) { var h = $("#bd-hits"); if (h && !e.target.closest(".bd-name")) h.hidden = true; });
   }
   window.Builder = {
+    learn: learn, stats: stats, natures: Object.keys(NAT),   // used by battle.js
+    abil: function (g, mv, a, own) { var was = gen; gen = String(g); try { return abil(mv, a, own); } finally { gen = was; } },
     ticked: ticked,
     data: function (g, cb) {   // one generation's data, loaded once
       function get() { return window.BUILD && window.BUILD[g]; }

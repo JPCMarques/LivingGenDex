@@ -94,7 +94,7 @@ def boss(k):
     for p,(df,sd) in zip(d['party'],stats(G,k,d)):
         n=species(p['species']); r+=f"<tr><td>{n}</td><td>{p['level']}</td><td>{df}</td><td>{sd}</td><td>{mon(G,p)[3]}</td><td>{'/'.join(TY[n])}</td><td>{weak(n)}</td></tr>"
     t='<tr><th>Pokémon</th><th>Lv.</th><th>Def</th><th>Sp. Def</th><th>EVs given</th><th>Type</th><th>Weak to</th></tr>'+r
-    out=f'<div class="tablewrap"><table>{t}</table></div>'
+    out=f'<div class="tablewrap" data-boss="{H.escape(str(Game().label(d)))}"><table>{t}</table></div>'   # battle.js adds your best Pokémon to it
     c=k+('_2' if k.startswith('leader') else '_3')
     if G==5 and k!='elite':
         e=json.load(open(B+f'res/trainers/data/{c}.json'))

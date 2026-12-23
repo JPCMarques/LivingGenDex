@@ -57,6 +57,11 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - Test after ANY edit to `openRoute()` that every Show route button in the tracker, Moves and Builder still opens a map.
 - Builder: "Pick from" (`opt.pool`: ticked / obtainable / tracker), "Good for" and the starter show only for teams; `goal()` and `starts()` ignore them for one Pokémon, which always gets a story set.
 - Builder blacklist: the red "no" button on a team card adds the Pokémon's slug to `opt.ban[gen]`; `lineOf()` also blocks what it evolves from and into, not its sister evolutions. Only the suggested teams use it.
+- `battle.js`: the "My team" overlay (bottom right, every page and generation) and the picks against each trainer Pokémon: in the trainer pop-up (`popup()`, called by `openTeam()`), in the boss tables (`tables()`, `[data-boss]` = the trainer's
+  marker text) and through the overlay's search (any trainer in Gens 3–5, any "Pokémon level" list in every gen). `damage()` was checked against @smogon/calc; `plan()` ranks by turns needed + HP lost. Also adds "Strong against" (types its attacks hit for double) and its moves.
+  While a modal dialog is open the overlay lives inside it (`home()`), otherwise it couldn't be clicked. Uses `Builder.data/learn/stats/abil`.
+- `trainers-gen{3,4,5}.js`: **generated** by `tools/battle/make.py` (format in its docstring): every trainer of Emerald, Ruby/Sapphire, FireRed, Platinum and Black 2/White 2 with IVs, Nature, Ability slot and moves. Raise `VER` in battle.js when it changes. No data for Diamond/Pearl, Black/White and Gens 6–9.
+- `sidebar.js`: the collapsible index (left column from 1100px, drawer with an "Index" button below that), built from h2/h3 or, in the Tracker, from the boxes. Only on pages longer than three screens.
 - Sprites load from PokeAPI at runtime (nothing stored in the repo).
 
 ## Saved state (browser only)
@@ -64,6 +69,7 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - `livingdex:sprites` caches form sprite URLs.
 - `livingdex:walkmap` = `{i, h, t}`: which map markers show (items, hidden items, trainers).
 - `livingdex:builder`: the Builder tab's choices (Pokémon per gen, level, nature, goal, sources).
+- `livingdex:team` = `{gen: {g: game index, m: [{i: slug, l: level, a: ability index, v: [move names], auto}]}}`: the team overlay. `livingdex:index` = "0" when the index is hidden on wide screens.
 - `livingdex:honeyid`: Trainer ID typed into the Munchlax tree finder (`honey()` in walkthrough.js).
 - `livingdex:scroll` = `{last: "gen/view", pos: {"gen/view": {y, a, o}}}`: scroll spot per gen and view, restored on
   reload. `a` anchors to the tracker row (`r:rowId`) or guide block (`g:index`) at the top of the screen, `o` its
