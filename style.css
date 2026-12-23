@@ -550,3 +550,4 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 .bt-in{margin:5px 0 0;font-size:.82rem;color:var(--muted)}
 .bt-in b{color:var(--ink)}
 .bt-in:first-child{margin-top:0}
+.bt-lead{margin:3px 0 4px;font-size:.88rem;color:var(--ink)}
