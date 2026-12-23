@@ -13,12 +13,14 @@ def species(s):
     n=title(s.replace('SPECIES_','')); return {'Mr Mime':'Mr. Mime','Mime Jr':'Mime Jr.','Porygon Z':'Porygon-Z','Porygon2':'Porygon2','Farfetchd':"Farfetch'd",'Nidoran F':'Nidoran♀','Nidoran M':'Nidoran♂','Ho Oh':'Ho-Oh'}.get(n,n)
 class Space:
     def __init__(s,W,H): s.W=W; s.H=H; s.g=[[' ']*W for _ in range(H)]; s.zone=[[None]*W for _ in range(H)]; s.wall={}; s.alt={}; s.lift=(); s.layer={}; s.slip={}; s.hole=set(); s.big=0
+class Team(str):   # a trainer's marker text that also carries the party, for mon()
+    def __new__(c,t,p): o=str.__new__(c,t); o.mons=p; return o
 class Game:
     def label(s,d):   # "Class Name (double battle): Species Lv, ..." (walkthrough.js splits this for the team pop-up)
         c=d['class'].replace('TRAINER_CLASS_',''); n=d['name'].strip()
         cl=words(title(re.sub(r'(_SNOW)?(_(M|F|MALE|FEMALE))?(_\d+)?$','',c))).replace('Belle And Pa','Belle & Pa').replace('Pkmn','PKMN')
         k='double' if d.get('double_battle') else str(d.get('battle_style','')).replace('BTL_STYLE_','').lower()
-        return cl+(' '+n if n and n not in cl else '')+(f' ({k} battle)' if k in('double','triple','rotation') else '')+': '+s.party(d)
+        return Team(cl+(' '+n if n and n not in cl else '')+(f' ({k} battle)' if k in('double','triple','rotation') else '')+': '+s.party(d),d['party'])
     def party(s,t): return ', '.join(f"{species(p['species'])} {p['level']}" for p in t['party'])
 class Plat(Game):
     key='plat'

@@ -18,7 +18,7 @@ Emolga:Electric/Flying;Krokorok Krookodile:Ground/Dark;Excadrill:Ground/Steel;Sw
 Liepard:Dark;Scrafty:Dark/Fighting;Bisharp:Dark/Steel;Hydreigon:Dark/Dragon;Archeops:Rock/Flying;Aggron:Steel/Rock;Lapras:Water/Ice'''.replace('\n',';').split(';'):
     a,t=l.split(':')
     for n in ([x for y in a.split(',') for x in ([y] if y=='Mr. Mime' else y.split())]): TY[n]=t.split('/')
-LEV={'Haunter','Mismagius','Duskull','Koffing','Flygon'}
+LEV={'Bronzong','Haunter','Mismagius','Duskull','Koffing','Flygon'}
 def weak(n):
     out=[]
     for a in T:
@@ -28,7 +28,35 @@ def weak(n):
         if a=='Ground' and n in LEV: m=0
         if m>1: out.append((-m,a+(' (4x)' if m==4 else '')))
     r=', '.join(x for _,x in sorted(out,key=lambda t:t[0])) or 'No weaknesses'
-    return r+(' (one or neither, by Ability)' if n=='Bronzong' else '')
+    return r
+# Abilities that change what a Pokémon is weak to: {ability: (types, factor)}
+AB={'LEVITATE':('Ground',0),'FLASH_FIRE':('Fire',0),'WATER_ABSORB':('Water',0),'DRY_SKIN':('Water',0),'VOLT_ABSORB':('Electric',0),'MOTOR_DRIVE':('Electric',0),'THICK_FAT':('Fire Ice',.5),'HEATPROOF':('Fire',.5)}
+AB5={**AB,'LIGHTNING_ROD':('Electric',0),'STORM_DRAIN':('Water',0),'SAP_SIPPER':('Grass',0)}   # the first two only redirect in Gen 4
+FORM={('WORMADAM',1):('sandy','10004'),('WORMADAM',2):('trash','10005'),('BURMY',1):('','412-sandy'),('BURMY',2):('','412-trash'),('SHELLOS',1):('','422-east'),('GASTRODON',1):('','423-east'),('BASCULIN',1):('','10016')}
+NUM={}
+def mon(gen,p):
+    R=P if gen==4 else B; n=p['species'][8:]; f=p.get('form',0)
+    if gen not in NUM:
+        sp=[l.strip() for l in open(R+'generated/species.txt')]; sp=sp[sp.index('SPECIES_BULBASAUR'):]; NUM[gen]={l[8:]:i+1 for i,l in enumerate(sp)}; assert NUM[gen]['ARCEUS']==493
+    sub,spr=FORM[n,f] if f else ('',str(NUM[gen][n]))
+    d=json.load(open(R+f"res/pokemon/{n.lower()}/"+(f'forms/{sub}/' if sub else '')+'data.json'))
+    ty=list(dict.fromkeys(t[5:].capitalize() for t in d['types'])); ab=[a[8:] for a in d['abilities'] if a not in('ABILITY_NONE',None)]
+    # Platinum: a trainer's Pokémon always has an even personality value, so its first Ability. Black 2: set per Pokémon, 0 = not set.
+    k=1 if gen==4 else p.get('ability',0)
+    if k==3: ab=[d['hidden_ability'][8:]]
+    elif k: ab=[ab[k-1] if k<=len(ab) else ab[0]]
+    def of(a):
+        r={}
+        for t in T:
+            m=1
+            for q in ty:
+                x,h,z=[c.split() for c in CH[t]]; m*=2 if q in x else .5 if q in h else 0 if q in z else 1
+            e=(AB if gen==4 else AB5).get(a)
+            if e and t in e[0].split(): m*=e[1]
+            if m>1: r[t]=int(m)
+        return r
+    W=[of(a) for a in ab]; base=W[0]; assert all(w==base for w in W),(p,ab,W)   # an unset Ability would need a note in the pop-up
+    return [spr,'/'.join(ty),','.join(t+('4' if base[t]==4 else '') for t in sorted(base,key=lambda t:-base[t]))]
 def inl(s):
     s=H.escape(s,quote=False)
     s=re.sub(r'\[([^\]]+)\]\(([^)]+)\)',lambda m:f'<a href="{url(m.group(2))}" target="_blank" rel="noopener">{m.group(1)}</a>',s)
@@ -199,10 +227,15 @@ def make(gen):
     intro=f'<h2>{name} walkthrough</h2><p>The whole story in order: one section per badge, then the League and the postgame. Every map is drawn from the game’s own tile data, so one square is one step and north is up'+(' (four steps on the Honey Tree overview)' if gen==4 else '')+'. The red line is a route you can really walk.</p><p>Tap a map to zoom in, tap a blue dot to see that trainer’s team, and tap any other dot to see what it is. Green boxes list what your living dex needs from that part of the game; tap a sprite to mark it collected.</p><div data-switches></div><h3>Contents</h3><ol class="toc">'+''.join(f'<li><a href="#w{gen}-{i}" data-to="w{gen}-{i}">{inl(t)}</a></li>' for i,t in (("honey" if t.startswith("Honey") else i,t) for i,t in enumerate(toc)))+'</ol>'
     src_='<h3>Sources</h3><p class="muted small">Maps, items, trainers, levels and encounter rates come from the community decompilation projects '+('<a href="https://github.com/pret/pokeplatinum" target="_blank" rel="noopener">pret/pokeplatinum</a>' if gen==4 else '<a href="https://github.com/fuddlesworth/pokebw2" target="_blank" rel="noopener">pokebw2</a>')+'. Story order was checked against Bulbapedia’s walkthrough.</p>'
     d={'html':intro+''.join(o)+src_,'maps':{k:v for k,v in maps.items() if k in used}}
-    names={re.sub(r' \d+$','',q) for v in d['maps'].values() for m in v['m'] if m[0]=='t' for q in m[3].partition(': ')[2].split(', ')}
-    sp=[l.strip() for l in open((P if gen==4 else B)+'generated/species.txt')]; sp=sp[sp.index('SPECIES_BULBASAUR'):][:493 if gen==4 else 649]
-    num={species(l):i+1 for i,l in enumerate(sp)}; assert num['Pikachu']==25 and num['Arceus']==493
-    d['dex']={n:num[n] for n in sorted(names)}   # for the sprites in the team pop-up
+    ids={}; mons=[]   # what the team pop-up shows: [sprite, types, weaknesses ("Water4" is 4x)]
+    for v in d['maps'].values():
+        for m in v['m']:
+            if m[0]!='t': continue
+            m[4:]=[[]]
+            for p in m[3].mons:
+                t=mon(gen,p); m[4].append(ids.setdefault(json.dumps(t),len(ids)))
+                if len(ids)>len(mons): mons.append(t)
+    d['mon']=mons
     js='window.WALK=window.WALK||{};window.WALK[%d]='%gen+json.dumps(d,ensure_ascii=False,separators=(',',':'))+';\n'
     open(ROOT+f'/walkthrough-gen{gen}.js','w').write(js); print(gen,len(js.encode()))
     return C
