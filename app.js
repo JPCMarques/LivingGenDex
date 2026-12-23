@@ -174,7 +174,7 @@
     location.hash = "gen" + gen + (view === "guide" ? "" : "/" + view);
   }
   function fromHash() {
-    var m = /gen(\d+)(?:\/(tracker|walkthrough|money|moves)(?:\/(\w+))?)?/.exec(location.hash);
+    var m = /gen(\d+)(?:\/(tracker|walkthrough|money|moves|builder)(?:\/(\w+))?)?/.exec(location.hash);
     var g = m && DEX[m[1]] ? m[1] : (state.gen || GENS[0]);
     var v = m && m[2] || "guide";
     if (v === "walkthrough" && !Walkthrough.has(g)) v = "guide";
@@ -191,7 +191,7 @@
     $("tab-walkthrough").setAttribute("aria-selected", v === "walkthrough");
     $("tab-walkthrough").hidden = !Walkthrough.has(g);
     $("view-walkthrough").hidden = v !== "walkthrough";
-    ["money", "moves"].forEach(function (t) {
+    ["money", "moves", "builder"].forEach(function (t) {
       $("tab-" + t).setAttribute("aria-selected", v === t);
       $("view-" + t).hidden = v !== t;
     });
@@ -202,6 +202,7 @@
     renderTracker();
     if (v === "walkthrough") renderWalk();
     if (v === "money" || v === "moves") renderExtra(v);
+    if (v === "builder") Builder.render($("builder"), g, DEX[g].rows.map(function (r) { return [r, rowId(r)]; }));
     if (genChanged || viewChanged || !booted) {
       if (!restoreScroll(g + "/" + v)) {
         // first visit: start at the top of this view, below the boxes, if already scrolled past them
@@ -210,6 +211,7 @@
       }
     }
     if (v === "walkthrough" && walkGen === g) jumpTo();
+    if (v === "moves" && m && m[3]) Moves.jump($("moves"), g, m[3]);
     booted = true;
     saveScroll();
   }

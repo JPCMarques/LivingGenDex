@@ -51,6 +51,14 @@
 48 Mt. Pyre, outside near the top
 49 S.S. Tidal, after the League
 50 Lavaridge Gym, from Flannery
+H01 Rustboro City, Cutter's house | r HMs never break
+H02 Route 119, from your rival | r HMs never break
+H03 Petalburg City, Wally's house, after the 5th badge | r HMs never break
+H04 Rusturf Tunnel, after clearing the rocks | r HMs never break
+H05 Granite Cave, from the Hiker | r HMs never break
+H06 Mauville City, house by the Bike Shop | r HMs never break
+H07 Sootopolis City, from Wallace | r HMs never break
+H08 Mossdeep City, Steven's house | r HMs never break
 == 3 | Ruby, Sapphire | 5 | used
 01 Route 115, north end
 02 Meteor Falls, B1F back room
@@ -102,6 +110,14 @@
 48 Mt. Pyre, outside near the top
 49 S.S. Tidal, after the League
 50 Lavaridge Gym, from Flannery
+H01 Rustboro City, Cutter's house | r HMs never break
+H02 Route 119, from your rival | r HMs never break
+H03 Petalburg City, Wally's house, after the 5th badge | r HMs never break
+H04 Rusturf Tunnel, after clearing the rocks | r HMs never break
+H05 Granite Cave, from the Hiker | r HMs never break
+H06 Mauville City, house by the Bike Shop | r HMs never break
+H07 Cave of Origin | r HMs never break
+H08 Mossdeep City, Steven's house | r HMs never break
 == 3 | FireRed | 7 | used
 01 Silph Co. 5F
 02 Victory Road 1F
@@ -153,6 +169,13 @@
 48 Route 12
 49 Rocket Hideout B4F
 50 Victory Road 3F
+H01 S.S. Anne, from the captain | r HMs never break
+H02 Route 16, house north of the gate (Cut) | r HMs never break
+H03 Safari Zone, Secret House | r HMs never break
+H04 Fuchsia City, Safari Warden: bring his Gold Teeth | r HMs never break
+H05 Route 2 gate, from Oak's aide (10 species owned) | r HMs never break
+H06 One Island, Ember Spa | r HMs never break
+H07 Four Island, Icefall Cave | r HMs never break
 == 4 | Platinum | 9 | used
 01 Oreburgh Gate B1F | r Pickup, rare at Lv. 71–90
 02 Mt. Coronet, top cave on the Route 211 side (Rock Climb)
@@ -246,6 +269,14 @@
 90 Veilstone Game Corner; also Old Chateau | C2000
 91 Canalave Gym, from Byron
 92 Route 213, from the clown in a house
+H01 Eterna City, from Cynthia | r HMs never break
+H02 Veilstone City, Galactic Warehouse | r HMs never break
+H03 Celestic Town, inside the cave | r HMs never break
+H04 Iron Island, from Riley | r HMs never break
+H05 Solaceon Ruins | r HMs never break
+H06 Oreburgh Gate, from the Hiker | r HMs never break
+H07 Sunyshore City, from Jasmine | r HMs never break
+H08 Route 217 (then show it to the Hiker nearby) | r HMs never break
 == 4 | Diamond, Pearl | 8 | used
 @ Platinum
 04 Battle Park | BP48
@@ -270,6 +301,14 @@
 71 Battle Park; also Victory Road 2F | BP80
 73 Battle Park | BP32
 81 Battle Park; also Route 221 | BP64
+H01 Eterna City, from Cynthia | r HMs never break
+H02 Veilstone City, Galactic Warehouse | r HMs never break
+H03 Celestic Town, inside the cave | r HMs never break
+H04 Iron Island, from Riley | r HMs never break
+H05 Great Marsh, from a person | r HMs never break
+H06 Oreburgh Gate, from the Hiker | r HMs never break
+H07 Sunyshore City, from Jasmine | r HMs never break
+H08 Route 217 (then show it to the Hiker nearby) | r HMs never break
 == 5 | Black 2, White 2 | 14 | keep
 01 Victory Road, near the entrance
 02 Dragonspiral Tower, upper floor
@@ -366,6 +405,12 @@
 93 Victory Road, cave
 94 Virbank Complex, from the foreman after beating his three workers
 95 Lostlorn Forest, from the trainer who is really a Zoroark
+H01 Virbank City, from Roxie | r HMs never break
+H02 Route 5, from Bianca | r HMs never break
+H03 Route 6, from Cheren | r HMs never break
+H04 Castelia Sewers, from Hugh | r HMs never break
+H05 Victory Road, from N | r HMs never break
+H06 Undella Town, from Hugh, after the League | r HMs never break
 == 5 | Black, White | 11 | keep
 01 Cold Storage, from a Sage
 02 Victory Road 3F
@@ -462,6 +507,12 @@
 93 Victory Road
 94 Pinwheel Forest
 95 Castelia City, from Mr. Lock
+H01 Striaton City, from Fennel | r HMs never break
+H02 Driftveil City, from Bianca | r HMs never break
+H03 Twist Mountain, from Alder | r HMs never break
+H04 Nimbasa City, house in the north-west | r HMs never break
+H05 Route 18 | r HMs never break
+H06 Undella Town, from the girl outside | r HMs never break
 == 6 | X, Y | 15 | keep
 01 Route 5, south part (Roller Skates rail)
 02 Victory Road, above the waterfall
@@ -563,6 +614,11 @@
 98 Shalour Gym, from Korrina
 99 Laverre Gym, from Valerie
 100 Coumarine City, north end: TM quiz
+H01 Parfum Palace, in the garden maze | r HMs never break
+H02 Coumarine City, from Professor Sycamore | r HMs never break
+H03 Shalour City, from your rival | r HMs never break
+H04 Cyllage City, from Grant | r HMs never break
+H05 Route 19, from Shauna | r HMs never break
 == 7 | Ultra Sun, Ultra Moon | 18 | keep
 01 Trainers' School: beat the four trainers
 02 Vast Poni Canyon, trial site
@@ -1096,3 +1152,359 @@
 227 Blueberry Academy: beat Lacey (Elite Four) | LP3000
 228 Blueberry Academy: TM Machine or the Terarium | LP3000
 229 Blueberry Academy: TM Machine or the Terarium | LP1500
+== 3 | Emerald: tutors | 6 | tutor
+Soft-Boiled: Battle Frontier, Lounge 7 | BP16
+Seismic Toss: Battle Frontier, Lounge 7 | BP24
+Dream Eater: Battle Frontier, Lounge 7 | BP24
+Mega Punch: Battle Frontier, Lounge 7 | BP24
+Mega Kick: Battle Frontier, Lounge 7 | BP48
+Body Slam: Battle Frontier, Lounge 7 | BP48
+Rock Slide: Battle Frontier, Lounge 7 | BP48
+Counter: Battle Frontier, Lounge 7 | BP48
+Thunder Wave: Battle Frontier, Lounge 7 | BP48
+Swords Dance: Battle Frontier, Lounge 7 | BP48
+Defense Curl: Battle Frontier, Lounge 7 | BP16
+Snore: Battle Frontier, Lounge 7 | BP24
+Mud-Slap: Battle Frontier, Lounge 7 | BP24
+Swift: Battle Frontier, Lounge 7 | BP24
+Icy Wind: Battle Frontier, Lounge 7 | BP24
+Endure: Battle Frontier, Lounge 7 | BP48
+Psych Up: Battle Frontier, Lounge 7 | BP48
+Ice Punch: Battle Frontier, Lounge 7 | BP48
+Thunder Punch: Battle Frontier, Lounge 7 | BP48
+Fire Punch: Battle Frontier, Lounge 7 | BP48
+Swagger: Slateport City, Pokémon Fan Club
+Rollout: Mauville City
+Fury Cutter: Verdanturf Town, Pokémon Center
+Mimic: Lavaridge Town, a house
+Metronome: Fallarbor Town, Poké Mart
+Sleep Talk: Fortree City, a house
+Substitute: Lilycove Department Store, roof
+Dynamic Punch: Mossdeep City
+Double-Edge: Sootopolis City, Pokémon Center
+Explosion: Pacifidlog Town, Pokémon Center
+== 3 | FireRed: tutors | 7 | tutor
+Double-Edge: Victory Road 2F
+Thunder Wave: Silph Co. 2F
+Rock Slide: Rock Tunnel B1F
+Explosion: Mt. Ember, outside
+Mega Punch: Route 4, by Mt. Moon
+Mega Kick: Route 4, by Mt. Moon
+Dream Eater: Viridian City (Cut or Surf)
+Soft-Boiled: Celadon City, by the pond
+Substitute: Fuchsia City
+Swords Dance: Seven Island
+Seismic Toss: Pewter City, Museum 1F
+Counter: Celadon Department Store 3F
+Metronome: Cinnabar Island, Pokémon Lab
+Mimic: Saffron City, Copycat's house: bring a Poké Doll
+Body Slam: Four Island, a house
+Frenzy Plant: Two Island, Cape Brink: Venusaur only
+Blast Burn: Two Island, Cape Brink: Charizard only
+Hydro Cannon: Two Island, Cape Brink: Blastoise only
+== 4 | Platinum: tutors | 9 | tutor
+Dive: Route 212 (south), a house | x 2 Red, 4 Blue, 2 Yellow Shards
+Mud-Slap: Survival Area, a house | x 4 Red, 4 Blue Shards
+Fury Cutter: Route 212 (south), a house | x 8 Blue Shards
+Icy Wind: Route 212 (south), a house | x 6 Blue, 2 Green Shards
+Rollout: Survival Area, a house | x 4 Red, 2 Blue, 2 Green Shards
+Thunder Punch: Route 212 (south), a house | x 2 Red, 6 Blue Shards
+Fire Punch: Route 212 (south), a house | x 2 Red, 6 Blue Shards
+Superpower: Survival Area, a house | x 8 Red Shards
+Ice Punch: Route 212 (south), a house | x 2 Red, 6 Blue Shards
+Iron Head: Survival Area, a house | x 6 Red, 2 Yellow Shards
+Aqua Tail: Survival Area, a house | x 6 Red, 2 Green Shards
+Ominous Wind: Route 212 (south), a house | x 6 Blue, 2 Green Shards
+Gastro Acid: Survival Area, a house | x 4 Red, 2 Yellow, 2 Green Shards
+Snore: Snowpoint City, a house | x 2 Red, 4 Yellow, 2 Green Shards
+Spite: Snowpoint City, a house | x 8 Yellow Shards
+Air Cutter: Route 212 (south), a house | x 2 Red, 4 Blue, 2 Green Shards
+Helping Hand: Snowpoint City, a house | x 2 Red, 4 Yellow, 2 Green Shards
+Endeavor: Survival Area, a house | x 4 Red, 4 Yellow Shards
+Outrage: Survival Area, a house | x 6 Red, 2 Yellow Shards
+Ancient Power: Survival Area, a house | x 6 Red, 2 Green Shards
+Synthesis: Snowpoint City, a house | x 2 Yellow, 6 Green Shards
+Signal Beam: Survival Area, a house | x 2 Red, 2 Blue, 2 Yellow, 2 Green Shards
+Zen Headbutt: Route 212 (south), a house | x 4 Blue, 4 Yellow Shards
+Vacuum Wave: Route 212 (south), a house | x 2 Red, 4 Blue, 2 Green Shards
+Earth Power: Survival Area, a house | x 6 Red, 2 Green Shards
+Gunk Shot: Survival Area, a house | x 4 Red, 2 Blue, 2 Green Shards
+Twister: Survival Area, a house | x 6 Red, 2 Green Shards
+Seed Bomb: Survival Area, a house | x 4 Red, 4 Green Shards
+Iron Defense: Survival Area, a house | x 4 Red, 2 Blue, 2 Yellow Shards
+Magnet Rise: Snowpoint City, a house | x 2 Blue, 4 Yellow, 2 Green Shards
+Last Resort: Snowpoint City, a house | x 8 Green Shards
+Bounce: Survival Area, a house | x 4 Red, 2 Yellow, 2 Green Shards
+Trick: Route 212 (south), a house | x 4 Blue, 4 Yellow Shards
+Heat Wave: Survival Area, a house | x 4 Red, 2 Blue, 2 Green Shards
+Knock Off: Route 212 (south), a house | x 4 Red, 4 Blue Shards
+Sucker Punch: Route 212 (south), a house | x 6 Blue, 2 Yellow Shards
+Swift: Snowpoint City, a house | x 2 Blue, 2 Yellow, 4 Green Shards
+Uproar: Snowpoint City, a house | x 6 Yellow, 2 Green Shards
+Draco Meteor: Route 210, Grandma Wilma's house: Dragon types that like you a lot | r free
+Blast Burn: Route 228, a house: Fire starters | r free
+Hydro Cannon: Route 228, a house: Water starters | r free
+Frenzy Plant: Route 228, a house: Grass starters | r free
+== 4 | Diamond, Pearl: tutors | 8 | tutor
+Draco Meteor: Route 210, Grandma Wilma's house: Dragon types that like you a lot | r free
+Blast Burn: Route 228, a house: Fire starters | r free
+Hydro Cannon: Route 228, a house: Water starters | r free
+Frenzy Plant: Route 228, a house: Grass starters | r free
+== 5 | Black 2, White 2: tutors | 14 | tutor
+Covet: Driftveil City | x 2 Red Shards
+Bug Bite: Driftveil City | x 2 Red Shards
+Drill Run: Driftveil City | x 4 Red Shards
+Bounce: Driftveil City | x 4 Red Shards
+Signal Beam: Driftveil City | x 4 Red Shards
+Iron Head: Driftveil City | x 4 Red Shards
+Super Fang: Driftveil City | x 6 Red Shards
+Uproar: Driftveil City | x 6 Red Shards
+Seed Bomb: Driftveil City | x 6 Red Shards
+Dual Chop: Driftveil City | x 6 Red Shards
+Low Kick: Driftveil City | x 8 Red Shards
+Gunk Shot: Driftveil City | x 8 Red Shards
+Thunder Punch: Driftveil City | x 10 Red Shards
+Fire Punch: Driftveil City | x 10 Red Shards
+Ice Punch: Driftveil City | x 10 Red Shards
+Last Resort: Lentimas Town | x 2 Blue Shards
+Iron Defense: Lentimas Town | x 2 Blue Shards
+Magnet Rise: Lentimas Town | x 4 Blue Shards
+Magic Coat: Lentimas Town | x 4 Blue Shards
+Block: Lentimas Town | x 6 Blue Shards
+Hyper Voice: Lentimas Town | x 6 Blue Shards
+Electroweb: Lentimas Town | x 6 Blue Shards
+Icy Wind: Lentimas Town | x 6 Blue Shards
+Iron Tail: Lentimas Town | x 6 Blue Shards
+Aqua Tail: Lentimas Town | x 8 Blue Shards
+Earth Power: Lentimas Town | x 8 Blue Shards
+Zen Headbutt: Lentimas Town | x 8 Blue Shards
+Foul Play: Lentimas Town | x 8 Blue Shards
+Superpower: Lentimas Town | x 10 Blue Shards
+Gravity: Lentimas Town | x 10 Blue Shards
+Dragon Pulse: Lentimas Town | x 10 Blue Shards
+Dark Pulse: Lentimas Town | x 10 Blue Shards
+Bind: Humilau City | x 2 Yellow Shards
+Snore: Humilau City | x 2 Yellow Shards
+Heal Bell: Humilau City | x 4 Yellow Shards
+Knock Off: Humilau City | x 4 Yellow Shards
+Synthesis: Humilau City | x 6 Yellow Shards
+Roost: Humilau City | x 6 Yellow Shards
+Sky Attack: Humilau City | x 8 Yellow Shards
+Role Play: Humilau City | x 8 Yellow Shards
+Heat Wave: Humilau City | x 10 Yellow Shards
+Giga Drain: Humilau City | x 10 Yellow Shards
+Drain Punch: Humilau City | x 10 Yellow Shards
+Pain Split: Humilau City | x 10 Yellow Shards
+Tailwind: Humilau City | x 10 Yellow Shards
+Worry Seed: Nacrene City | x 6 Green Shards
+Gastro Acid: Nacrene City | x 6 Green Shards
+Helping Hand: Nacrene City | x 8 Green Shards
+After You: Nacrene City | x 8 Green Shards
+Magic Room: Nacrene City | x 8 Green Shards
+Wonder Room: Nacrene City | x 8 Green Shards
+Spite: Nacrene City | x 8 Green Shards
+Recycle: Nacrene City | x 10 Green Shards
+Trick: Nacrene City | x 10 Green Shards
+Stealth Rock: Nacrene City | x 10 Green Shards
+Outrage: Nacrene City | x 10 Green Shards
+Endeavor: Nacrene City | x 10 Green Shards
+Sleep Talk: Nacrene City | x 10 Green Shards
+Skill Swap: Nacrene City | x 10 Green Shards
+Snatch: Nacrene City | x 10 Green Shards
+Grass Pledge: Pokémon World Tournament: starters, Pansage, Pansear and Panpour lines that like you | r free
+Fire Pledge: Pokémon World Tournament: starters, Pansage, Pansear and Panpour lines that like you | r free
+Water Pledge: Pokémon World Tournament: starters, Pansage, Pansear and Panpour lines that like you | r free
+Frenzy Plant: Pokémon World Tournament: fully evolved starters that like you | r free
+Blast Burn: Pokémon World Tournament: fully evolved starters that like you | r free
+Hydro Cannon: Pokémon World Tournament: fully evolved starters that like you | r free
+Draco Meteor: Opelucid City, from Drayden: Dragon types | r free
+Relic Song: Castelia City, Café Sonata: Meloetta | r free
+Secret Sword: Moor of Icirrus: Keldeo | r free
+== 5 | Black, White: tutors | 11 | tutor
+Grass Pledge: Driftveil City, a house: starters | r free
+Fire Pledge: Driftveil City, a house: starters | r free
+Water Pledge: Driftveil City, a house: starters | r free
+Frenzy Plant: Route 13, a house: fully evolved starters | r free
+Blast Burn: Route 13, a house: fully evolved starters | r free
+Hydro Cannon: Route 13, a house: fully evolved starters | r free
+Draco Meteor: Opelucid City: Dragon types | r free
+Relic Song: Castelia City, Café Sonata: Meloetta | r free
+Secret Sword: Moor of Icirrus: Keldeo | r free
+== 6 | X, Y: tutors | 15 | tutor
+Grass Pledge: Laverre City: starters | r free
+Fire Pledge: Laverre City: starters | r free
+Water Pledge: Laverre City: starters | r free
+Frenzy Plant: Snowbelle City: fully evolved starters | r free
+Blast Burn: Snowbelle City: fully evolved starters | r free
+Hydro Cannon: Snowbelle City: fully evolved starters | r free
+Draco Meteor: Route 21: Dragon types that like you | r free
+Relic Song: Snowbelle City: Meloetta | r free
+Secret Sword: Snowbelle City: Keldeo | r free
+== 7 | Ultra Sun, Ultra Moon: tutors | 18 | tutor
+Snore: Big Wave Beach | BP4
+Bind: Big Wave Beach | BP4
+Shock Wave: Big Wave Beach | BP4
+Covet: Big Wave Beach | BP4
+Bug Bite: Big Wave Beach | BP4
+Heal Bell: Big Wave Beach | BP8
+Electroweb: Big Wave Beach | BP8
+Defog: Big Wave Beach | BP8
+Low Kick: Big Wave Beach | BP8
+Uproar: Big Wave Beach | BP8
+Helping Hand: Big Wave Beach | BP8
+Block: Big Wave Beach | BP8
+Worry Seed: Big Wave Beach | BP8
+Snatch: Big Wave Beach | BP8
+Recycle: Big Wave Beach | BP8
+Last Resort: Big Wave Beach | BP12
+Water Pulse: Heahea Beach | BP4
+Iron Tail: Heahea Beach | BP8
+Spite: Heahea Beach | BP8
+After You: Heahea Beach | BP8
+Giga Drain: Heahea Beach | BP8
+Synthesis: Heahea Beach | BP8
+Ally Switch: Heahea Beach | BP8
+Signal Beam: Heahea Beach | BP8
+Gravity: Heahea Beach | BP8
+Stealth Rock: Heahea Beach | BP8
+Iron Defense: Heahea Beach | BP8
+Telekinesis: Heahea Beach | BP8
+Magnet Rise: Heahea Beach | BP8
+Bounce: Heahea Beach | BP8
+Role Play: Heahea Beach | BP8
+Fire Punch: Heahea Beach | BP8
+Iron Head: Ula'ula Beach | BP8
+Pain Split: Ula'ula Beach | BP8
+Tailwind: Ula'ula Beach | BP8
+Thunder Punch: Ula'ula Beach | BP8
+Zen Headbutt: Ula'ula Beach | BP8
+Trick: Ula'ula Beach | BP8
+Drill Run: Ula'ula Beach | BP8
+Magic Coat: Ula'ula Beach | BP8
+Ice Punch: Ula'ula Beach | BP8
+Magic Room: Ula'ula Beach | BP8
+Wonder Room: Ula'ula Beach | BP8
+Aqua Tail: Ula'ula Beach | BP12
+Icy Wind: Ula'ula Beach | BP12
+Seed Bomb: Ula'ula Beach | BP12
+Laser Focus: Ula'ula Beach | BP12
+Endeavor: Ula'ula Beach | BP16
+Focus Punch: Ula'ula Beach | BP16
+Gastro Acid: Battle Tree | BP8
+Skill Swap: Battle Tree | BP8
+Drain Punch: Battle Tree | BP8
+Foul Play: Battle Tree | BP12
+Super Fang: Battle Tree | BP12
+Stomping Tantrum: Battle Tree | BP12
+Earth Power: Battle Tree | BP12
+Dual Chop: Battle Tree | BP12
+Heat Wave: Battle Tree | BP12
+Hyper Voice: Battle Tree | BP12
+Knock Off: Battle Tree | BP12
+Dragon Pulse: Battle Tree | BP12
+Liquidation: Battle Tree | BP16
+Outrage: Battle Tree | BP16
+Sky Attack: Battle Tree | BP16
+Throat Chop: Battle Tree | BP16
+Gunk Shot: Battle Tree | BP16
+Superpower: Battle Tree | BP16
+Grass Pledge: Hau'oli City: starters | r free
+Fire Pledge: Hau'oli City: starters | r free
+Water Pledge: Hau'oli City: starters | r free
+Frenzy Plant: Hau'oli City: fully evolved starters | r free
+Blast Burn: Hau'oli City: fully evolved starters | r free
+Hydro Cannon: Hau'oli City: fully evolved starters | r free
+Volt Tackle: Hano Grand Resort: Pikachu | r free
+Secret Sword: Hano Grand Resort: Keldeo | r free
+Relic Song: Hano Grand Resort: Meloetta | r free
+Draco Meteor: Seafolk Village: Dragon types | r free
+Dragon Ascent: Seafolk Village: Rayquaza | r free
+== 8 | Sword, Shield: tutors | 20 | tutor
+Grass Pledge: Hammerlocke: starters | r free
+Fire Pledge: Hammerlocke: starters | r free
+Water Pledge: Hammerlocke: starters | r free
+Frenzy Plant: Wyndon: fully evolved starters | r free
+Blast Burn: Wyndon: fully evolved starters | r free
+Hydro Cannon: Wyndon: fully evolved starters | r free
+Draco Meteor: Circhester: Dragon types | r free
+Steel Beam: Motostoke, after becoming Champion: Steel types | r free
+Terrain Pulse: Master Dojo, Isle of Armor | x 5 Armorite Ore
+Burning Jealousy: Master Dojo, Isle of Armor | x 5 Armorite Ore
+Flip Turn: Master Dojo, Isle of Armor | x 5 Armorite Ore
+Grassy Glide: Master Dojo, Isle of Armor | x 5 Armorite Ore
+Rising Voltage: Master Dojo, Isle of Armor | x 5 Armorite Ore
+Coaching: Master Dojo, Isle of Armor | x 5 Armorite Ore
+Scorching Sands: Master Dojo, Isle of Armor | x 5 Armorite Ore
+Dual Wingbeat: Master Dojo, Isle of Armor | x 5 Armorite Ore
+Meteor Beam: Master Dojo, Isle of Armor | x 5 Armorite Ore
+Skitter Smack: Master Dojo, Isle of Armor | x 5 Armorite Ore
+Triple Axel: Master Dojo, Isle of Armor | x 5 Armorite Ore
+Corrosive Gas: Master Dojo, Isle of Armor | x 5 Armorite Ore
+Expanding Force: Master Dojo, Isle of Armor | x 5 Armorite Ore
+Poltergeist: Master Dojo, Isle of Armor | x 5 Armorite Ore
+Scale Shot: Master Dojo, Isle of Armor | x 5 Armorite Ore
+Lash Out: Master Dojo, Isle of Armor | x 5 Armorite Ore
+Steel Roller: Master Dojo, Isle of Armor | x 5 Armorite Ore
+Misty Explosion: Master Dojo, Isle of Armor | x 5 Armorite Ore
+== 8 | Legends: Arceus: tutor | 24 | tutor
+False Swipe: Zisu, training grounds in Jubilife Village | $200
+Fire Fang: Zisu, training grounds in Jubilife Village | $500
+Thunder Fang: Zisu, training grounds in Jubilife Village | $500
+Ice Fang: Zisu, training grounds in Jubilife Village | $500
+Ice Ball: Zisu, training grounds in Jubilife Village | $500
+Rock Smash: Zisu, training grounds in Jubilife Village | $500
+Spikes: Zisu, training grounds in Jubilife Village | $500
+Bulldoze: Zisu, training grounds in Jubilife Village | $500
+Aerial Ace: Zisu, training grounds in Jubilife Village | $500
+Stealth Rock: Zisu, training grounds in Jubilife Village | $1000
+Swift: Zisu, training grounds in Jubilife Village | $1000
+Tri Attack: Zisu, training grounds in Jubilife Village | $1000
+Magical Leaf: Zisu, training grounds in Jubilife Village | $1000
+Ominous Wind: Zisu, training grounds in Jubilife Village | $1000
+Power Shift: Zisu, training grounds in Jubilife Village | $1000
+Focus Energy: Zisu, training grounds in Jubilife Village | $1000
+Bulk Up: Zisu, training grounds in Jubilife Village | $1500
+Calm Mind: Zisu, training grounds in Jubilife Village | $1500
+Rest: Zisu, training grounds in Jubilife Village | $1500
+Baby-Doll Eyes: Zisu, training grounds in Jubilife Village | $1500
+Fire Punch: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+Thunder Punch: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+Ice Punch: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+Drain Punch: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+Poison Jab: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+Psycho Cut: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+Zen Headbutt: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+Leech Life: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+X-Scissor: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+Rock Slide: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+Shadow Claw: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+Iron Head: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+Iron Tail: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+Mystical Fire: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+Water Pulse: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+Charge Beam: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+Energy Ball: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+Icy Wind: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+Sludge Bomb: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+Earth Power: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+Shadow Ball: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+Snarl: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+Flash Cannon: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+Dazzling Gleam: Zisu, training grounds in Jubilife Village (from 3 stars) | $2000
+Aqua Tail: Zisu, training grounds in Jubilife Village (from 6 stars) | $3000
+Wild Charge: Zisu, training grounds in Jubilife Village (from 6 stars) | $3000
+High Horsepower: Zisu, training grounds in Jubilife Village (from 6 stars) | $3000
+Megahorn: Zisu, training grounds in Jubilife Village (from 6 stars) | $3000
+Stone Edge: Zisu, training grounds in Jubilife Village (from 6 stars) | $3000
+Outrage: Zisu, training grounds in Jubilife Village (from 6 stars) | $3000
+Play Rough: Zisu, training grounds in Jubilife Village (from 6 stars) | $3000
+Flamethrower: Zisu, training grounds in Jubilife Village (from 6 stars) | $3000
+Thunderbolt: Zisu, training grounds in Jubilife Village (from 6 stars) | $3000
+Ice Beam: Zisu, training grounds in Jubilife Village (from 6 stars) | $3000
+Psychic: Zisu, training grounds in Jubilife Village (from 6 stars) | $3000
+Dark Pulse: Zisu, training grounds in Jubilife Village (from 6 stars) | $3000
+Draco Meteor: Zisu, training grounds in Jubilife Village (from 6 stars) | $3000
+Volt Tackle: Zisu, training grounds in Jubilife Village (from 6 stars) | $3000
+Giga Impact: Zisu, training grounds in Jubilife Village (from 6 stars) | $4000
+Hyper Beam: Zisu, training grounds in Jubilife Village (from 6 stars) | $4000
+Steel Beam: Zisu, training grounds in Jubilife Village (from 6 stars) | $4000

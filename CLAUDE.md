@@ -34,12 +34,17 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - `tms.js`: **generated** `window.TMS[gen] = [{n: game, use, rows: [TM, move, type, P/S/T, power, place, how]}]`, sorted by type, then power. Places and prices live in
   `tools/tms/places.txt`; `tools/tms/make.py` adds type and power as they were in that game (PokeAPI CSVs). Icons: money = can be bought, gold 1 = only one in the game, blue arrow = can be had again.
   Gens 3–5 places were checked against the decompilations (Diamond, Pearl, Black and White lists come from Pokémon Database), Gens 6–9 come from the sources on the page.
+- `tms.js` also holds HMs and move tutor lists (`use: "tutor"`, named "Game: tutors"). `Moves.jump()` handles `#gen3/moves/<list>_<moveslug>`, `/reminder`, `/egg`, `/tms`, `/catcher`.
+- `builder.js`: the Builder tab (every gen): four moves for one Pokémon, or a team from the ticked slots. `best()` scores sets with the damage formula against
+  likely opponents (`targets()`), `late()`/`LATE` lists places that open after the League, `src()` the move-source switches. Raise `VER` when the data format changes.
+- `builder-gen{3..9}.js`: **generated** by `tools/builder/make.py` (format in its README), loaded only when the tab opens. Move values live in `tools/builder/rules.py`.
 - Sprites load from PokeAPI at runtime (nothing stored in the repo).
 
 ## Saved state (browser only)
 - `localStorage["livingdex:gen{N}"]` = `{rowId: 1, "phase:{i}": 1}`. `phase:` keys are ticked speed-plan rows.
 - `livingdex:sprites` caches form sprite URLs.
 - `livingdex:walkmap` = `{i, h, t}`: which map markers show (items, hidden items, trainers).
+- `livingdex:builder`: the Builder tab's choices (Pokémon per gen, level, nature, goal, sources).
 - `livingdex:honeyid`: Trainer ID typed into the Munchlax tree finder (`honey()` in walkthrough.js).
 - `livingdex:scroll` = `{last: "gen/view", pos: {"gen/view": {y, a, o}}}`: scroll spot per gen and view, restored on
   reload. `a` anchors to the tracker row (`r:rowId`) or guide block (`g:index`) at the top of the screen, `o` its
@@ -47,7 +52,7 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - Export / Import dialog: file or `LDX1:` base64 text code, merge or replace, per gen or all.
 
 ## Features in app.js
-- Hash routing `#gen{N}[/tracker|/walkthrough[/honey]|/money|/moves]` (`/honey` opens the Gen 4 Honey Tree section, `jumpTo()`). Guide, Tracker and Walkthrough keep separate scroll positions (saved, see above).
+- Hash routing `#gen{N}[/tracker|/walkthrough[/honey]|/money|/moves[/target]|/builder]` (`/honey` opens the Gen 4 Honey Tree section, `jumpTo()`). Guide, Tracker and Walkthrough keep separate scroll positions (saved, see above).
 - Tracker search (`#q` + scope `#qin`: name or place / Pokémon / place): accent-, case- and punctuation-insensitive
   (`fold()`), every word must match, Dex numbers work, matches get `<mark>` (`hl()`), box slots that don't match
   are dimmed (`.slot.miss`). "/" or the Search button by the boxes jumps to it. Sticky under the header (`--top-h`, kept in step by a

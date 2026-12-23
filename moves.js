@@ -136,6 +136,16 @@
       balls: "Quick Ball on turn 1 (5×), Dusk Balls at night or in caves (3×), Timer Balls from turn 10 (4×).",
       tips: ["Tera Raid Pokémon are caught automatically when you win, so you don't need a catcher there."] }
   };
+  var PASS = "<p>Some moves only come from an Egg. Leave a female of the species with a male of the same Egg Group that knows the move, and the baby hatches with it. ";
+  var EGG = {
+    3: PASS + "In Ruby, Sapphire and Emerald the Day Care is on <strong>Route 117</strong>; in FireRed it's on <strong>Four Island</strong>.</p>",
+    4: PASS + "The Day Care is in <strong>Solaceon Town</strong>.</p>",
+    5: PASS + "The Day Care is on <strong>Route 3</strong>, east of Nacrene City.</p>",
+    6: PASS + "From this generation on the mother can pass it too. The Day Care is on <strong>Route 7</strong>.</p>",
+    7: PASS + "The mother can pass it too. The Nursery is at <strong>Paniola Ranch</strong>.</p>",
+    8: PASS + "The mother can pass it too. The Nursery is on <strong>Route 5</strong>, with a second one in <strong>Bridge Field</strong>. Two Pokémon of the same species also teach each other: leave one with an empty move slot at the Nursery with one that knows the Egg Move. Legends: Arceus has no Eggs.</p>",
+    9: "<p>Some moves only come from another Pokémon. The easy way: give a <strong>Mirror Herb</strong> to a Pokémon with an empty move slot, then start a <strong>picnic</strong> with one that already knows the move. The Mirror Herb is sold at Delibird Presents. You can also breed them at a picnic.</p>"
+  };
   function catcher(g) {
     var c = C[g], old = +g < 6;
     var tips = ["<strong>False Swipe</strong> always leaves at least 1 HP. It does nothing to Ghost types, so use weak moves on those.",
@@ -153,19 +163,22 @@
   var AGAIN = '<svg class="tm-ico" viewBox="0 0 20 20" role="img" aria-label="Can be had again"><title>Can be had again</title><circle cx="10" cy="10" r="9.2" fill="#4a6fb3"/><path d="M14.300 8.200A4.700 4.700 0 1 0 14.700 11M14.700 5.200v3.200h-3.200" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var CUR = { C: ["coins", "Game Corner Coins"], BP: ["BP", "Battle Points"], W: ["W", "Watts"], LP: ["LP", "League Points"] };
   var NOTE = {
-    used: "<strong>A TM breaks after one use here.</strong> Think twice before using one marked " + ONCE + ".",
-    keep: "TMs never break in these games, so one copy is enough. " + ONCE + " means there is a single copy to find; you can't miss out by using it.",
+    tutor: "A tutor teaches the move on the spot, no TM needed. " + ONCE + " means that tutor teaches it only once per save file. Prices are per Pokémon.",
+    used: "<strong>A TM breaks after one use here.</strong> Think twice before using one marked " + ONCE + ". HMs never break.",
+    keep: "TMs never break in these games, so one copy is enough. " + ONCE + " means there is a single copy to find; you can't miss out by using it. HMs work the same way.",
     tr: "TRs break after one use, but none of them is one of a kind: the Watt Traders' stock changes every day, and raids drop them too.",
     craft: "TMs break after one use, but once you've found one you can craft it again at any TM Machine for League Points and materials. Beating Team Star also unlocks many recipes. Places are where to find the first copy."
   };
   function how(h) {   // [filter key, icon, text]
     var m = /^(\$|C|BP|W|LP)(\d+)$/.exec(h);
     if (!h) return ["once", ONCE, ""];
+    if (h[0] === "x") return ["buy", '<span class="tm-cur">' + h.slice(2) + "</span>", ""];
     if (!m) return ["again", AGAIN, h.slice(2)];
     var n = (+m[2]).toLocaleString("en-US");
     if (m[1] === "$") return ["buy", MONEY, n];
     return [m[1] === "LP" ? "again" : "buy", '<span class="tm-cur" title="' + CUR[m[1]][1] + '">' + CUR[m[1]][0] + "</span>", n];
   }
+  function slug(n) { return n.toLowerCase().replace(/[^a-z0-9]/g, ""); }
   function tmTable(L, type, show) {
     var out = "", last = "", n = 0;
     L.rows.forEach(function (r) {
@@ -173,17 +186,17 @@
       if (type && r[2] !== type || show && h[0] !== show) return;
       n++;
       if (r[2] !== last) { out += '<tr class="tm-t"><th colspan="4" scope="colgroup"><i class="ty ty-' + r[2].toLowerCase() + '">' + r[2] + "</i></th></tr>"; last = r[2]; }
-      out += '<tr><td><strong>' + r[1] + '</strong> <span class="tm-n">' + r[0] + '</span></td><td class="tm-p">' + (r[4] > 0 ? "<b>" + r[4] + "</b> " : r[4] < 0 ? "<b>Varies</b> " : "") + "<span>" + { P: "Physical", S: "Special", T: "Status" }[r[3]] + '</span></td><td class="tm-h">' + h[1] + (h[2] ? " <span>" + h[2] + "</span>" : "") + "</td><td>" + r[5] + "</td></tr>";
+      out += '<tr data-mv="' + slug(r[1]) + '"><td><strong>' + r[1] + '</strong> <span class="tm-n">' + r[0] + '</span></td><td class="tm-p">' + (r[4] > 0 ? "<b>" + r[4] + "</b> " : r[4] < 0 ? "<b>Varies</b> " : "") + "<span>" + { P: "Physical", S: "Special", T: "Status" }[r[3]] + '</span></td><td class="tm-h">' + h[1] + (h[2] ? " <span>" + h[2] + "</span>" : "") + "</td><td>" + r[5] + "</td></tr>";
     });
-    return n ? '<div class="tablewrap"><table class="tms"><tr><th>Move</th><th>Power</th><th>How</th><th>Where</th></tr>' + out + "</table></div>" : "<p>No TMs match these filters.</p>";
+    return n ? '<div class="tablewrap"><table class="tms"><tr><th>Move</th><th>Power</th><th>How</th><th>Where</th></tr>' + out + "</table></div>" : "<p>No moves match these filters.</p>";
   }
   function tmHtml(g) {
     var A = window.TMS[g], types = {};
     A[0].rows.forEach(function (r) { types[r[2]] = 1; });
-    return "<h2>TMs</h2>" + (g === "8" ? "<p>Legends: Arceus has no TMs. Zisu at the training grounds in Jubilife Village teaches moves for money instead.</p>" : "") +
+    return "<h2>TMs, HMs and tutors</h2>" + (g === "8" ? "<p>Legends: Arceus has no TMs: pick it below to see what Zisu teaches.</p>" : "") + (A.length > 1 ? "<p>Pick a game. Move tutors have their own lists.</p>" : "") +
       '<div class="toolbar tm-bar">' + (A.length > 1 ? '<select data-tm="game" aria-label="Game">' + A.map(function (x, i) { return '<option value="' + i + '">' + x.n + "</option>"; }).join("") + "</select>" : "") +
       '<select data-tm="type" aria-label="Type"><option value="">All types</option>' + Object.keys(types).sort().map(function (t) { return "<option>" + t + "</option>"; }).join("") + "</select>" +
-      '<select data-tm="show" aria-label="How to get it"><option value="">Any way to get it</option><option value="buy">Can be bought</option><option value="once">Only one in the game</option><option value="again">Can be had again</option></select></div><div data-tms></div>';
+      '<select data-tm="show" aria-label="How to get it"><option value="">Any way to get it</option><option value="buy">Can be bought</option><option value="once">Only once</option><option value="again">Can be had again</option></select></div><div data-tms></div>';
   }
   function tmDraw(root, g) {
     var v = function (k) { var e = root.querySelector('[data-tm="' + k + '"]'); return e ? e.value : ""; };
@@ -205,7 +218,7 @@
   window.Moves = {
     html: function (g) {
       var m = M[g]; if (!m) return "";
-      return '<p class="mv-nav"><button type="button" data-go="mv-catch">Catcher</button><button type="button" data-go="mv-tms">TMs</button><button type="button" data-go="mv-rem">Move Reminder</button></p>' +
+      return '<p class="mv-nav"><button type="button" data-go="mv-catch">Catcher</button><button type="button" data-go="mv-tms">TMs and tutors</button><button type="button" data-go="mv-rem">Move Reminder</button><button type="button" data-go="mv-egg">Egg Moves</button></p>' +
         '<h2 id="mv-catch">Recommended catcher</h2>' + catcher(g) + tmHtml(g).replace("<h2>", '<h2 id="mv-tms">') + '<h2 id="mv-rem">Move Reminder and Move Deleter</h2>' + "<p>" + m.quick + "</p>" +
         (g === "9" ? "" : "<p>The <strong>Reminder</strong> brings back a move your Pokémon forgot or skipped. The <strong>Deleter</strong> removes a move for good, HM moves included, and is always free.</p>") +
         '<div class="tablewrap"><table class="stack"><tr><th>Game</th><th>Move Reminder</th><th>Costs</th><th>Move Deleter</th></tr>' +
@@ -213,7 +226,23 @@
           return "<tr><td>" + r[0] + '</td><td data-l="Reminder">' + r[1] + '</td><td data-l="Costs">' + r[2] + '</td><td data-l="Deleter">' + r[3] + "</td></tr>";
         }).join("") + "</table></div>" +
         sec("When this guide needs them", m.need) + sec("Where to get Heart Scales", m.scales) + sec("Good to know", m.tips) +
+        '<h2 id="mv-egg">Egg Moves</h2>' + EGG[g] +
         '<h3>Sources</h3><p class="small">' + SRC.concat(TSRC[g], m.src).map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + "</a>"; }).join(" · ") + "</p>";
+    },
+    slug: slug,
+    how: how,
+    // #gen3/moves/0_thunderbolt: list index and move; or reminder, egg, tms, catcher.
+    jump: function (root, g, key) {
+      var id = { reminder: "mv-rem", egg: "mv-egg", tms: "mv-tms", catcher: "mv-catch" }[key], m = /^(\d+)_(\w+)$/.exec(key), el = id && document.getElementById(id);
+      if (m) {
+        root.querySelectorAll("[data-tm]").forEach(function (e) { e.value = e.dataset.tm === "game" ? m[1] : ""; });
+        tmDraw(root, g);
+        el = root.querySelector('tr[data-mv="' + m[2] + '"]');
+        if (el) el.classList.add("hit");
+      }
+      if (!el) return;
+      if (m) window.scrollTo(0, window.scrollY + el.getBoundingClientRect().top - window.innerHeight / 3);
+      else el.scrollIntoView();
     },
     // Called after html() is on the page.
     wire: function (root, g) {
