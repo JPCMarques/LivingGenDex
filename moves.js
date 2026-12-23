@@ -12,7 +12,12 @@
   var HS = ["Bulbapedia: Heart Scale", B + "Heart_Scale"];
   var EARLIER = "The Reminder teaches moves the species learns by leveling up, up to its current level. It can't teach moves that only an earlier evolution learns.";
   var M = {
-    3: { quick: "In Hoenn the Reminder is in Fallarbor Town and the Deleter is in Lilycove City. You need the Deleter: Pal Park refuses any Pokémon that knows an HM move.",
+    3: { farm: ["<strong>Ruby, Sapphire, Emerald: fish with the Super Rod in Ever Grande City</strong> or on Route 128. 40 in 100 bites are Luvdisc, and half of those hold a Heart Scale. Fly to Ever Grande City and cast by the water. The Good Rod works too, at 20 in 100.",
+        "<strong>Steal it:</strong> use a Pokémon with Thief (TM46), Covet or Trick and nothing in its hands, then take the item off it after the battle. Or just catch the Luvdisc.",
+        "<strong>Emerald only:</strong> lead with a <strong>Compound Eyes</strong> Pokémon such as Nincada (Route 116), even fainted. Then 60% of Luvdisc hold one, so about 1 bite in 4 pays.",
+        "<strong>FireRed: go to Mt. Moon B1F,</strong> the tunnels between the ladders. Every wild Pokémon there is a Paras: half hold a TinyMushroom and 1 in 20 a Big Mushroom. With Thief you can pay the Reminder about once every 3 or 4 Paras. Fly to the Pokémon Center on Route 4: the cave is next to it.",
+        "<strong>Same floor in FireRed:</strong> the hidden mushrooms grow back after 1,500 steps, so check them with the Itemfinder each time you come."],
+      quick: "In Hoenn the Reminder is in Fallarbor Town and the Deleter is in Lilycove City. You need the Deleter: Pal Park refuses any Pokémon that knows an HM move.",
       rows: [
         ["Ruby, Sapphire, Emerald", "<strong>Fallarbor Town,</strong> the house in the north-west corner", "1 Heart Scale", "<strong>Lilycove City,</strong> the house just east of the Department Store"],
         ["FireRed", "<strong>Two Island,</strong> the house next to the Joyful Game Corner", "1 Big Mushroom or 2 TinyMushrooms", "<strong>Fuchsia City,</strong> the house just west of the Pokémon Center"],
@@ -24,7 +29,11 @@
         "<strong>Before Poké Transfer to Black 2,</strong> check again: it also refuses HM moves. In HeartGold and SoulSilver, go to Blackthorn City; in Platinum, to Canalave City."],
       tips: ["In Emerald, the Deleter won't remove Surf from the only Pokémon you own that knows it. Teach Surf to a second one first.", EARLIER],
       src: [HS, ["pret decompilations", "https://github.com/pret"]] },
-    4: { quick: "The Reminder is in Pastoria City and the Deleter is in Canalave City. Visit the Deleter before Poké Transfer, because it refuses Pokémon that know HM moves.",
+    4: { farm: ["<strong>Fastest: dig in the Underground.</strong> About 1 in 30 treasures is a Heart Scale and every wall hides 2 to 4. New walls appear as you go, and you find Shards, Fossils and evolution stones on the way. Use your radar and dig every sparkle you pass.",
+        "<strong>With the Super Rod: fish at the Pokémon League</strong> (south spot) or on Route 224. Fifteen in 100 bites are Luvdisc.",
+        "Bring a Pokémon with <strong>Thief or Covet</strong> and nothing in its hands. Steal, take the item off it, run and cast again. Lead with <strong>Compound Eyes</strong>, even fainted: it raises the chance of a held item from 50% to 60%. That's about 1 Heart Scale in 11 bites.",
+        "Ask at the <strong>Solaceon News Press</strong> every day you're nearby: it costs nothing."],
+      quick: "The Reminder is in Pastoria City and the Deleter is in Canalave City. Visit the Deleter before Poké Transfer, because it refuses Pokémon that know HM moves.",
       rows: [
         ["Platinum, Diamond, Pearl", "<strong>Pastoria City,</strong> the house north-east of the Poké Mart", "1 Heart Scale", "<strong>Canalave City,</strong> the house south of the Pokémon Center"]
       ],
@@ -35,7 +44,11 @@
         "Check Pokémon you caught too, not only your HM users: some learn a move like Surf or Defog by themselves."],
       tips: ["Eggs and Pokémon with a single move can't use the Deleter.", EARLIER],
       src: [HS, ["pret/pokeplatinum", "https://github.com/pret/pokeplatinum"]] },
-    5: { quick: "In Black 2 both stand at the Pokémon World Tournament, south-west of Driftveil City. In Black and White both are in Mistralton City.",
+    5: { farm: ["<strong>Before the League:</strong> show the woman in Driftveil City the move she asks for once a day, and look for the hidden ones on the ground.",
+        "<strong>After the League, with the Super Rod:</strong> Fly to Humilau City in Black 2 and fish from the town. 60 in 100 bites are Luvdisc. In Black and White, fish in the rippling spots at Undella Town: 40 in 100.",
+        "Lead with a <strong>Compound Eyes</strong> Pokémon, that knows <strong>Thief</strong> (TM46), such as Galvantula: 60% of Luvdisc then hold one instead of 50%. Steal it, or catch the Luvdisc.",
+        "That's about 1 Heart Scale every 3 bites in Humilau."],
+      quick: "In Black 2 both stand at the Pokémon World Tournament, south-west of Driftveil City. In Black and White both are in Mistralton City.",
       rows: [
         ["Black 2", "<strong>Pokémon World Tournament,</strong> the stall furthest south-west", "1 Heart Scale", "<strong>Pokémon World Tournament,</strong> the next stall to the east"],
         ["Black, White", "<strong>Mistralton City,</strong> the house east of the Pokémon Center", "1 Heart Scale", "Same house"]
@@ -47,7 +60,11 @@
         "<strong>Keldeo:</strong> never delete Secret Sword from the one in Resolute Form."],
       tips: ["The Pokémon World Tournament opens after you beat Clay in Driftveil, so there is no Deleter in Black 2 before that.", EARLIER],
       src: [HS, ["fuddlesworth/pokebw2", "https://github.com/fuddlesworth/pokebw2"]] },
-    6: { quick: "Both live in the same house in Dendemille Town. You only need them to tidy up your team: nothing in this guide depends on them.",
+    6: { farm: ["<strong>Use the Old Rod, not a better one.</strong> At Ambrette Town, Cyllage City, Shalour City, Route 8, Route 12 and Azure Bay every single bite is a Luvdisc, at Lv. 15.",
+        "Fly to Ambrette Town or Cyllage City and cast from the shore.",
+        "Lead with a <strong>Compound Eyes</strong> Vivillon that knows <strong>Thief</strong> (TM46): 60% of them then hold a Heart Scale instead of 50%, and it steals it itself. In this game the item from a wild Pokémon goes straight to your Bag, so you can cast again at once.",
+        "That's 3 Heart Scales every 5 bites."],
+      quick: "Both live in the same house in Dendemille Town. You only need them to tidy up your team: nothing in this guide depends on them.",
       rows: [
         ["X, Y", "<strong>Dendemille Town,</strong> the house north-east of the Pokémon Center", "1 Heart Scale", "Same house"]
       ],
@@ -57,7 +74,11 @@
       tips: ["HM moves still can't be overwritten in X and Y, so the Deleter is the way to get rid of Cut or Strength.",
         "A Pokémon hatched in X or Y can also relearn the moves it hatched with, Egg Moves included.", EARLIER],
       src: [HS] },
-    7: { quick: "The Reminder is on Mount Lanakila, just before the Pokémon League. The Deleter is in the Hau'oli City Pokémon Center.",
+    7: { farm: ["<strong>Buy a meal at each restaurant you pass.</strong> Seafolk Village gives 1 Heart Scale for 500, Konikoni City 2 for 1,040, and the Sushi High Roller in Malie City 4 for 4,000.",
+        "<strong>Need more? Fish on Route 9,</strong> right outside Konikoni City. In Ultra Sun and Ultra Moon half of all bites there are Luvdisc.",
+        "Lead with a <strong>Compound Eyes</strong> Pokémon that knows <strong>Thief</strong> (TM46), such as Butterfree: 60% of Luvdisc then hold one instead of 50%, and the stolen item goes straight to your Bag. That's about 3 in 10 bites.",
+        "Pass by <strong>Hano Beach</strong> each day for the hidden one."],
+      quick: "The Reminder is on Mount Lanakila, just before the Pokémon League. The Deleter is in the Hau'oli City Pokémon Center.",
       rows: [
         ["Ultra Sun, Ultra Moon", "<strong>Mount Lanakila,</strong> in the Pokémon Center", "1 Heart Scale", "<strong>Hau'oli City,</strong> in the Pokémon Center"]
       ],
@@ -66,7 +87,7 @@
       need: [],
       tips: ["There are no HM moves in Alola, so any move can be replaced without the Deleter.",
         "The Reminder here is generous: it teaches any level-up move, even one from a higher level than your Pokémon has reached."],
-      src: [HS] },
+      src: [HS, ["SegmentNext: Heart Scales", "https://segmentnext.com/pokemon-ultra-sun-and-moon-heart-scales-farming-guide"]] },
     8: { quick: "Both services are free. In Sword and Shield, talk to Jack in any Pokémon Center. In Legends: Arceus, change moves from the menu.",
       rows: [
         ["Sword, Shield", "<strong>Any Pokémon Center:</strong> Jack, at the counter on the left", "Free", "Jack does this too"],
@@ -223,14 +244,14 @@
   window.Moves = {
     html: function (g) {
       var m = M[g]; if (!m) return "";
-      return '<p class="mv-nav"><button type="button" data-go="mv-catch">Catcher</button><button type="button" data-go="mv-tms">TMs and tutors</button><button type="button" data-go="mv-rem">Move Reminder</button><button type="button" data-go="mv-egg">Egg Moves</button></p>' +
+      return '<p class="mv-nav"><button type="button" data-go="mv-catch">Catcher</button><button type="button" data-go="mv-tms">TMs and tutors</button><button type="button" data-go="mv-rem">Move Reminder</button>' + (m.farm ? '<button type="button" data-go="mv-farm">Farm its items</button>' : "") + '<button type="button" data-go="mv-egg">Egg Moves</button></p>' +
         '<h2 id="mv-catch">Recommended catcher</h2>' + catcher(g) + tmHtml(g).replace("<h2>", '<h2 id="mv-tms">') + '<h2 id="mv-rem">Move Reminder and Move Deleter</h2>' + "<p>" + m.quick + "</p>" +
         (g === "9" ? "" : "<p>The <strong>Reminder</strong> brings back a move your Pokémon forgot or skipped. The <strong>Deleter</strong> removes a move for good, HM moves included, and is always free.</p>") +
         '<div class="tablewrap"><table class="stack"><tr><th>Game</th><th>Move Reminder</th><th>Costs</th><th>Move Deleter</th></tr>' +
         m.rows.map(function (r) {
           return "<tr><td>" + r[0] + '</td><td data-l="Reminder">' + r[1] + '</td><td data-l="Costs">' + r[2] + '</td><td data-l="Deleter">' + r[3] + "</td></tr>";
         }).join("") + "</table></div>" +
-        sec("When this guide needs them", m.need) + sec("Where to get Heart Scales", m.scales) + sec("Good to know", m.tips) +
+        sec("When this guide needs them", m.need) + (m.farm ? '<h3 id="mv-farm">Farming them quickly</h3><ol>' + m.farm.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ol>" : "") + sec("Where to get Heart Scales", m.scales) + sec("Good to know", m.tips) +
         '<h2 id="mv-egg">Egg Moves</h2>' + EGG[g] +
         '<h3>Sources</h3><p class="small">' + SRC.concat(TSRC[g], m.src).map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + "</a>"; }).join(" · ") + "</p>";
     },

@@ -32,8 +32,9 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - `money.js`: the Money tab (every gen): hand-written methods, renders through `Money.html(gen)`. Prize amounts for Gens 3–5 were computed from the
   decompilations (last Pokémon's level × 4 × class value, ×2 for doubles, ×2 with the Amulet Coin); Gens 6–9 come from the sources listed in each entry. No glitches.
   Trainer rows have a "Get there" line (5th value); Gens 3–5 step counts come from `tools/travel` with `goals` (see its README).
+  `COINS` holds the Game Corner section (Gens 3 and 4; the others say there is none). Slot returns come from `tools/coins/make.py`, which runs the decompilations' own slot code with a blind player and a player who aims for 7s.
 - `moves.js`: the Moves tab (every gen), top to bottom: recommended catcher setups (`C`; levels, places and learnsets checked against PokeAPI), TM lists with
-  game / type / how filters (`tmHtml()`, `tmDraw()`), and Move Reminder and Move Deleter places, prices and Heart Scales (`M`). `Moves.html(gen)`, then `Moves.wire()`.
+  game / type / how filters (`tmHtml()`, `tmDraw()`), and Move Reminder and Move Deleter places, prices, Heart Scales and how to farm them (`M`, `farm`). `Moves.html(gen)`, then `Moves.wire()`.
   Black 2's Reminder and Deleter are at the PWT, not Mistralton (that's Black and White).
 - `tms.js`: **generated** `window.TMS[gen] = [{n: game, use, rows: [TM, move, type, P/S/T, power, place, how]}]`, sorted by type, then power. Places and prices live in
   `tools/tms/places.txt`; `tools/tms/make.py` adds type and power as they were in that game (PokeAPI CSVs). Icons: money = can be bought, gold 1 = only one in the game, blue arrow = can be had again.

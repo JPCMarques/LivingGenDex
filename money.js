@@ -117,6 +117,48 @@
       src: [["Game8: Scarlet and Violet money", "https://game8.co/games/Pokemon-Scarlet-Violet/archives/397325"], ["Bulbapedia: Academy Ace Tournament", "https://bulbapedia.bulbagarden.net/wiki/Academy_Ace_Tournament"], ["Bulbapedia: Amulet Coin", "https://bulbapedia.bulbagarden.net/wiki/Amulet_Coin"]] }
   };
 
+  // Game Corner coins. rows: [game, method, gives]. Slot returns come from running the games' own slot code (tools/coins/make.py); times per spin are estimates.
+  var COINS = {
+    3: { quick: "In FireRed, play the slots: they pay out more than they take, even without timing. In Ruby, Sapphire and Emerald, buy coins with Elite Four money, or play the slots if you're good at stopping on the 7s.",
+      rows: [
+        ["FireRed, Celadon Game Corner", "<strong>Slots, 3 coins a spin.</strong> Press R to bet 3, then stop each reel as a 7 comes in at the top. About 1 spin in 16 is set to pay the 7s, and it stays set until you hit them, so keep aiming.", "300 coins every 15 to 25 spins. Around 10,000 an hour"],
+        ["Same, without timing", "Bet 3 and just press A. Any machine will do: the odds are nearly the same on all of them.", "about 5 coins a spin. Around 4,000 an hour"],
+        ["FireRed, first visit", "<strong>Free coins.</strong> Three people in the Game Corner give 10, 20 and 20. The floor hides 260 more: use the Itemfinder, and don't miss the 100 near the bottom, right of the middle.", "310 coins, once"],
+        ["R/S/E, after the League", "<strong>Buy them.</strong> One Elite Four run with the Amulet Coin pays 64,800.", "3,240 coins a run"],
+        ["R/S/E, before the League", "<strong>Buy them with rematch money.</strong> Winston and Cindy on Route 104 pay 21,600 or more a round.", "1,080 coins a round, later 1,440"],
+        ["R/S/E, Mauville Game Corner", "<strong>Slots, 3 coins a spin, aiming for 7s.</strong> Stop the left reel as a 7 appears in the top row, then the other two on the same color. The machine often slides a near miss into place.", "300 coins every 20 to 35 spins if you stop within about 1/20 of a second. Around 5,000 an hour"],
+        ["R/S/E, same slots, not aiming", "Machines differ and change over time. The best returns 1.7 times what you bet, the worst just breaks even. If you've had almost no wins after 100 spins, switch.", "0 to 2 coins a spin"],
+        ["R/S/E, roulette", "<strong>The 3-coin table.</strong> Bet on a single square next to ones that are already filled. A hit pays 12 times the bet. It's best from 4 to 10 in the morning with a Taillow and a Shroomish in your party, which makes the ball easier to predict.", "up to about 11 coins a ball with perfect timing, 1 without"]
+      ],
+      tips: ["<strong>Coin Case:</strong> in R/S/E, trade Harbor Mail (Slateport's Poké Mart) for it in the house next to Mauville's Poké Mart. In FireRed, a man in the restaurant in Celadon City gives it to you.",
+        "Coins cost 1,000 for 50 or 10,000 for 500 in every game. You can hold 9,999.",
+        "In Mauville, a man gives you 20 coins once, but only if you have none.",
+        "In R/S/E, Reel Time isn't worth waiting for: even with a full power gauge, it gives no spins almost a third of the time.",
+        "<a href=\"#gen3/moves/tms\">Which TMs cost coins</a> is in the Moves tab, with their price in money."],
+      src: [["pret decompilations: slot machine and roulette code", "https://github.com/pret"], ["Dragonfly Cave: roulette", "https://www.dragonflycave.com/mechanics/gen-iii-roulette/"]] },
+    4: { quick: "Buy them. The rich couple on Route 212 pays for 2,440 coins a round, and that beats the slots. Copies of Platinum sold in Europe have no slots at all.",
+      rows: [
+        ["Any version", "<strong>Buy them with Vs. Seeker money.</strong> Rematch the couple on Route 212 (see the table above), then Fly to Veilstone.", "1,080 coins a round at first, 2,440 after Stark Mountain"],
+        ["After the League", "<strong>Buy them with Elite Four money.</strong>", "3,900 coins a run, later 5,000"],
+        ["European Platinum, Korean versions", "<strong>Check the game machines.</strong> They replace the slots. Look at one each day for a few coins.", "5 to 20 coins a day"],
+        ["Other versions", "<strong>Slots.</strong> Press the buttons quickly until a Poké Ball opens and Clefairy comes out. Stop the reels to its clapping and line up three 7s or three Galactic symbols to start a bonus round.", "100 coins, then the bonus"],
+        ["Bonus round", "Clefairy points at a reel before each stop: left is Y, up is B, right is A. Follow it for three Replays every spin. <strong>White moon:</strong> follow it, and you're sure to get another round. <strong>Red moon:</strong> don't follow it, or Clefairy tires.", "210 coins for a perfect round of 15 spins"],
+        ["First visit", "<strong>Free coins</strong> from two men in the Game Corner: 20 from the one south of the counter and 50 from one at the machines.", "70 coins, once"]
+      ],
+      tips: ["<strong>Coin Case:</strong> guess which hand the clown is holding a coin in. He lives in the house in the south-east of Veilstone City.",
+        "The Clefairy in a bonus round matters: a shiny one stays longest, and a Ditto in disguise leaves soonest. You can't choose.",
+        "<strong>TM64 Explosion</strong> needs 10 bonus rounds in a row, then talk to the woman at the counter. In European Platinum she gives it away now and then instead.",
+        "Coins cost 1,000 for 50 or 10,000 for 500."],
+      src: [["Bulbapedia: Veilstone Game Corner", "https://bulbapedia.bulbagarden.net/wiki/Veilstone_Game_Corner"], ["Bulbapedia: Slot machine", "https://bulbapedia.bulbagarden.net/wiki/Slot_machine"], ["GuideStrats: Platinum Game Corner", "https://guidestrats.com/pokemon-platinum-game-corner/"]] }
+  };
+  var NOCOINS = { 5: "Unova has no Game Corner, so there are no coins to collect.", 6: "Kalos has no Game Corner, so there are no coins to collect.", 7: "Alola has no Game Corner, so there are no coins to collect.", 8: "Galar and Hisui have no Game Corner, so there are no coins to collect.", 9: "Paldea has no Game Corner, so there are no coins to collect." };
+  function coins(g) {
+    var c = COINS[g]; if (!c) return '<h2 id="mo-coins">Game Corner coins</h2><p>' + NOCOINS[g] + "</p>";
+    return '<h2 id="mo-coins">Game Corner coins, the fast way</h2><p>' + c.quick + '</p><div class="tablewrap"><table class="stack"><tr><th>Where</th><th>How</th><th>Gives</th></tr>' +
+      c.rows.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + '</td><td data-l="Gives">' + r[2] + "</td></tr>"; }).join("") + "</table></div>" +
+      '<p class="muted small">Hourly figures are estimates for about 4 to 5 seconds a spin.</p><h3>Good to know</h3>' + ul(c.tips) +
+      '<p class="small">' + c.src.map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + "</a>"; }).join(" · ") + "</p>";
+  }
   function ul(a) { return "<ul>" + a.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>"; }
   window.Money = {
     html: function (g, d) {
@@ -130,7 +172,7 @@
           return "<tr><td>" + r[0] + "</td><td>" + r[1] + (r[4] ? '<span class="way"><b>Get there:</b> ' + r[4] + "</span>" : "") + '</td><td data-l="Pays">' + r[2] + '</td><td class="n' + (r[3] ? "" : " none") + '" data-l="Ultra Balls">' + (r[3] ? "≈ " + Math.floor(r[3] / m.ball).toLocaleString("en-US") : "—") + "</td></tr>";
         }).join("") + "</table></div>" +
         '<p class="muted small">Prize money is shown with the Amulet Coin. An Ultra Ball costs ' + m.ball.toLocaleString("en-US") + (g === "8" ? " in Sword and Shield" : "") + ".</p>" +
-        "<h3>Good to know</h3>" + ul(m.tips) +
+        "<h3>Good to know</h3>" + ul(m.tips) + coins(g) +
         '<h3>Sources</h3><p class="small">' + m.src.map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + "</a>"; }).join(" · ") + "</p>";
     }
   };
