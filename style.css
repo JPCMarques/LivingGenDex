@@ -547,3 +547,6 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 .bt-fix input,.bt-fix select{font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
 .bt-fix input{width:4.2rem}
 .wm-team{max-width:min(430px,calc(100vw - 16px))}
+.bt-in{margin:5px 0 0;font-size:.82rem;color:var(--muted)}
+.bt-in b{color:var(--ink)}
+.bt-in:first-child{margin-top:0}

@@ -164,7 +164,7 @@
     var n = el.querySelector(".bt-note"); if (!n) { n = document.createElement("p"); n.className = "bt-note"; el.appendChild(n); }
     var fx = el.querySelector(".bt-fix"); if (fx) fx.remove();
     if (F && hard(F)) advise(el, shown.party, false, F);
-    n.innerHTML = have ? (F.lost ? lostText(F) + " " : F.items.length ? "Healing items to use: " + say(F.items) + ". " : "") + "Follows the whole battle in this order, from full HP. Estimates for average IVs, no EVs and a neutral Nature." : '<button type="button" class="way-btn" data-bt="open">Add your team</button> to see who to use.';
+    n.innerHTML = have ? (F.lost ? lostText(F) + " " : F.items.length ? "Healing items to use: " + say(F.items) + ". " : "") + (F.lost ? "" : line(F)) + (shown.party.length > 1 && !F.lost ? +gen > 5 ? "The order its Pokémon come out is a guess from Black 2's rules: nobody has read the later games' code. " : "The order its Pokémon come out follows the game's own rules and depends on who you have on the field, so it can change if you fight differently. " : "") + "Starts from full HP. Estimates for average IVs, no EVs and a neutral Nature." : '<button type="button" class="way-btn" data-bt="open">Add your team</button> to see who to use.';
     window.dispatchEvent(new Event("resize"));   // the pop-up places itself again
   }
   function tables() {
@@ -201,76 +201,199 @@
     while (gone > 0.5 && o.length < 9) { x = heals(S, gone); if (!x) return null; o.push(x); gone -= x[1]; }
     return o;
   }
+  // ---------- who the trainer sends out, and when it switches ----------
+  // Read from the decompilations: Gen 3 battle_ai_switch_items.c (same rules in Emerald, Ruby, Sapphire and FireRed), Gen 4 trainer_ai.c and
+  // battle_lib.c (Platinum), Gen 5 client.c (Black 2). Every trainer uses them. Bugs that change the pick are kept: 8-bit scores (Gens 3 and 4),
+  // Gen 3 picking the types that take the most damage, Gen 5 looking for Overgrow against Grass moves.
+  // Gens 6-9 have no decompilation: Gen 5's rule for who comes next (what community calculators use), and no switches in the middle of a fight.
+  var TABLE = [0, 9, 10, 12, 11, 14, 1, 3, 4, 2, 13, 6, 5, 7, 15, 16, 8];   // the order of the games' type chart, which matters for rounding
+  function times(t, y) { return y.reduce(function (e, x) { return e * D.chart[t][x] / 2; }, 1); }
+  function kind(F, m) { return +gen > 4 ? m[1] : window.Builder.abil(gen, m, F.a, F.y).t; }
+  function sees(t, B, from) {   // how well the trainer thinks a type does on B; from Gen 5 on it only looks at types
+    var e = times(t, B.y); if (+gen > 4) return e;
+    return B.a === "levitate" && t === 4 && from !== "mold-breaker" || B.a === "wonder-guard" && e <= 1 ? 0 : e;
+  }
+  function supers(F, me, bench) { return F.m.filter(function (m) { return (m[2] !== 2 || bench && +gen === 4) && sees(kind(F, m), me, F.a) > 1; }).length; }   // Gen 4 also counts status moves for Pokémon on the bench
+  function raw(F, m, me) {   // damage in HP the way the games' code does it, highest roll, for a Pokémon that has just fainted
+    var ab = window.Builder.abil(gen, m, F.a, F.y), c = m[2], p = m[2] === 2 ? 0 : m[3] || 1, x = F.s[c ? 3 : 1], y = me.s[c ? 4 : 2];
+    if ({ overgrow: 11, blaze: 9, torrent: 10, swarm: 6 }[F.a] === m[1]) p = Math.floor(p * 1.5);   // "low HP" at 0 HP
+    if (!c && me.a === "intimidate") x = Math.floor(x / 1.5);
+    return Math.floor(Math.floor(Math.floor((Math.floor(2 * F.l / 5) + 2) * p * ab.x * x) / y) / 50) + 2;
+  }
+  function chain(v, t, y) {   // v × effectiveness, rounded down step by step in the chart's order
+var late = t === 14 ? 9 : t === 7 ? 7 : -1;   // listed last for Ice and Ghost attacks
+    TABLE.filter(function (d) { return d !== late; }).concat(late < 0 ? [] : [late]).forEach(function (d) { if (y.indexOf(d) >= 0) v = Math.floor(v * D.chart[t][d] * 5 / 10); });
+    return v;
+  }
+  function strongest(c, me) {   // Gen 5: the highest power × effectiveness among its attacks
+    var b = 0; c.m.forEach(function (m) { if (m[2] !== 2) b = Math.max(b, Math.floor((!m[3] || m[3] < 10 ? 60 : m[3]) * times(m[1], me.y))); }); return b;
+  }
+  function byPower(P, L, me) {   // Gen 5's own sort, which isn't stable
+    var l = L.slice(), w = l.map(function (k) { return strongest(P[k], me); }), i, j, t;
+    for (i = 0; i < l.length; i++) for (j = i + 1; j < l.length; j++) if (w[i] < w[j]) { t = w[i]; w[i] = w[j]; w[j] = t; t = l[i]; l[i] = l[j]; l[j] = t; }
+    return l;
+  }
+  // The next Pokémon after a knockout. L: who's left, in party order; me: my Pokémon on the field; F: the one that fainted; mv: the move that did it.
+  function sendOut(P, L, me, F, mv) {
+    var g = +gen, bad = {}, pick, top;
+    if (L.length < 2) return L[0];
+    if (g > 4) return byPower(P, L, me)[0];
+    for (;;) {   // the best match-up that also has a super effective move
+      pick = -1; top = 0;
+      L.forEach(function (k) {
+        if (bad[k]) return; var y = P[k].y, v = 10;
+        if (g === 3) [me.y[0], me.y[1] == null ? me.y[0] : me.y[1]].forEach(function (t) { v = chain(v, t, y); });
+        else v = (40 * times(y[0], me.y) + 40 * times(y[1] == null ? y[0] : y[1], me.y)) & 255;
+        if (v > top) { top = v; pick = k; }
+      });
+      if (pick < 0) break;
+      if (supers(P[pick], me, true)) return pick;
+      bad[pick] = 1;
+    }
+    var base = g === 3 ? raw(F, mv, me) : 0; pick = L[0]; top = 0;   // or the one whose moves would do the most in the fainted Pokémon's hands
+    L.forEach(function (k) {
+      P[k].m.forEach(function (m) {
+        if (m[2] !== 2 && !m[3]) return;   // moves with varying power are skipped
+        var t = g === 3 ? m[1] : kind(P[k], m), v = g === 3 ? base : raw(F, m, me);
+        if (F.y.indexOf(t) >= 0) v = Math.floor(v * 1.5);
+        if (!(me.a === "levitate" && t === 4)) v = chain(v, t, me.y); else if (g === 4) v = 0;
+        if (g === 4) v &= 255;
+        if (v > top) { top = v & 255; pick = k; }
+      });
+    });
+    return pick;
+  }
+  // The chance that it switches this turn instead of attacking: [[who comes in, chance]]. k: on the field, L: the others in party order,
+  // t: type of the attack that last hit it (Gen 5: only last turn's), or null.
+  function switches(P, L, k, me, t) {
+    var g = +gen, F = P[k], out = {}, rest = 1, act = F.m.filter(function (m) { return m[2] !== 2; }), se = supers(F, me), hits = act.some(function (m) { return sees(kind(F, m), me, F.a) > 0; });
+    if (g > 5 || !L.length || me.a === "shadow-tag" && (g < 5 || F.a !== me.a) || me.a === "arena-trap" && (g < 5 || F.y.indexOf(2) < 0 && F.a !== "levitate") || me.a === "magnet-pull" && F.y.indexOf(8) >= 0) return [];
+    function roll(to, q) { out[to] = (out[to] || 0) + rest * q; rest *= 1 - q; }
+    function gate(q, f) { var keep = rest * (1 - q); rest *= q; f(); rest += keep; }
+    function able(c, low) { return c.m.filter(function (m) { var e = sees(kind(c, m), me, c.a); return m[2] !== 2 && (low === 1 ? e === 1 : e > 1); }).length; }
+    function each(f) { L.forEach(function (c) { f(c, P[c]); }); }
+    if (me.a === "wonder-guard" && !se) { if (g < 5) each(function (c, C) { for (var n = supers(C, me, true); n > 0; n--) roll(c, 2 / 3); }); else if (L.some(function (c) { return supers(P[c], me); })) roll(byPower(P, L, me)[0], 2 / 3); }
+    if (g > 3 && act.length > 1 && !hits) {   // none of its attacks can touch me
+      if (g === 4) { each(function (c, C) { for (var n = able(C); n > 0; n--) roll(c, 2 / 3); }); each(function (c, C) { for (var n = able(C, 1); n > 0; n--) roll(c, 0.5); }); }
+      else if (L.some(function (c) { return able(P[c]); })) roll(byPower(P, L, me)[0], 2 / 3); else if (L.some(function (c) { return able(P[c], 1); })) roll(byPower(P, L, me)[0], 0.5);
+    }
+    if (t == null) return list();
+    var AB = g < 5 ? { 9: ["flash-fire"], 10: ["water-absorb"], 12: ["volt-absorb"] } : { 9: ["flash-fire"], 10: ["water-absorb", "storm-drain", "dry-skin"], 12: ["volt-absorb", "motor-drive", "lightning-rod"], 11: ["overgrow"] };
+    if (AB[t] && AB[t][0] !== F.a) gate(se ? g < 5 ? 1 / 3 : 2 / 3 : 1, function () {
+      if (g < 5) each(function (c, C) { if (C.a === AB[t][0]) roll(c, 0.5); });
+      else AB[t].forEach(function (x) { var c = L.filter(function (c) { return P[c].a === x; })[0]; if (c != null) roll(c, 0.5); });
+    });
+    gate(se ? Math.pow(0.1, g < 5 ? se : 1) : 1, function () {   // a teammate that takes my last attack better and has something super effective
+      if (g < 5) [0, 1].forEach(function (half) { each(function (c, C) { var e = sees(t, C); if (half ? e > 0 && e < 1 : !e) for (var n = supers(C, me, true); n > 0; n--) roll(c, half ? 1 / 3 : 0.5); }); });
+      else each(function (c, C) { var e = times(t, C.y); if (e < 1 && supers(C, me)) roll(c, e ? 1 / 3 : 0.5); });
+    });
+    return list();
+    function list() { return Object.keys(out).map(function (c) { return [+c, out[c]]; }).filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; }); }
+  }
+
   // Looks for the cheapest way to win from full HP: who fights, for how long, when to switch, heal or revive. Damage adds up, a switch or an item in
   // the middle of a fight gives the opponent a free hit, and after a knockout (either side) the next Pokémon comes in for free. Beam search over turns.
-  // after: healed with items afterwards too (the League), so what's left counts. Returns {steps: [[event]] per opponent, hp, items, lost}.
+  // The trainer picks its next Pokémon with sendOut(), looking at whoever I have on the field. A switch in the middle of a fight happens on the turn
+  // where the chances of switches() add up to at least half; it's only counted when I attack, so no item or switch is planned as if it were free.
+  // after: healed with items afterwards too (the League), so what's left counts. Returns {steps: [[event]] per opponent, order, hp, items, lost}.
   function battle(P, after, who, wide) {
-    var team = who || mine(), far = 0, S = P.shop || [], n = team.length, K = P.length;
+    var team = who || mine(), far = 0, S = P.shop || [], n = team.length, K = P.length, memo = {};
     var best = null, A = P.map(function (f) { return team.map(function (me) { return plan(me, f); }); }), H = P.map(function (f) { return team.map(function (me) { return hit(f, me); }); });
-    var revive = S.filter(function (x) { return !x[1]; })[0], beam = [{ hp: team.map(function () { return 1; }), at: -1, k: 0, left: 1, cost: 0, log: null, used: 0 }];
+    var revive = S.filter(function (x) { return !x[1]; })[0], beam = [{ hp: team.map(function () { return 1; }), at: -1, k: 0, left: P.map(function () { return 1; }), ord: P.map(function (_, i) { return i; }), t: null, stay: 1, cost: 0, log: null, used: 0 }];
     function step(s, o) {   // under 5% HP counts as fainted: one high damage roll would do it
-       return { hp: o.hp || s.hp, at: o.at == null ? s.at : o.at, k: o.k == null ? s.k : o.k, left: o.left == null ? s.left : o.left, cost: s.cost + 0.02 + (o.cost || 0), used: s.used + (o.used || 0), log: o.ev ? { p: s.log, e: o.ev } : s.log }; }
+       return { hp: o.hp || s.hp, at: o.at == null ? s.at : o.at, k: o.k == null ? s.k : o.k, left: o.left || s.left, ord: o.ord || s.ord, t: o.t === undefined ? s.t : o.t, stay: o.stay == null ? s.stay : o.stay, cost: s.cost + 0.02 + (o.cost || 0), used: s.used + (o.used || 0), log: o.ev ? { p: s.log, e: o.ev } : s.log }; }
     function put(hp, i, v) { var h = hp.slice(); h[i] = v < 0.05 ? 0 : v; return h; }
+    function others(s, left) { return s.ord.filter(function (k) { return k !== s.k && left[k] > 0; }); }
+    function moved(s, to) {   // Gen 5 swaps the two in the party, which settles later ties
+      if (+gen < 5) return s.ord; var o = s.ord.slice(), i = o.indexOf(to), j = o.indexOf(s.k); o[i] = s.k; o[j] = to; return o; }
+    function next1(s, left, a, mv) { var L = others(s, left), key = "n" + s.k + "," + a + "," + mv[0] + "," + L; return key in memo ? memo[key] : (memo[key] = sendOut(P, L, team[a], P[s.k], mv)); }
+    function odds(s) { var L = others(s, s.left), key = "s" + s.k + "," + s.at + "," + s.t + "," + L; return memo[key] || (memo[key] = switches(P, L, s.k, team[s.at], s.t)); }
+    function on(k, a, r) { var key = "d" + k + "," + a + "," + r.mv[0]; if (key in memo) return memo[key]; var x = damage(team[a], r.mv, P[k]); return (memo[key] = x ? x.d * x.a * (/^(Charges|Takes two turns)/.test(r.mv[10] || "") ? 0.5 : 1) : 0); }
     function end(s) {
       var c = 0; s.hp.forEach(function (h, i) {
         if (after) { var r = refill(team[i], h, S); c += r ? r.reduce(function (a, x) { return a + worth(x); }, 0) : 3; } else c += h <= 0 ? 1.4 : (1 - h) * 0.3;
       });
       if (!best || s.cost + c < best.total) { best = s; best.total = s.cost + c; }
     }
-    function guess(s) { var g = s.cost + (K - s.k - 1 + s.left) * 1.4; s.hp.forEach(function (h) { g += h <= 0 ? 1.7 : (1 - h) * 1.1; }); return g; }
+    function todo(s) { return s.left.reduce(function (a, x) { return a + x; }, 0); }
+    function guess(s) { var g = s.cost + todo(s) * 1.4; s.hp.forEach(function (h) { g += h <= 0 ? 1.7 : (1 - h) * 1.1; }); return g; }
+    function down(s, left, a, r, o) {   // the opponent on the field has fainted: who's next
+      o.left = left; o.at = -1; o.t = null; o.stay = 1;
+      var to = next1({ k: o.k == null ? s.k : o.k, ord: o.ord || s.ord }, left, a, r.mv); if (to == null) { o.k = K; return o; }
+      o.ord = moved({ k: o.k == null ? s.k : o.k, ord: o.ord || s.ord }, to); o.k = to; return o;
+    }
     for (var turn = 0; turn < 70 && beam.length; turn++) {
       var next = [];
       beam.forEach(function (s) {
-        var k = s.k, i, h;
+        var k = s.k, i, h, left = s.left[k], last = +gen > 4 ? null : s.t;
         if (s.at < 0) {   // free choice: the start, or after a knockout
-          for (i = 0; i < n; i++) if (s.hp[i] > 0 && (A[k][i] || revive || s.left < 1)) next.push(step(s, { at: i, cost: -0.02 }));
+          for (i = 0; i < n; i++) if (s.hp[i] > 0 && (A[k][i] || revive || left < 1)) next.push(step(s, { at: i, cost: -0.02 }));
           return;
         }
         var a = s.at, r = A[k][a], hurt = H[k][a];
         if (r) {   // attack once
-          var left = s.left - r.d * (r.lo === 1 && r.hi === 1 && r.d > 0.9 ? 1.1 : 1), won = left <= 0.02;
-          h = s.hp[a] - (won && r.first ? 0 : hurt);
-          if (h < 0.05 && won && !r.first) { left = s.left; won = false; }   // it goes down before it can finish the job
-          if (r.boom) h = 0;
-          var hp = put(s.hp, a, h), dead = hp[a] <= 0;
-          next.push(step(s, { hp: hp, left: won ? 1 : left, k: won ? k + 1 : k, at: won || dead ? -1 : a, ev: { k: k, t: "hit", i: a, r: r, from: s.hp[a], to: hp[a], won: won } }));
+          var w = odds(s), stay = s.stay * (1 - w.reduce(function (x, y) { return x + y[1]; }, 0)), t = kind(team[a], r.mv), hp, L2, o;
+          if (w.length && stay <= 0.5001) {   // it switches, and the one coming in takes the attack
+            var j = w[0][0], d = on(j, a, r); L2 = s.left.slice(); L2[j] -= d; if (L2[j] <= 0.02) L2[j] = 0;
+            hp = r.boom ? put(s.hp, a, 0) : s.hp;
+            o = { hp: hp, at: r.boom ? -1 : a, k: j, ord: moved(s, j), left: L2, t: d ? t : null, stay: 1, ev: { k: k, t: "foe", to: j, i: a, r: r, p: 1 - stay, was: s.left[j], left: L2[j] } };
+            next.push(step(s, L2[j] ? o : down(s, L2, a, r, o))); 
+          } else {
+            left -= r.d * (r.lo === 1 && r.hi === 1 && r.d > 0.9 ? 1.1 : 1); var won = left <= 0.02;
+            h = s.hp[a] - (won && r.first ? 0 : hurt);
+            if (h < 0.05 && won && !r.first) { left = s.left[k]; won = false; }   // it goes down before it can finish the job
+            if (r.boom) h = 0;
+            hp = put(s.hp, a, h); var dead = hp[a] <= 0; L2 = s.left.slice(); L2[k] = won ? 0 : left;
+            o = { hp: hp, left: L2, at: dead ? -1 : a, t: left < s.left[k] ? t : last, stay: stay, ev: { k: k, t: "hit", i: a, r: r, from: s.hp[a], to: hp[a], won: won, risk: w.length ? [w[0][0], 1 - stay] : null } };
+            next.push(step(s, won ? down(s, L2, a, r, o) : o));
+          }
         }
         for (i = 0; i < n; i++) if (i !== a && s.hp[i] > 0 && A[k][i]) {   // switch: the one coming in takes the hit
-          h = put(s.hp, i, s.hp[i] - H[k][i]); if (h[i] > 0) next.push(step(s, { hp: h, at: i, cost: 0.05, ev: { k: k, t: "swap", i: i, from: s.hp[i], to: h[i] } }));
+          h = put(s.hp, i, s.hp[i] - H[k][i]); if (h[i] > 0) next.push(step(s, { hp: h, at: i, t: last, cost: 0.05, ev: { k: k, t: "swap", i: i, from: s.hp[i], to: h[i] } }));
         }
         if (s.used < 12) for (i = 0; i < n; i++) {   // an item, on anyone: the one in battle takes the hit
           var x, v;
           if (s.hp[i] <= 0) { if (!revive) continue; x = revive; v = 0.5; } else { if (s.hp[i] > 0.75) continue; x = heals(S, (1 - s.hp[i]) * team[i].s[0]); if (!x) continue; v = Math.min(1, s.hp[i] + x[1] / team[i].s[0]); }
           h = put(s.hp, i, v); var before = h[a]; h[a] = h[a] - hurt < 0.05 ? 0 : h[a] - hurt;
           if (i === a && h[a] <= s.hp[a]) continue;   // it would hit harder than the item heals
-          next.push(step(s, { hp: h, at: h[a] <= 0 ? -1 : a, used: 1, cost: worth(x), ev: { k: k, t: "item", i: i, x: x[0], a: a, was: s.hp[i], got: v, from: before, to: h[a] } }));
+          next.push(step(s, { hp: h, at: h[a] <= 0 ? -1 : a, t: last, used: 1, cost: worth(x), ev: { k: k, t: "item", i: i, x: x[0], a: a, was: s.hp[i], got: v, from: before, to: h[a] } }));
         }
       });
       var seen = {}; beam = [];
-      next.forEach(function (s) { if (s.k >= K) end(s); else { s.g = guess(s); far = Math.max(far, s.k + 1 - s.left); } });
+      next.forEach(function (s) { if (s.k >= K) end(s); else { s.g = guess(s); far = Math.max(far, K - todo(s)); } });
       next.filter(function (s) { return s.k < K && s.hp.some(function (h) { return h > 0; }) && (!best || s.cost < best.total); }).sort(function (x, y) { return x.g - y.g; }).some(function (s) {
-        var key = s.k + "," + s.at + "," + Math.round(s.left * 12) + "," + s.hp.map(function (h) { return Math.ceil(h * 12); }).join(".");
+        var key = s.k + "," + s.at + "," + s.t + "," + Math.round(s.stay * 6) + "," + s.left.map(function (h) { return Math.ceil(h * 12); }).join(".") + "," + s.hp.map(function (h) { return Math.ceil(h * 12); }).join(".");
         if (seen[key]) return; seen[key] = 1; beam.push(s); return beam.length >= (wide || 160);
       });
     }
-    var out = { team: team, S: S, steps: P.map(function () { return []; }), lost: !best, far: far, items: [], hp: best ? best.hp : null };
+    var out = { team: team, S: S, P: P, steps: P.map(function () { return []; }), order: [], lost: !best, far: far, items: [], hp: best ? best.hp : null };
     if (!best) return out;
     var L = []; for (var l = best.log; l; l = l.p) L.unshift(l.e);
+    var came = null;
     L.forEach(function (e) {
       var o = out.steps[e.k], p = o[o.length - 1];
+      if (out.order[out.order.length - 1] !== e.k) { out.order.push(e.k); o.push(p = { t: "in", k: e.k, no: out.order.length, by: came }); } came = null;
       if (e.t === "item") out.items.push(e.x);
-      if (e.t === "hit" && p && p.t === "hit" && p.i === e.i) { p.to = e.to; p.n++; p.won = e.won; } else { e.n = 1; o.push(e); }
+      if (e.t === "foe") { came = e; if (!e.left) { out.order.push(e.to); out.steps[e.to].push({ t: "in", k: e.to, no: out.order.length, by: e, out: 1 }); came = null; } }
+      if (e.t === "hit" && p && p.t === "hit" && p.i === e.i) { p.to = e.to; p.n++; p.won = e.won; p.risk = e.risk || p.risk; } else { e.n = 1; o.push(e); }
     });
     return out;
   }
+  function nth(n) { return n + (n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10 === 2 && n % 100 !== 12 ? "nd" : n % 10 === 3 && n % 100 !== 13 ? "rd" : "th"); }
   function pc(h) { return h <= 0 ? "0" : Math.max(1, Math.round(h * 20) * 5) + "%"; }
   function face(me, w) { return '<img src="' + SPR + me.id + '.png" alt="" width="' + w + '" height="' + w + '">'; }
+  function line(F) {   // the order in one line, when it isn't simply the party's
+    return F.order.some(function (k, i) { return k !== i; }) ? "<b>Order:</b> " + F.order.map(function (k) { return esc(F.P[k].n); }).join(" → ") + ". " : "";
+  }
+  function chance(p) { return Math.max(5, Math.round(p * 20) * 5) + "%"; }
   function stepHtml(F, k) {   // what to do against the k-th opponent
     return F.steps[k].map(function (e) {
       var me = F.team[e.i];
+      if (e.t === "in") return F.P.length < 2 ? "" : '<p class="bt-in"><b>' + (e.by ? "Comes in " : "Sent out ") + nth(e.no) + "</b>" + (e.by ? " by a switch, " + (e.out ? "and faints to " : e.by.left < e.by.was ? "HP " + pc(e.by.left) + " after " : "unhurt by ") + esc(e.by.r.mv[0]) : "") + "</p>";
+      if (e.t === "foe") return '<p class="bt-pick do">' + face(me, 28) + "<span><b>" + esc(me.n) + '</b> use <b class="bt-mv">' + esc(e.r.mv[0]) + "</b> <small>" + chance(e.p) + " chance that it has switched to " + esc(F.P[e.to].n) + " by now, which then takes the hit. If not, keep attacking</small></span></p>";
       if (e.t === "swap") return '<p class="bt-pick do">' + face(me, 28) + "<span>Switch to <b>" + esc(me.n) + "</b> <small>takes a free hit, HP " + pc(e.from) + " → " + pc(e.to) + "</small></span></p>";
       if (e.t === "item") { var a = F.team[e.a], self = e.a === e.i; return '<p class="bt-pick do">' + face(me, 28) + '<span>Use <b class="bt-mv">' + e.x + "</b> on <b>" + esc(me.n) + "</b> <small>" + (e.was > 0 ? "HP " + pc(e.was) + " → " + pc(e.got) : "back at half HP") + "; " + (self ? "the free hit leaves " + (e.to > 0 ? pc(e.to) : "it fainted") : esc(a.n) + " takes the free hit" + (e.to > 0 ? ", HP " + pc(e.to) : " and faints")) + "</small></span></p>"; }
-      return '<p class="bt-pick">' + face(me, 28) + "<span><b>" + esc(me.n) + '</b> use <b class="bt-mv">' + esc(e.r.mv[0]) + "</b> <small>" + e.n + (e.n > 1 ? " turns" : " turn") + (e.from === e.to ? ", takes no damage" : ", HP " + pc(e.from) + " → " + (e.to > 0 ? pc(e.to) : "faints")) + "</small></span></p>";
+      return '<p class="bt-pick">' + face(me, 28) + "<span><b>" + esc(me.n) + '</b> use <b class="bt-mv">' + esc(e.r.mv[0]) + "</b> <small>" + e.n + (e.n > 1 ? " turns" : " turn") + (e.from === e.to ? ", takes no damage" : ", HP " + pc(e.from) + " → " + (e.to > 0 ? pc(e.to) : "faints")) + (e.risk && e.risk[1] >= 0.045 ? "; may switch to " + esc(F.P[e.risk[0]].n) + " (" + chance(e.risk[1]) + ")" : "") + "</small></span></p>";
     }).join("");
   }
   function count(L) { var n = {}; L.forEach(function (i) { n[i] = (n[i] || 0) + 1; }); return stock(0, 0, 0, 0).map(function (x) { return x[0]; }).reverse().filter(function (i) { return n[i]; }).map(function (i) { return [i, n[i]]; }); }
@@ -294,6 +417,7 @@
         var F = battle(P, L && !last), html = "", rest = [], ok = true, later = [];
         w.querySelectorAll(".bt-cell").forEach(function (c, i) { if (i) c.innerHTML = F.lost ? pickHtml(P[i - 1], true) : stepHtml(F, i - 1); });
         if (F.lost) html = "<p>" + lostText(F) + "</p>"; else if (F.items.length) html = "<p><b>During the battle:</b> use " + say(F.items) + ".</p>";
+        if (L && !F.lost && line(F)) html = "<p>" + line(F) + "</p>" + html;
         if (L) {
           shopL = P.shop; if (F.lost) bad.push(who); else every = every.concat(F.items);
           if (!F.lost && !last) {
@@ -305,7 +429,7 @@
         if (html) {
           var next = w.nextElementSibling; while (next && !/^H[23]$/.test(next.tagName)) next = next.nextElementSibling;
           if (!L) next = w.nextElementSibling;
-          var bx = block(next, "bt-after"); bx.innerHTML = "<h4>" + (hard(F) ? "Trouble ahead" : "Healing items") + (L ? ": " + esc(who) : "") + "</h4>" + html;
+          var bx = block(next, "bt-after"); bx.innerHTML = "<h4>" + (hard(F) ? "Trouble ahead" : L ? "Battle plan" : "Healing items") + (L ? ": " + esc(who) : "") + "</h4>" + html;
           if (hard(F)) advise(bx, P, L && !last, F);
         } else { var e = L ? null : w.nextElementSibling; if (e && e.classList.contains("bt-after")) e.remove(); }
       }
@@ -317,7 +441,7 @@
       var cost = every.reduce(function (a, i) { return a + shopL.filter(function (y) { return y[0] === i; })[0][2]; }, 0);
       block(h, "bt-bring").innerHTML = "<h4>Healing items for the whole League</h4><p>" + (every.length ? "With your team, about " + say(every) + ", during and between fights (" + cost.toLocaleString("en-US") + " at the League's shop)." : bad.length ? "Not counted yet." : "None needed.") +
         (bad.length ? " Your team would probably lose to " + bad.join(", ").replace(/, ([^,]*)$/, " and $1") + ", so " + (bad.length > 1 ? "those fights aren't" : "that fight isn't") + " counted." : "") +
-        '</p><p class="small muted">Follows the steps in the tables, starting each fight at full HP. Estimates at average damage, average IVs and no EVs. The order of its Pokémon can change, and critical hits, status problems and the opponents\' own healing aren\'t counted, so bring a few extra.</p>';
+        '</p><p class="small muted">Follows the steps in the tables, starting each fight at full HP. Estimates at average damage, average IVs and no EVs. The order their Pokémon come out follows the game\'s own rules, so it changes if you use other Pokémon than the ones shown. Critical hits, status problems and the opponents\' own healing aren\'t counted, so bring a few extra.</p>';
     }
     one(0);
   }
@@ -644,5 +768,5 @@
   window.addEventListener("hashchange", function () { setTimeout(function () { if (now() !== gen) draw(); tables(); }, 0); });
   document.addEventListener("DOMContentLoaded", function () { draw(); tables(); });
   window.addEventListener("storage", function (e) { if (e.key === KEY) { all = load(); draw(); tables(); } });
-  window.Battle = { popup: popup, tables: tables, _: { damage: damage, plan: plan, mine: mine, party: party, battle: battle, expAt: expAt } };
+  window.Battle = { popup: popup, tables: tables, _: { damage: damage, plan: plan, mine: mine, party: party, battle: battle, sendOut: sendOut, switches: switches, raw: raw, fighter: fighter, expAt: expAt } };
 })();
