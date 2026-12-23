@@ -90,6 +90,17 @@
       b.addEventListener("click", function (e) { e.stopPropagation(); info.textContent = no + ": " + p[2]; pick(box, b); });
       box.appendChild(b);
     });
+    // Tap areas are bigger than the dots and overlap where trainers stand side by side: give the tap to the closest one.
+    box.addEventListener("click", function (e) {
+      if (!e.isTrusted || !e.detail || !e.target.closest(".wm-mk,.wm-pin")) return;
+      var best = null, bd = 1e9;
+      box.querySelectorAll(".wm-mk,.wm-pin").forEach(function (b) {
+        var r = b.getBoundingClientRect(); if (!r.width) return;
+        var d = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) - r.width / 2;
+        if (d < bd) { bd = d; best = b; }
+      });
+      if (best && best !== e.target) { e.stopPropagation(); e.preventDefault(); best.click(); }
+    }, true);
     return box;
   }
   function pick(box, b) {
