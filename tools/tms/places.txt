@@ -1,0 +1,1098 @@
+# One block per game list: "== gen | name | PokeAPI version group | note". Rows: "number place | how".
+# how: $n money, Cn Game Corner coins, BPn, Wn Watts, LPn; "r text" = can be had again and again; nothing = only once.
+== 3 | Emerald | 6 | used
+01 Route 115, north end | r Pickup, rare at Lv. 71–90
+02 Meteor Falls, B1F back room
+03 Sootopolis Gym, from Juan
+04 Mossdeep Gym, from Tate and Liza
+05 Route 114, from the man with the Poochyena
+06 Fiery Path, behind boulders (Strength)
+07 Shoal Cave, ice room at low tide
+08 Dewford Gym, from Brawly
+09 Route 104, from the boy near the flower shop
+10 Slateport market; also a guessing game in a Fortree house | $3000
+11 Scorched Slab, Route 120 (Surf)
+12 Trick House, Route 110: prize of the 5th puzzle
+13 Mauville Game Corner; also Abandoned Ship, storage room | C4000
+14 Lilycove Department Store 4F | $5500
+15 Lilycove Department Store 4F | $7500
+16 Lilycove Department Store 4F | $3000
+17 Lilycove Department Store 4F | $3000
+18 Abandoned Ship, hidden rooms (Dive)
+19 Route 123, from the girl who likes Grass types
+20 Lilycove Department Store 4F | $3000
+21 Pacifidlog house: show a Pokémon that dislikes you | r once a week
+22 Safari Zone, north-west area (Mach Bike)
+23 Meteor Falls 1F
+24 Mauville Game Corner; also from Wattson after New Mauville | C4000
+25 Lilycove Department Store 4F | $5500
+26 Seafloor Cavern, last room | r Pickup, rare from Lv. 91
+27 Pacifidlog house: show a Pokémon that likes you; also Fallarbor, Cozmo's house | r once a week
+28 Route 114, Fossil Maniac's house
+29 Mauville Game Corner; also Victory Road B1F | C3500
+30 Mt. Pyre 6F
+31 Sootopolis, a house
+32 Mauville Game Corner; also hidden on Route 113 | C1500
+33 Lilycove Department Store 4F | $3000
+34 Mauville Gym, from Wattson
+35 Mauville Game Corner | C4000
+36 Dewford Hall, from the Sludge Bomb fan
+37 Route 111 desert (Go-Goggles)
+38 Lilycove Department Store 4F | $5500
+39 Rustboro Gym, from Roxanne
+40 Fortree Gym, from Winona
+41 Slateport Battle Tent
+42 Petalburg Gym, from Norman
+43 Slateport market; also from the man on Route 111 | $3000
+44 Lilycove, a house | r Pickup, rare at Lv. 51–70
+45 Verdanturf Battle Tent
+46 Slateport, Oceanic Museum: the grunt inside
+47 Granite Cave, from Steven
+48 Mt. Pyre, outside near the top
+49 S.S. Tidal, after the League
+50 Lavaridge Gym, from Flannery
+== 3 | Ruby, Sapphire | 5 | used
+01 Route 115, north end
+02 Meteor Falls, B1F back room
+03 Sootopolis Gym, from Wallace
+04 Mossdeep Gym, from Tate and Liza
+05 Route 114, from the man with the Poochyena
+06 Fiery Path, behind boulders (Strength)
+07 Shoal Cave, ice room at low tide
+08 Dewford Gym, from Brawly
+09 Route 104, from the boy near the flower shop
+10 Slateport market; also a guessing game in a Fortree house | $3000
+11 Scorched Slab, Route 120 (Surf)
+12 Trick House, Route 110: puzzle prize
+13 Mauville Game Corner; also Abandoned Ship, storage room | C4000
+14 Lilycove Department Store 4F | $5500
+15 Lilycove Department Store 4F | $7500
+16 Lilycove Department Store 4F | $3000
+17 Lilycove Department Store 4F | $3000
+18 Abandoned Ship, hidden rooms (Dive)
+19 Route 123, from the girl who likes Grass types
+20 Lilycove Department Store 4F | $3000
+21 Pacifidlog house: show a Pokémon that dislikes you | r once a week
+22 Safari Zone, north-west area (Mach Bike)
+23 Meteor Falls 1F
+24 Mauville Game Corner; also from Wattson after New Mauville | C4000
+25 Lilycove Department Store 4F | $5500
+26 Seafloor Cavern, last room
+27 Pacifidlog house: show a Pokémon that likes you; also Fallarbor, Cozmo's house | r once a week
+28 Route 114, Fossil Maniac's house
+29 Mauville Game Corner; also Victory Road B1F | C3500
+30 Mt. Pyre 6F
+31 Sootopolis, a house
+32 Mauville Game Corner; also hidden on Route 113 | C1500
+33 Lilycove Department Store 4F | $3000
+34 Mauville Gym, from Wattson
+35 Mauville Game Corner | C4000
+36 Dewford Hall, from the Sludge Bomb fan
+37 Route 111 desert (Go-Goggles)
+38 Lilycove Department Store 4F | $5500
+39 Rustboro Gym, from Roxanne
+40 Fortree Gym, from Winona
+41 Slateport Contest Hall
+42 Petalburg Gym, from Norman
+43 Slateport market; also from the man on Route 111 | $3000
+44 Lilycove, a house
+45 Verdanturf Contest Hall
+46 Slateport, Oceanic Museum: the grunt inside
+47 Granite Cave, from Steven
+48 Mt. Pyre, outside near the top
+49 S.S. Tidal, after the League
+50 Lavaridge Gym, from Flannery
+== 3 | FireRed | 7 | used
+01 Silph Co. 5F
+02 Victory Road 1F
+03 Cerulean Gym, from Misty
+04 Saffron Gym, from Sabrina
+05 Celadon Department Store 2F; also Route 4 | $1000
+06 Fuchsia Gym, from Koga
+07 Victory Road 2F
+08 Silph Co. 7F
+09 Mt. Moon 1F
+10 Nowhere else in the game | r Pickup, 5% of finds
+11 Safari Zone, east area
+12 Rocket Hideout B2F
+13 Celadon Game Corner | C4000
+14 Pokémon Mansion B1F
+15 Celadon Department Store 2F | $7500
+16 Celadon Department Store roof: give the girl a drink
+17 Power Plant
+18 Route 15
+19 Celadon Gym, from Erika
+20 Celadon Department Store roof: give the girl a drink
+21 Rocket Hideout B3F
+22 Pokémon Mansion B1F
+23 Celadon Game Corner | C3500
+24 Celadon Game Corner | C4000
+25 Power Plant
+26 Viridian Gym, from Giovanni
+27 Route 12 gate, upper floor
+28 Celadon Department Store 2F; also Cerulean City, from the Rocket thief | $2000
+29 Saffron City, Mr. Psychic's house
+30 Celadon Game Corner | C4500
+31 Celadon Department Store 2F; also S.S. Anne 1F | $3000
+32 Safari Zone, west area
+33 Celadon Department Store roof: give the girl a drink
+34 Vermilion Gym, from Lt. Surge
+35 Celadon Game Corner | C4000
+36 Five Island, Rocket Warehouse
+37 Victory Road 2F
+38 Cinnabar Gym, from Blaine
+39 Pewter Gym, from Brock
+40 Route 9
+41 Silph Co. 4F
+42 Five Island, Memorial Pillar
+43 Celadon Department Store 2F; also Route 25 | $3000
+44 S.S. Anne B1F
+45 Celadon Department Store 2F; also Route 24 | $3000
+46 Mt. Moon B2F
+47 Safari Zone, north area
+48 Route 12
+49 Rocket Hideout B4F
+50 Victory Road 3F
+== 4 | Platinum | 9 | used
+01 Oreburgh Gate B1F | r Pickup, rare at Lv. 71–90
+02 Mt. Coronet, top cave on the Route 211 side (Rock Climb)
+03 Ravaged Path (Surf)
+04 Battle Frontier | BP48
+05 Route 213, north-west (Rock Climb)
+06 Battle Frontier; also Route 212 (south) | BP32
+07 Route 217, in the snow
+08 Battle Frontier | BP48
+09 Route 204, north part
+10 Veilstone Game Corner | C6000
+11 Route 212 (north), west side (Cut or Surf)
+12 Route 211 (west) (Rock Smash)
+13 Veilstone Game Corner; also Route 216 | C10000
+14 Veilstone Department Store; also Lake Acuity | $5500
+15 Veilstone Department Store | $7500
+16 Veilstone Department Store | $2000
+17 Veilstone Department Store | $2000
+18 Route 223, on the water
+19 Route 209, south-east (Surf)
+20 Veilstone Department Store | $2000
+21 Veilstone Game Corner; also Galactic HQ 3F | C8000
+22 Veilstone Department Store | $3000
+23 Iron Island B2F
+24 Veilstone Game Corner; also outside Valley Windworks (Surf) | C10000
+25 Veilstone Department Store; also Lake Valor | $5500
+26 Battle Frontier; also Wayward Cave, hidden entrance | BP80
+27 Veilstone Game Corner; also from Rowan in Sandgem and Lost Tower 4F | C8000
+28 Ruin Maniac Cave, Route 214
+29 Veilstone Game Corner; also Route 211 (east) | C10000
+30 Battle Frontier; also Route 210 (north) | BP64
+31 Battle Frontier; also Oreburgh Gate B1F (Surf) | BP40
+32 Veilstone Game Corner; also Wayward Cave 1F | C4000
+33 Veilstone Department Store | $2000
+34 Route 215
+35 Veilstone Game Corner; also Fuego Ironworks | C10000
+36 Battle Frontier; also Galactic HQ B2F | BP80
+37 Route 228
+38 Veilstone Department Store; also Lake Verity | $5500
+39 Ravaged Path (Rock Smash)
+40 Battle Frontier; also Route 213 (Rock Smash) | BP40
+41 Victory Road 1F (Rock Climb)
+42 Survival Area, south house
+43 Amity Square, south side
+44 Veilstone Game Corner | C6000
+45 Battle Frontier; also Amity Square | BP32
+46 Eterna City, north-east (Cut)
+47 Route 209 (Cut)
+48 Canalave City, south-east house
+49 Galactic HQ 1F
+50 Stark Mountain, inside
+51 Route 210 (south), from a person
+52 Veilstone Department Store | $5500
+53 Battle Frontier; also Route 226 | BP64
+54 Veilstone Department Store | $2000
+55 Pastoria Gym, from Crasher Wake
+56 Route 222, from a person
+57 Sunyshore Gym, from Volkner
+58 Veilstone Game Corner | C2000
+59 Battle Frontier; also Victory Road B1F | BP80
+60 Veilstone Gym, from Maylene
+61 Battle Frontier | BP32
+62 Route 212 (south), on a ledge (Bicycle)
+63 Veilstone City, from a person in the south-west
+64 Veilstone Game Corner: win 10 bonus rounds in a row
+65 Hearthome Gym, from Fantina
+66 Route 215, from a person
+67 Eterna City, condominiums
+68 Veilstone Game Corner | C20000
+69 Mt. Coronet, Route 211 side
+70 Veilstone Department Store; also Oreburgh Gate B1F | $1000
+71 Battle Frontier; also Victory Road 2F | BP80
+72 Snowpoint Gym, from Candice
+73 Battle Frontier | BP32
+74 Veilstone Game Corner | C15000
+75 Veilstone Game Corner | C4000
+76 Oreburgh Gym, from Roark
+77 Route 211 (east), from a person
+78 Route 204, north part, from a person (Cut)
+79 Victory Road 2F (Strength, Rock Climb)
+80 Mt. Coronet 2F (Surf, Rock Climb)
+81 Battle Frontier; also Route 221 | BP64
+82 Outside Eterna Forest, north side (Cut)
+83 Veilstone Department Store | $2000
+84 Route 212 (south) (Surf)
+85 Valor Lakefront (Rock Climb)
+86 Eterna Gym, from Gardenia
+87 Pokémon Mansion, office
+88 Floaroma Town, middle house
+89 Veilstone Game Corner; also Canalave City (Surf) | C6000
+90 Veilstone Game Corner; also Old Chateau | C2000
+91 Canalave Gym, from Byron
+92 Route 213, from the clown in a house
+== 4 | Diamond, Pearl | 8 | used
+@ Platinum
+04 Battle Park | BP48
+06 Battle Park; also Route 212 (south) | BP32
+07 Route 212 (south) house: 10 Green Shards; also Route 217 | r shards from the Underground
+08 Battle Park | BP48
+10 Veilstone Game Corner; also Trainers' School, Jubilife | C6000
+11 Route 212 (south) house: 10 Red Shards; also Route 212 (north) | r shards from the Underground
+18 Route 212 (south) house: 10 Blue Shards; also Route 223 | r shards from the Underground
+21 Veilstone Game Corner; also Galactic Warehouse | C8000
+26 Battle Park; also Wayward Cave, hidden entrance | BP80
+30 Battle Park; also Route 210 | BP64
+31 Battle Park; also Oreburgh Gate B1F (Surf) | BP40
+36 Battle Park; also Galactic Warehouse | BP80
+37 Route 212 (south) house: 10 Yellow Shards; also Route 228 | r shards from the Underground
+40 Battle Park; also Route 213 (Rock Smash) | BP40
+45 Battle Park; also Amity Square | BP32
+49 Galactic Warehouse
+53 Battle Park; also Route 226 | BP64
+59 Battle Park; also Victory Road B1F | BP80
+61 Battle Park | BP32
+71 Battle Park; also Victory Road 2F | BP80
+73 Battle Park | BP32
+81 Battle Park; also Route 221 | BP64
+== 5 | Black 2, White 2 | 14 | keep
+01 Victory Road, near the entrance
+02 Dragonspiral Tower, upper floor
+03 Giant Chasm, outdoor area
+04 Striaton City, Pokémon Center shop | $80000
+05 Route 23
+06 Seaside Cave
+07 Mistralton City, Pokémon Center shop | $50000
+08 Striaton City, Pokémon Center shop | $80000
+09 Virbank Gym, from Roxie
+10 Pokémon World Tournament | BP18
+11 Mistralton City, Pokémon Center shop | $50000
+12 Route 23, after the boulder puzzle
+13 Giant Chasm, cave
+14 Lacunosa Town, Pokémon Center shop | $70000
+15 Shopping Mall Nine, Route 9 | $90000
+16 Nimbasa City, Pokémon Center shop | $30000
+17 Pokémon World Tournament | BP6
+18 Mistralton City, Pokémon Center shop | $50000
+19 Route 18
+20 Pokémon World Tournament | BP6
+21 Floccesy Ranch, after finding the lost Herdier
+22 Pinwheel Forest, inside
+23 Pokémon World Tournament | BP18
+24 Victory Road, from Hugh
+25 Lacunosa Town, Pokémon Center shop | $70000
+26 Route 15
+27 Aspertia City, from Bianca after the first Gym
+28 Route 4
+29 Route 13
+30 Reversal Mountain, outside near the Strange House
+31 Pokémon World Tournament | BP12
+32 Pokémon World Tournament | BP6
+33 Nimbasa City, Pokémon Center shop | $30000
+34 Pokémon World Tournament | BP24
+35 Route 23, house on the east side
+36 Route 8
+37 Mistralton City, Pokémon Center shop | $50000
+38 Lacunosa Town, Pokémon Center shop | $70000
+39 Relic Castle B1F
+40 Mistralton City runway, after beating Skyla
+41 Castelia Sewers (spring and summer only)
+42 Marine Tube, Humilau end
+43 Tubeline Bridge, after beating the Battle Girl
+44 Castelia City, Game Freak building 11F
+45 Castelia City, building on the north street
+46 Virbank Complex
+47 Wellspring Cave B1F
+48 Pokémon World Tournament | BP18
+49 Nimbasa City, Musical Theater
+50 N's Castle
+51 Pokémon World Tournament | BP24
+52 Wellspring Cave B1F
+53 Aspertia City (Surf)
+54 Reversal Mountain, from the scientist, after catching everything that lives there
+55 Humilau Gym, from Marlon
+56 Route 6, above the Weather Institute
+57 Lentimas Town, from a girl
+58 Mistralton City runway
+59 Pokémon World Tournament | BP6
+60 Pokémon World Tournament | BP24
+61 Celestial Tower 3F
+62 Mistralton Gym, from Skyla
+63 Driftveil Market
+64 Pokémon World Tournament | BP24
+65 Celestial Tower, upper floor
+66 Route 16, behind the fence
+67 Plasma Frigate
+68 Shopping Mall Nine, Route 9 | $90000
+69 Reversal Mountain
+70 Castelia City, Narrow Street: man behind the dumpster
+71 Twist Mountain, near the icy rock
+72 Nimbasa Gym, from Elesa
+73 Nimbasa City, Pokémon Center shop | $10000
+74 Nimbasa City, Pokémon Center shop | $10000
+75 Pokémon World Tournament | BP18
+76 Castelia Gym, from Burgh
+77 Pokémon World Tournament | BP24
+78 Driftveil Gym, from Clay
+79 Pokémon World Tournament | BP12
+80 Mistralton Cave, Guidance Chamber
+81 Route 7
+82 Opelucid Gym, from Drayden
+83 Aspertia Gym, from Cheren
+84 Moor of Icirrus
+85 Dreamyard
+86 Pinwheel Forest, inside
+87 Pokémon World Tournament | BP18
+88 Pokémon World Tournament | BP18
+89 Pokémon World Tournament | BP12
+90 Twist Mountain 2F
+91 Twist Mountain 2F
+92 Abundant Shrine
+93 Victory Road, cave
+94 Virbank Complex, from the foreman after beating his three workers
+95 Lostlorn Forest, from the trainer who is really a Zoroark
+== 5 | Black, White | 11 | keep
+01 Cold Storage, from a Sage
+02 Victory Road 3F
+03 Giant Chasm
+04 Relic Castle, from a Sage
+05 Route 10
+06 Route 17
+07 Mistralton City, Pokémon Center shop | $50000
+08 Route 14, from a Sage
+09 Route 15, from a person
+10 Nuvema Town, from Professor Juniper (100 species seen)
+11 Mistralton City, Pokémon Center shop | $50000
+12 Victory Road
+13 Giant Chasm
+14 Icirrus City, Pokémon Center shop | $70000
+15 Shopping Mall Nine, Route 9 | $90000
+16 Nimbasa City, Pokémon Center shop | $30000
+17 Nuvema Town, from Professor Juniper (60 species seen)
+18 Mistralton City, Pokémon Center shop | $50000
+19 Route 18
+20 Nimbasa City, Pokémon Center shop | $30000
+21 Nimbasa City, Pokémon Center shop | $10000
+22 Pinwheel Forest
+23 Battle Subway | BP36
+24 P2 Laboratory
+25 Icirrus City, Pokémon Center shop | $70000
+26 Relic Castle
+27 Nimbasa City, Pokémon Center shop | $10000
+28 Route 4
+29 Route 13
+30 Relic Castle
+31 Icirrus City
+32 Route 18, from a Sage
+33 Nimbasa City, Pokémon Center shop | $30000
+34 Battle Subway | BP48
+35 Abundant Shrine
+36 Route 8
+37 Mistralton City, Pokémon Center shop | $50000
+38 Icirrus City, Pokémon Center shop | $70000
+39 Desert Resort
+40 Mistralton City runway
+41 Route 4
+42 Route 8
+43 Tubeline Bridge
+44 Castelia City, building on Castelia Street
+45 Castelia City, building by the plaza
+46 Wellspring Cave
+47 Wellspring Cave
+48 Battle Subway | BP36
+49 Nimbasa City, Musical Theater
+50 Route 11
+51 Battle Subway | BP48
+52 Wellspring Cave
+53 Route 12
+54 Nuvema Town, from Professor Juniper (30 species seen)
+55 Cold Storage
+56 Tubeline Bridge
+57 Route 7
+58 Mistralton City
+59 Battle Subway | BP48
+60 Battle Subway | BP48
+61 Celestial Tower
+62 Mistralton Gym, from Skyla
+63 Dragonspiral Tower
+64 Battle Subway | BP48
+65 Celestial Tower
+66 Route 16
+67 Nacrene Gym, from Lenora
+68 Shopping Mall Nine, Route 9 | $90000
+69 Chargestone Cave, from a Sage
+70 Castelia City, Narrow Street: man behind the dumpster
+71 Challenger's Cave
+72 Nimbasa Gym, from Elesa
+73 Nimbasa City, Pokémon Center shop | $10000
+74 Nimbasa City, Pokémon Center shop | $10000
+75 Dreamyard, from a Sage
+76 Castelia Gym, from Burgh
+77 Battle Subway | BP48
+78 Driftveil Gym, from Clay
+79 Icirrus Gym, from Brycen
+80 Mistralton Cave
+81 Route 7
+82 Opelucid Gym, from Drayden or Iris
+83 Striaton Gym
+84 Route 6
+85 Dreamyard
+86 Pinwheel Forest
+87 Battle Subway | BP36
+88 Battle Subway | BP36
+89 Route 13, for finding Wingull's three Grams
+90 Twist Mountain (winter only)
+91 Twist Mountain
+92 Abundant Shrine
+93 Victory Road
+94 Pinwheel Forest
+95 Castelia City, from Mr. Lock
+== 6 | X, Y | 15 | keep
+01 Route 5, south part (Roller Skates rail)
+02 Victory Road, above the waterfall
+03 Victory Road
+04 Anistar Gym, from Olympia
+05 Battle Maison | BP24
+06 Route 14, from a trainer near the haunted house
+07 Shalour City, Pokémon Center shop | $50000
+08 Snowbelle City, north-east house
+09 Route 6, tall grass on the way back from the palace
+10 Anistar City, south-east house
+11 Lumiose City, South Boulevard shop | $50000
+12 Lysandre Labs, from a Team Flare Grunt
+13 Snowbelle Gym, from Wulfric
+14 Anistar City, Pokémon Center shop | $70000
+15 Anistar City, Pokémon Center shop | $90000
+16 Kiloude City, Pokémon Center shop | $30000
+17 Parfum Palace, from the butler on the balcony
+18 Lumiose City, South Boulevard shop | $50000
+19 Route 8, west side (Surf)
+20 Shalour City, Pokémon Center shop | $30000
+21 Connecting Cave or Cyllage City (sources disagree)
+22 Route 21, boulder puzzle (Strength)
+23 Battle Maison | BP32
+24 Lumiose Gym, from Clemont
+25 Anistar City, Pokémon Center shop | $70000
+26 Route 22
+27 Lumiose City, from Dexio
+28 Shalour City, Pokémon Center shop | $10000
+29 Pokémon Village, above the waterfall
+30 Terminus Cave B1F
+31 Terminus Cave
+32 Anistar City Pokémon Center, from the dark-haired girl, 4 am to 11 am
+33 Kiloude City, Pokémon Center shop | $30000
+34 Battle Maison | BP32
+35 Anistar City Pokémon Center, from the dark-haired girl, 11 am to 6 pm
+36 Route 19
+37 Shalour City, Pokémon Center shop | $50000
+38 Anistar City, Pokémon Center shop | $70000
+39 Cyllage Gym, from Grant
+40 Connecting Cave, Cyllage side
+41 Laverre City
+42 Dendemille Town, house by the windmill
+43 Kalos Power Plant, from a worker
+44 Cyllage City, hotel 1F
+45 Route 12, house on the ranch
+46 Camphrier Town, east house
+47 Tower of Mastery 4F
+48 Battle Maison | BP16
+49 Lumiose City, Hotel Richissime 5F
+50 Kiloude City, Pokémon Center shop | $80000
+51 Battle Maison | BP32
+52 Anistar City, Pokémon Center shop | $70000
+53 Route 20, by the exit to Pokémon Village
+54 Lumiose City, Sycamore's lab 3F
+55 Couriway Town, hotel 1F: Pokémon quiz
+56 Lost Hotel
+57 Route 13
+58 Kiloude City, west house
+59 Battle Maison | BP16
+60 Battle Maison | BP24
+61 Route 14
+62 Coumarine City, north end: TM quiz
+63 Coumarine City, north end: TM quiz
+64 Battle Maison | BP48
+65 Glittering Cave
+66 Geosenge Town, Pokémon Center
+67 Battle Maison | BP48
+68 Kiloude City, Pokémon Center shop | $90000
+69 Route 11 (Cut)
+70 Reflection Cave B1F, from Tierno
+71 Frost Cavern
+72 Battle Maison | BP48
+73 Route 10, boulder puzzle (Strength)
+74 Reflection Cave B2F
+75 Lumiose City, South Boulevard shop | $10000
+76 Lumiose City, South Boulevard shop | $10000
+77 Anistar City Pokémon Center, from the dark-haired girl, 6 pm to 8 pm
+78 Lumiose City, South Boulevard shop | $10000
+79 Frost Cavern, ice puzzle
+80 Couriway Town
+81 Azure Bay
+82 Lumiose Museum 1F
+83 Santalune Gym, from Viola
+84 Shalour City, Pokémon Center shop | $10000
+85 Battle Maison | BP48
+86 Coumarine Gym, from Ramos
+87 Battle Maison | BP24
+88 Cyllage City, hotel 1F
+89 Couriway Town, from the woman by the tracks
+90 Anistar City Pokémon Center, from the dark-haired girl, 8 pm to 4 am
+91 Kiloude City, east house
+92 Coumarine City, north end: TM quiz
+93 Kiloude City, Pokémon Center shop | $50000
+94 Ambrette Town
+95 Lost Hotel
+96 Ambrette Town, hotel
+97 Route 15
+98 Shalour Gym, from Korrina
+99 Laverre Gym, from Valerie
+100 Coumarine City, north end: TM quiz
+== 7 | Ultra Sun, Ultra Moon | 18 | keep
+01 Trainers' School: beat the four trainers
+02 Vast Poni Canyon, trial site
+03 Lake of the Sunne or Moone, first room
+04 Seafolk Village, Pokémon Center shop | $10000
+05 Kala'e Bay
+06 Aether Paradise B1F
+07 Royal Avenue, Pokémon Center shop | $50000
+08 Royal Avenue: help the two Black Belts
+09 Konikoni City, TM shop | $10000
+10 Paniola Ranch, from the Nursery
+11 Royal Avenue, Pokémon Center shop | $50000
+12 Route 13, from a Team Skull Grunt
+13 Mount Lanakila, cave
+14 Seafolk Village, Pokémon Center shop | $30000
+15 Seafolk Village, Pokémon Center shop | $50000
+16 Heahea City, Pokémon Center shop | $10000
+17 Heahea City, Pokémon Center shop | $10000
+18 Royal Avenue, Pokémon Center shop | $50000
+19 Route 3, from an Ace Trainer
+20 Heahea City, Pokémon Center shop | $10000
+21 Malie City, Malasada Shop, from Oranguru
+22 Seafolk Village, Pokémon Center shop | $10000
+23 Ten Carat Hill, Farthest Hollow
+24 Sandy Cave (Machamp)
+25 Seafolk Village, Pokémon Center shop | $30000
+26 Resolution Cave (Tauros)
+27 Malie City, Malasada Shop, from the officer
+28 Akala Outskirts
+29 Aether Paradise, from Wicke, after the League
+30 Route 14
+31 Verdant Cavern
+32 Route 7
+33 Heahea City, Pokémon Center shop | $10000
+34 Seafolk Village, Pokémon Center shop | $10000
+35 Vast Poni Canyon, past the first cave (Sharpedo)
+36 Shady House 2F
+37 Royal Avenue, Pokémon Center shop | $50000
+38 Seafolk Village, Pokémon Center shop | $30000
+39 Wela Volcano Park
+40 Konikoni City, TM shop | $10000
+41 Route 5
+42 Malie City, Pokémon Center shop | $10000
+43 Route 8, from Colress
+44 Thrifty Megamart, from the man dressed as Hypno
+45 Hano Grand Resort, from the man dressed as Machamp
+46 Verdant Cavern, Totem's Den (Tauros)
+47 Konikoni City, TM shop | $10000
+48 Hau'oli City Mall, at night, after picking up the trash
+49 Hau'oli City, shopping district
+50 Poni Meadow
+51 Konikoni City, TM shop | $10000
+52 Seafolk Village, Pokémon Center shop | $30000
+53 Lush Jungle, cave (Machamp)
+54 Iki Town, from Kukui, after beating Hala
+55 Ancient Poni Path
+56 Hau'oli Cemetery, at night
+57 Brooklet Hill
+58 Route 8, from an Ace Trainer
+59 Route 5, near Route 8
+60 Poni Plains, from an Ace Trainer
+61 Outside Diglett's Tunnel (Machamp)
+62 Route 15, central island (Sharpedo)
+63 Geothermal Power Plant: visit the scientist several days in a row
+64 Ten Carat Hill, from the sea (Sharpedo)
+65 Malie City, Pokémon Center shop | $10000
+66 Route 11: beat the trainer's Bewear
+67 Lush Jungle, from Kukui, after the trial
+68 Seafolk Village, Pokémon Center shop | $50000
+69 Malie City, Pokémon Center shop | $10000
+70 Heahea City, Pokémon Center shop | $30000
+71 Seafolk Village, Pokémon Center shop | $30000
+72 Mount Hokulani, near the top
+73 Malie Garden
+74 Route 11
+75 Poni Meadow, from Meredith: show her every Oricorio style
+76 Malie City, library
+77 Malie City, Pokémon Center shop | $10000
+78 Konikoni City, TM shop | $10000
+79 Seaward Cave
+80 Route 17
+81 Route 16, behind the trailer
+82 Route 12: beat every trainer
+83 Route 3 (Tauros)
+84 Mount Lanakila, outside the cave
+85 Haina Desert maze: north, east, north, east, west, south
+86 Lush Jungle
+87 Route 2, Guzma's house, after the League
+88 Paniola Town, Route 6 side
+89 Malie City, Pokémon Center shop | $10000
+90 Hau'oli Outskirts, from Kukui, after the League
+91 Seafolk Village, by the Steelix boat
+92 Hano Grand Resort, from Kahili, after the League
+93 Vast Poni Canyon, near the entrance
+94 Poni Breaker Coast: beat the Swimmers
+95 Mount Hokulani: beat every trainer
+96 Route 5: beat the Trial Guide
+97 Poni Coast
+98 Poni Breaker Coast: beat the Swimmers
+99 Vast Poni Canyon 2F
+100 Hau'oli Cemetery
+== 8 | Sword, Shield: TMs | 20 | keep
+00 Hammerlocke, east Pokémon Center | $10000
+01 Hammerlocke, east Pokémon Center | $40000
+02 Motostoke, down the path past the stadium
+03 Wyndon Stadium Pokémon Center | $50000
+04 Wyndon Stadium Pokémon Center | $50000
+05 Wyndon Stadium Pokémon Center | $50000
+06 Stow-on-Side, house left of the Pokémon Center
+07 Route 4, from a Poké Kid
+08 Wyndon Stadium Pokémon Center | $50000
+09 Wyndon Stadium Pokémon Center | $50000
+10 Turffield Gym, from Milo
+11 Turffield, across the water
+12 Wyndon Stadium Pokémon Center | $50000
+13 Hammerlocke, west Pokémon Center | $10000
+14 Wild Area: Rotom Rally reward
+15 Route 6, near the camp
+16 Circhester hotel, from a Hiker
+17 Motostoke, west Pokémon Center | $10000
+18 Motostoke, west Pokémon Center | $10000
+19 Motostoke, west Pokémon Center | $10000
+20 Battle Tower | $100000
+21 Ballonlea, south of the Pokémon Center
+22 Route 9, near the camp
+23 Hammerlocke, west Pokémon Center | $10000
+24 Glimwood Tangle
+25 Motostoke, west Pokémon Center | $10000
+26 Galar Mine
+27 Circhester: Melony in Shield, a house near the Pokémon Center in Sword
+28 Battle Tower | $100000
+29 Hammerlocke, upstairs through the door with Raihan's emblem
+30 Route 6, down the ledges
+31 Route 5, by the Nursery
+32 Hammerlocke, west Pokémon Center | $10000
+33 Hammerlocke, west Pokémon Center | $10000
+34 Hammerlocke, west Pokémon Center | $10000
+35 Hammerlocke, west Pokémon Center | $10000
+36 Hulbury Gym, from Nessa
+37 Route 3, near the camp
+38 Motostoke Gym, from Kabu
+39 Wild Area, Motostoke Riverbank
+40 Wedgehurst station, from Hop
+41 Motostoke, west Pokémon Center | $10000
+42 Bea in Stow-on-Side (Sword) or a house in Ballonlea (Shield)
+43 Route 8, near the camp
+44 Battle Tower | $100000
+45 Route 9, from two Swimmers
+46 Hammerlocke, east Pokémon Center | $30000
+47 Circhester hotel, from a Musician
+48 Circhester: Gordie in Sword, a house near the Pokémon Center in Shield
+49 Galar Mine No. 2
+50 Hammerlocke, west Pokémon Center | $10000
+51 Circhester, by the hot spring
+52 Battle Tower | $100000
+53 Galar Mine No. 2, across the water
+54 Route 3, outside Galar Mine
+55 Hammerlocke, west Pokémon Center | $10000
+56 Glimwood Tangle
+57 Route 2, past the Professor's house
+58 Route 7, near the camp
+59 Battle Tower | $100000
+60 Wyndon Stadium Pokémon Center | $30000
+61 Wyndon Stadium Pokémon Center | $30000
+62 Wyndon Stadium Pokémon Center | $30000
+63 Wyndon Stadium Pokémon Center | $50000
+64 Route 9, past the bridge
+65 Wild Area, Lake of Outrage (across the water)
+66 Hammerlocke, east Pokémon Center | $30000
+67 Hammerlocke, east Pokémon Center | $30000
+68 Hammerlocke, east Pokémon Center | $30000
+69 Route 2, across the water
+70 Battle Tower | $50000
+71 Battle Tower | $50000
+72 Battle Tower | $50000
+73 Wild Area, Dusty Bowl (across the water)
+74 Stow-on-Side, up the ladders
+75 Wild Area, Bridge Field
+76 Motostoke, west Pokémon Center | $10000
+77 Allister in Stow-on-Side (Shield) or a house in Ballonlea (Sword)
+78 Ballonlea, from the Artist: wear the outfit he asks for
+79 Hulbury, by the seafood restaurant
+80 Wild Area: Rotom Rally reward for 20,000 points
+81 Wild Area, Giant's Seat
+82 Hulbury, by the lighthouse
+83 Battle Tower | $100000
+84 Wild Area, Rolling Fields, by a fallen log
+85 Spikemuth, after beating Piers
+86 Slumbering Weald
+87 Ballonlea Gym, from Opal
+88 Hammerlocke, east Pokémon Center | $20000
+89 Hammerlocke, east Pokémon Center | $20000
+90 Hammerlocke, east Pokémon Center | $20000
+91 Hammerlocke, east Pokémon Center | $20000
+92 Battle Tower | $100000
+93 Wyndon, by the Battle Tower sign
+94 Motostoke, west Pokémon Center | $10000
+95 Wild Area, Axew's Eye (across the water)
+96 Route 8, up the ladders
+97 Turffield, near the Pokémon Center
+98 Route 10
+99 Hammerlocke Gym, from Raihan
+== 8 | Sword, Shield: TRs | 20 | tr
+00 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W2000
+01 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+02 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W5000
+03 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W8000
+04 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W5000
+05 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W5000
+06 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W8000
+07 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+08 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W5000
+09 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W8000
+10 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W8000
+11 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W5000
+12 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W2000
+13 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W1000
+14 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W1000
+15 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W8000
+16 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+17 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W2000
+18 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+19 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W2000
+20 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+21 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W2000
+22 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W5000
+23 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W2000
+24 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W8000
+25 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+26 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W1000
+27 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W2000
+28 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W8000
+29 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W2000
+30 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W2000
+31 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W5000
+32 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+33 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+34 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+35 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+36 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W5000
+37 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W2000
+38 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W2000
+39 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W8000
+40 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W1000
+41 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+42 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W5000
+43 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W8000
+44 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W2000
+45 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W5000
+46 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W2000
+47 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+48 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W2000
+49 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W2000
+50 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W5000
+51 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W2000
+52 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+53 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W8000
+54 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W2000
+55 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W8000
+56 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+57 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+58 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+59 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+60 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+61 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W5000
+62 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+63 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+64 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W8000
+65 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W5000
+66 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W8000
+67 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W5000
+68 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W2000
+69 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+70 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W5000
+71 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W8000
+72 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W8000
+73 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W8000
+74 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W5000
+75 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W8000
+76 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+77 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+78 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W5000
+79 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+80 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+81 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+82 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W2000
+83 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W2000
+84 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+85 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W1000
+86 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W5000
+87 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+88 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+89 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W8000
+90 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W5000
+91 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W2000
+92 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+93 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W5000
+94 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W5000
+95 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+96 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W5000
+97 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W5000
+98 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+99 Watt Traders in the Wild Area (stock changes daily); Max Raid Battles | W3000
+== 9 | Scarlet, Violet | 25 | craft
+001 South Province Area Five; East Province Area Three | LP400
+002 South Province Area Three; Casseroya Lake | LP400
+003 Dalizapa Passage | LP400
+004 South Province Area Three | LP800
+005 South Province Area Three; West Province Area One | LP200
+006 South Province Area Five; Dalizapa Passage | LP400
+007 South Province Area One; Area Four | LP400
+008 Asado Desert | LP800
+009 East Province Area One | LP800
+010 South Province Area Three; West Province Area One | LP800
+011 Socarrat Trail | LP1500
+012 South Province Area Two; Area Three | LP400
+013 South Province Area Two; North Province Area One | LP800
+014 South Province Area Three; East Province Area Three | LP3000
+015 Levincia | LP400
+016 South Province Area One; West Province Area Three | LP800
+017 Asado Desert | LP400
+018 Glaseado Mountain | LP3000
+019 TM Machine only | LP200
+020 Artazon Gym, from Brassius | LP800
+021 Cortondo Gym, from Katy | LP800
+022 Cascarrafa Gym, from Kofu | LP3000
+023 TM Machine only: beat Giacomo (Team Star) | LP800
+024 East Province Area Three; Dalizapa Passage | LP800
+025 Medali Gym, from Larry | LP5000
+026 Artazon; Dalizapa Passage | LP800
+027 South Province Area Two; Area Zero | LP800
+028 North Province Area Three; Socarrat Trail | LP1500
+029 West Province Area One; East Province Area Three | LP3000
+030 South Province Area Two; East Province Area One | LP800
+031 South Province Area One; Area Three | LP400
+032 Poco Path; South Province Area One | LP200
+033 South Province Area Six | LP1500
+034 Casseroya Lake | LP800
+035 South Province Area Four; Area Five | LP800
+036 South Province Area Four; Alfornada Cavern | LP1500
+037 East Province Area One | LP800
+038 East Province Area One; Area Zero | LP800
+039 West Province Area One | LP3000
+040 East Province Area One | LP400
+041 South Province Area One; East Province Area One | LP800
+042 South Province Area Two; Asado Desert | LP400
+043 Artazon; North Province Area Two | LP3000
+044 East Province Area Three | LP1500
+045 East Province Area Three; North Province Area One | LP3000
+046 West Province Area Three; Tagtree Thicket | LP1500
+047 South Province Area One; Dalizapa Passage | LP200
+048 Levincia Gym, from Iono | LP3000
+049 Cabo Poco; South Province Area Two | LP3000
+050 East Province Area One; Asado Desert | LP3000
+051 South Province Area Five; East Province Area Three | LP3000
+052 Glaseado Mountain | LP3000
+053 East Province Area Three | LP3000
+054 Glaseado Mountain; North Province Area Two | LP5000
+055 TM Machine only: beat Atticus (Team Star) | LP5000
+056 South Province Area Three; Asado Desert | LP3000
+057 The academy in Mesagoza, from Jacq | LP400
+058 East Province Area Three; Casseroya Lake | LP5000
+059 TM Machine only: beat Atticus (Team Star) | LP5000
+060 East Province Area Two; Casseroya Lake | LP3000
+061 Tagtree Thicket; West Province Area One | LP3000
+062 West Province Area One, from beating Giacomo (Team Star) | LP3000
+063 TM Machine only: beat Eri (Team Star) | LP10000
+064 South Province Area Five; North Province Area Two | LP3000
+065 South Province Area One; West Paldean Sea | LP5000
+066 Asado Desert | LP5000
+067 TM Machine only: beat Atticus (Team Star) | LP5000
+068 TM Machine only: beat Atticus (Team Star) | LP5000
+069 TM Machine only: beat Atticus (Team Star) | LP5000
+070 Cascarrafa | LP400
+071 North Province Area One; Area Two | LP8000
+072 South Province Area Two; Glaseado Mountain | LP5000
+073 TM Machine only: beat Ortega (Team Star) | LP8000
+074 South Province Area Three; Medali | LP800
+075 East Province Area One; Asado Desert | LP800
+076 South Province Area One; Casseroya Lake | LP3000
+077 North Province Area Two | LP8000
+078 Casseroya Lake; Area Zero | LP8000
+079 Glaseado Mountain | LP8000
+080 South Province Area Three; Glaseado Mountain | LP400
+081 Tagtree Thicket; West Province Area One | LP3000
+082 South Province Area One; Area Zero | LP400
+083 Glaseado Mountain; North Province Area Two | LP5000
+084 East Province Area Two; Area Zero | LP5000
+085 Los Platos | LP400
+086 East Province Area Three; North Province Area Two | LP5000
+087 Socarrat Trail; Asado Desert | LP3000
+088 North Province Area One | LP5000
+089 East Province Area Three | LP8000
+090 Asado Desert; East Province Area Three | LP3000
+091 Glaseado Mountain; East Province Area Two | LP3000
+092 North Province Area Two | LP3000
+093 South Province Area Three; North Paldean Sea | LP8000
+094 South Province Area Six; North Province Area Two | LP8000
+095 Montenevera; North Province Area One | LP8000
+096 South Province Area Five; West Province Area Three | LP400
+097 Glaseado Mountain | LP5000
+098 Casseroya Lake; Asado Desert | LP3000
+099 Casseroya Lake; West Province Area One | LP8000
+100 North Province Area One; Area Zero | LP5000
+101 East Province Area Three | LP8000
+102 Tagtree Thicket | LP5000
+103 Mesagoza; Poco Path | LP5000
+104 South Province Area Five | LP1500
+105 TM Machine only: beat Atticus (Team Star) | LP5000
+106 Dalizapa Passage; Asado Desert | LP8000
+107 East Province Area Three; North Province Area Two | LP3000
+108 Asado Desert | LP8000
+109 North Paldean Sea; West Province Area One | LP5000
+110 South Province Area Six; North Province Area Two | LP10000
+111 Casseroya Lake | LP8000
+112 North Province Area Two; South Province Area Four | LP8000
+113 East Province Area One; Levincia | LP5000
+114 Montenevera; Area Zero | LP8000
+115 North Province Area One; Area Two | LP8000
+116 South Province Area Five | LP5000
+117 East Province Area Three | LP8000
+118 West Paldean Sea; West Province Area Two | LP10000
+119 South Province Area Two; North Province Area Three | LP10000
+120 Alfornada; Area Zero | LP10000
+121 North Province Area Two | LP5000
+122 North Province Area Three | LP3000
+123 Levincia; Porto Marinada | LP10000
+124 Glaseado Mountain | LP8000
+125 West Province Area Three; North Province Area One | LP10000
+126 Glaseado Mountain; North Province Area Two | LP10000
+127 South Province Area Six | LP10000
+128 Mesagoza; North Province Area Two | LP1500
+129 South Province Area One; North Province Area Two | LP3000
+130 South Province Area Three; West Province Area One | LP400
+131 South Province Area One; Glaseado Mountain | LP10000
+132 Asado Desert; the Pokémon League | LP3000
+133 Asado Desert | LP10000
+134 Socarrat Trail; Casseroya Lake | LP3000
+135 TM Machine only: beat Eri (Team Star) | LP10000
+136 Levincia | LP3000
+137 South Province Area Two; East Province Area One | LP3000
+138 South Province Area Four; East Province Area Two | LP3000
+139 Tagtree Thicket; North Province Area Two | LP3000
+140 Area Zero | LP5000
+141 North Province Area Two; Casseroya Lake | LP12000
+142 Casseroya Lake; Area Zero | LP12000
+143 Glaseado Mountain | LP12000
+144 East Paldean Sea | LP8000
+145 East Paldean Sea | LP8000
+146 East Paldean Sea | LP8000
+147 North Province Area Two | LP10000
+148 North Province Area Two | LP10000
+149 Asado Desert; Area Zero | LP12000
+150 North Province Area One | LP12000
+151 Tagtree Thicket; West Paldean Sea | LP10000
+152 Alfornada Cavern; East Paldean Sea | LP14000
+153 North Province Area One | LP14000
+154 North Province Area One | LP14000
+155 North Province Area One | LP14000
+156 North Province Area Two | LP12000
+157 Glaseado Mountain | LP12000
+158 Alfornada; Alfornada Cavern | LP12000
+159 North Province Area Three; Area Zero | LP12000
+160 Casseroya Lake | LP12000
+161 West Province Area One | LP5000
+162 North Province Area Two | LP10000
+163 Glaseado Mountain; Porto Marinada | LP14000
+164 South Province Area Four; Casseroya Lake | LP12000
+165 South Province Area Six; Area Zero | LP12000
+166 South Province Area Three; Area Six | LP12000
+167 North Province Area Two | LP12000
+168 Casseroya Lake | LP12000
+169 Mesagoza | LP14000
+170 North Province Area Three; Area Zero | LP14000
+171 Medali, from Geeta; Area Zero | LP8000
+172 Kitakami: south of Apple Hills | LP200
+173 Kitakami: Mossui Town | LP400
+174 Kitakami: south of Fellhorn Gorge | LP400
+175 Kitakami: Loyalty Plaza | LP800
+176 Kitakami: Infernal Pass | LP400
+177 Kitakami: Mossui Town, under the bridge | LP200
+178 Kitakami: Fellhorn Gorge | LP400
+179 Kitakami: Wistful Fields | LP800
+180 Kitakami: Infernal Pass | LP10000
+181 Kitakami: Infernal Pass | LP14000
+182 Kitakami: Apple Hills | LP3000
+183 Kitakami: Oni's Maw | LP5000
+184 Kitakami: Infernal Pass | LP3000
+185 Kitakami: Reveler's Road | LP5000
+186 Kitakami: Paradise Barrens | LP5000
+187 Kitakami: Chilling Waterhead | LP10000
+188 Kitakami: Infernal Pass | LP8000
+189 Kitakami: Fellhorn Gorge | LP8000
+190 Kitakami: Oni Mountain | LP12000
+191 Kitakami: Oni's Maw | LP5000
+192 Kitakami: Reveler's Road | LP8000
+193 Kitakami: east of Mossfell Confluence | LP1500
+194 Kitakami: Apple Hills | LP10000
+195 Kitakami: cave in Fellhorn Gorge | LP8000
+196 Kitakami: Chilling Waterhead | LP5000
+197 Kitakami: Fellhorn Gorge | LP5000
+198 Kitakami: Reveler's Road | LP14000
+199 Kitakami: Timeless Woods | LP5000
+200 Kitakami: Infernal Pass | LP10000
+201 Kitakami Wilds | LP14000
+202 Blueberry Academy: TM Machine or the Terarium | LP3000
+203 Blueberry Academy: TM Machine or the Terarium | LP400
+204 Blueberry Academy: TM Machine or the Terarium | LP10000
+205 Blueberry Academy: TM Machine or the Terarium | LP5000
+206 Blueberry Academy: TM Machine or the Terarium | LP5000
+207 Blueberry Academy: beat Crispin (Elite Four) | LP3000
+208 Blueberry Academy: TM Machine or the Terarium | LP800
+209 Blueberry Academy: TM Machine or the Terarium | LP10000
+210 Blueberry Academy: TM Machine or the Terarium | LP5000
+211 Blueberry Academy: TM Machine or the Terarium | LP800
+212 Blueberry Academy: TM Machine or the Terarium | LP8000
+213 Blueberry Academy: TM Machine or the Terarium | LP800
+214 Blueberry Academy: TM Machine or the Terarium | LP10000
+215 Blueberry Academy: TM Machine or the Terarium | LP10000
+216 Blueberry Academy: TM Machine or the Terarium | LP400
+217 Blueberry Academy: TM Machine or the Terarium | LP5000
+218 Blueberry Academy: TM Machine or the Terarium | LP10000
+219 Blueberry Academy: TM Machine or the Terarium | LP3000
+220 Blueberry Academy: TM Machine or the Terarium | LP15000
+221 Blueberry Academy: TM Machine or the Terarium | LP5000
+222 Blueberry Academy: TM Machine or the Terarium | LP3000
+223 Blueberry Academy: TM Machine or the Terarium | LP800
+224 Blueberry Academy: TM Machine or the Terarium | LP400
+225 Blueberry Academy: beat Amarys (Elite Four) | LP5000
+226 Blueberry Academy: beat Drayton (Elite Four) | LP1500
+227 Blueberry Academy: beat Lacey (Elite Four) | LP3000
+228 Blueberry Academy: TM Machine or the Terarium | LP3000
+229 Blueberry Academy: TM Machine or the Terarium | LP1500

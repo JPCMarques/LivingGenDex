@@ -1,9 +1,14 @@
-// Moves tab: Move Reminder and Move Deleter of every game, one entry per gen. Hand-written; see CLAUDE.md.
+// Moves tab: catcher setups (C), TM lists (data in tms.js), and the Move Reminder and Deleter of every game (M). Hand-written; see CLAUDE.md.
 // rows: [game, Reminder place, Reminder price, Deleter place]. menu: true when the game has a menu instead of the two people.
 (function () {
   "use strict";
   var B = "https://bulbapedia.bulbagarden.net/wiki/";
   var SRC = [["Bulbapedia: Move Reminder", B + "Move_Reminder"], ["Bulbapedia: Move Deleter", B + "Move_Deleter"]];
+  var PD = "https://pokemondb.net/", BT = ["Bulbapedia: Catch rate", B + "Catch_rate"], PA = ["PokéAPI: learnsets and encounters", "https://github.com/PokeAPI/pokeapi"];
+  var TSRC = { 3: [BT, PA], 4: [["Pokémon Database: Diamond and Pearl TMs", PD + "diamond-pearl/tms"], BT, PA], 5: [["Pokémon Database: Black 2 and White 2 TMs", PD + "black-white-2/tms"], ["Black and White TMs", PD + "black-white/tms"], BT, PA],
+    6: [["Pokémon Database: X and Y TMs", PD + "x-y/tms"], ["Serebii: X and Y TMs", "https://www.serebii.net/xy/tmhm.shtml"], BT, PA], 7: [["Pokémon Database: Ultra Sun and Ultra Moon TMs", PD + "ultra-sun-ultra-moon/tms"], BT, PA],
+    8: [["Bulbapedia: Gen 8 TMs", B + "List_of_TM_locations_in_Generation_VIII"], ["Smogon: Sword and Shield TM locations", "https://www.smogon.com/ingame/guides/swsh_tms_locations"], BT, PA],
+    9: [["Pokémon Database: Scarlet and Violet TMs", PD + "scarlet-violet/tms"], ["Bulbapedia: TM Machine", B + "TM_Machine"], ["Charlie Intel: DLC TMs", "https://www.charlieintel.com/pokemon/pokemon-scarlet-violet-tm-guide-how-to-craft-all-tm-locations-213831/"], BT, PA] };
   var HS = ["Bulbapedia: Heart Scale", B + "Heart_Scale"];
   var EARLIER = "The Reminder teaches moves the species learns by leveling up, up to its current level. It can't teach moves that only an earlier evolution learns.";
   var M = {
@@ -82,18 +87,139 @@
       src: [["RPG Site: relearning moves", "https://www.rpgsite.net/feature/13533-pokemon-scarlet-violet-move-relearning-how-to-learn-forgotten-or-skipped-moves-without-a-tutor-or-relearner-npc"]] }
   };
 
+  // ---------- catcher setups ----------
+  // [game, Pokémon (HTML, bold = names), where to get it, [[move, how]...], why / upgrade]. bw: links the Pokémon names.
+  var C = {
+    3: { rows: [
+        ["Emerald, Ruby, Sapphire", "Gloom", "Oddish, Route 117 in Emerald or Route 119 in Ruby and Sapphire", [["Sleep Powder", "Lv. 18"], ["Stun Spore", "Lv. 16"], ["Acid", "Lv. 24"], ["Giga Drain", "TM19, Route 123"]],
+          "Ready early, and Grass and Poison moves are weak enough to chip most targets. No easy Pokémon here learns False Swipe: Zangoose (Ruby) gets it at Lv. 55.", "Ultimate: <strong>Smeargle</strong> from Emerald's Artisan Cave (after the League). In double battles, Sketch Spore from your Shroomish (Lv. 54) and False Swipe from Zangoose."],
+        ["FireRed", "Parasect + Scyther", "Paras: Mt. Moon B1F. Scyther: Safari Zone, or the Celadon Game Corner", [["Spore", "Parasect, Lv. 27 (Paras, Lv. 25)"], ["Stun Spore", "Parasect, Lv. 7"], ["False Swipe", "Scyther, Lv. 16"]],
+          "Spore never misses. Put the target to sleep with Parasect, then switch to Scyther and cut it down to 1 HP.", "After the League, breed a male Scyther with a female Paras on Four Island: the baby knows False Swipe, so one Pokémon does it all."]],
+      balls: "Timer Balls get better every turn, up to 4× after 30 turns. Use Net Balls on Water and Bug types, and Repeat Balls on species you already own.",
+      tips: ["For the roaming Latias or Latios, bring Mean Look: Zubat learns it at Lv. 36, Golbat at Lv. 42."] },
+    4: { rows: [
+        ["Platinum, Diamond, Pearl (story)", "Kricketune", "Route 206 in Platinum, Route 212 in Diamond and Pearl, or evolve any Kricketot at Lv. 10", [["False Swipe", "TM54, Veilstone Department Store, $2,000"], ["Sing", "Lv. 18"], ["Fury Cutter", "Lv. 10"], ["Taunt", "Lv. 38 (Platinum)"]],
+          "Weakens and puts to sleep in one slot, for almost no effort. Sing only hits 55% of the time.", ""],
+        ["Platinum, Diamond, Pearl (after the National Dex)", "Paras or Parasect", "Great Marsh, Lv. 28–30, on days when it's the special Pokémon", [["Spore", "already knows it when caught"], ["False Swipe", "TM54, Veilstone Department Store, $2,000"], ["Stun Spore", "Lv. 6"]],
+          "The best one in Sinnoh: Spore never misses and works on every type.", "Prefer something sturdier? Teach Ralts Hypnosis at Lv. 43, then make a male one <strong>Gallade</strong> with TM54 and TM73 Thunder Wave."]],
+      balls: "Quick Ball on turn 1 (4×), then Dusk Balls at night or in caves (3.5×). Timer Balls for long battles.",
+      tips: ["Mesprit and Cresselia run on their first turn, so use a Quick Ball or a fast Pokémon with Mean Look."] },
+    5: { rows: [
+        ["Black 2, White 2, Black, White (story)", "Watchog", "Patrat, Route 19 in Black 2 and White 2, Route 1 in Black and White", [["Super Fang", "Lv. 22 (Patrat, Lv. 21)"], ["Hypnosis", "Lv. 18"], ["Mean Look", "Lv. 36 (Patrat, Lv. 31)"], ["Thunder Wave", "TM73, Nimbasa City, $10,000"]],
+          "Found on the first route. Super Fang halves the target's HP and can never knock it out.", ""],
+        ["Black 2, White 2, Black, White (from Mistralton)", "Fraxure + Watchog", "Axew, Mistralton Cave, Lv. 29–31", [["False Swipe", "already knows it when caught (Lv. 24)"], ["Hypnosis", "Watchog"]],
+          "Fraxure gives you False Swipe without TM54, which comes late in Black 2. Use Super Fang and Hypnosis first, then finish with False Swipe.", ""]],
+      balls: "Quick Ball on turn 1 (5×), then Dusk Balls at night or in caves (3.5×), or Timer Balls from turn 10 (4×).",
+      tips: ["Sleep counts more from this generation on: 2.5× instead of 2×."] },
+    6: { rows: [
+        ["X, Y (early)", "Vivillon", "Scatterbug, Route 2, Lv. 12 to evolve fully", [["Sleep Powder", "Move Reminder in Dendemille Town, 1 Heart Scale"], ["Stun Spore", "Move Reminder"], ["Struggle Bug", "Lv. 12"]],
+          "With the Ability Compound Eyes, Sleep Powder hits almost every time.", ""],
+        ["X, Y (best)", "Gallade", "Male Ralts, Route 4, in the red and yellow flowers (5%)", [["False Swipe", "TM54, Sycamore's lab in Lumiose City"], ["Hypnosis", "as Ralts, Lv. 45, before it evolves"], ["Thunder Wave", "TM73, Route 10"], ["Taunt", "TM12, Lysandre Labs"]],
+          "Everything on one strong Pokémon. Stop Ralts from evolving with B until it learns Hypnosis, then use a Dawn Stone on Kirlia.", "Until Lv. 45, Thunder Wave does the job."]],
+      balls: "Quick Ball on turn 1 (5×), then Dusk Balls at night or in caves (3.5×), or Timer Balls from turn 10 (4×).",
+      tips: [] },
+    7: { rows: [
+        ["Ultra Sun, Ultra Moon", "Parasect", "Paras, Brooklet Hill (20%), or Lush Jungle", [["Spore", "Lv. 22"], ["False Swipe", "TM54, from Kukui after you beat Hala"], ["Stun Spore", "Lv. 6"], ["Absorb", "Lv. 11"]],
+          "Complete by the second island, and Spore never misses. Watch out for Fire and Flying moves: both hit it for 4×.", "For Ultra Beasts, just throw Beast Balls (5×)."]],
+      balls: "Quick Ball on turn 1 (5×), Dusk Balls at night or in caves (3×), Timer Balls from turn 10 (4×), and Beast Balls only for Ultra Beasts.",
+      tips: ["A sleeping or paralyzed Pokémon calls for help much less often, so use your status move first. To make a Pokémon call on purpose, skip it and use an Adrenaline Orb."] },
+    8: { rows: [
+        ["Sword, Shield", "Gallade", "Male Ralts or Kirlia, Rolling Fields in the Wild Area", [["Hypnosis", "Ralts, Lv. 9"], ["False Swipe", "Lv. 23, or TM94 in Motostoke, $10,000"], ["Thunder Wave", "TM14, Rotom Rally reward"], ["Heal Pulse", "Lv. 49: keeps a target alive if it hurts itself"]],
+          "You can start building it right after your first visit to the Wild Area. Evolve Kirlia with a Dawn Stone.", "No Dawn Stone yet? Kirlia with Hypnosis plus any Pokémon with TM94 works the same way."],
+        ["Legends: Arceus", "Parasect", "Paras, Crimson Mirelands", [["Spore", "Lv. 29"], ["False Swipe", "Zisu, at the training grounds in Jubilife Village"], ["Stun Spore", "Lv. 5"]],
+          "Only for Pokémon you have to battle, like alphas and legendaries. For everything else, sneak up and throw from behind: a back strike is faster.", ""]],
+      balls: "Sword and Shield: Quick Ball on turn 1 (5×), Dusk Balls at night or in caves (3×), Timer Balls from turn 10 (4×). Legends: Arceus: Heavy, Leaden and Gigaton Balls from close by on a Pokémon that hasn't seen you.",
+      tips: [] },
+    9: { rows: [
+        ["Scarlet, Violet", "Breloom", "Shroomish, Lv. 23 to evolve", [["Spore", "Change Moves → Remember Moves in its summary, free, as Breloom"], ["False Swipe", "TM057, from Jacq at the academy"], ["Stun Spore", "Remember Moves"], ["Mach Punch", "for everyday battles"]],
+          "Ready as soon as Shroomish evolves, and Spore never misses.", "<strong>Gallade</strong> is the second choice: Hypnosis, False Swipe at Lv. 23 and TM082 Thunder Wave. Use it on Grass types, which ignore Spore."]],
+      balls: "Quick Ball on turn 1 (5×), Dusk Balls at night or in caves (3×), Timer Balls from turn 10 (4×).",
+      tips: ["Tera Raid Pokémon are caught automatically when you win, so you don't need a catcher there."] }
+  };
+  function catcher(g) {
+    var c = C[g], old = +g < 6;
+    var tips = ["<strong>False Swipe</strong> always leaves at least 1 HP. It does nothing to Ghost types, so use weak moves on those.",
+      old ? "Sleep is the best status, then paralysis. Both make every ball work better." : "Sleep is the best status, then paralysis. Grass types ignore powder and spore moves, and Electric types can't be paralyzed.",
+      "Keep your catcher well above the target's level. It survives longer, and False Swipe does the job in one hit."];
+    return c.rows.map(function (r) {
+      return '<div class="setup"><p class="setup-g">' + r[0] + "</p><h4>" + r[1] + "</h4><p><strong>Where:</strong> " + r[2] + '.</p><ul class="setup-m">' +
+        r[3].map(function (m) { return "<li><strong>" + m[0] + "</strong> <span>" + m[1] + "</span></li>"; }).join("") + "</ul><p>" + r[4] + (r[5] ? "</p><p>" + r[5] : "") + "</p></div>";
+    }).join("") + "<h3>Which ball</h3><p>" + c.balls + "</p>" + sec("Catching tips", tips.concat(c.tips));
+  }
+
+  // ---------- TMs ----------
+  var MONEY = '<svg class="tm-ico" viewBox="0 0 20 20" role="img" aria-label="Can be bought"><title>Can be bought</title><circle cx="10" cy="10" r="9.2" fill="#2e8b46"/><path d="M7.6 15.5V4.6h3.1a3.1 3.1 0 0 1 0 6.2H5.4M5.4 13.2h6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ONCE = '<svg class="tm-ico" viewBox="0 0 20 20" role="img" aria-label="Only one in the game"><title>Only one in the game</title><path d="M10 .5l2.300 1.900 2.900-.6 1 2.800 2.800 1-.6 2.900 1.900 2.300-1.900 2.300.6 2.900-2.800 1-1 2.800-2.900-.6L10 21.100l-2.300-1.900-2.900.6-1-2.800-2.800-1 .6-2.900L-.3 10.800l1.900-2.300L1 5.600l2.800-1 1-2.800 2.900.6z" transform="translate(.500 0) scale(.95)" fill="#b87a08"/><path d="M8.200 7.500l2.300-1.700v8.400" fill="none" stroke="#fff" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var AGAIN = '<svg class="tm-ico" viewBox="0 0 20 20" role="img" aria-label="Can be had again"><title>Can be had again</title><circle cx="10" cy="10" r="9.2" fill="#4a6fb3"/><path d="M14.300 8.200A4.700 4.700 0 1 0 14.700 11M14.700 5.200v3.200h-3.200" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var CUR = { C: ["coins", "Game Corner Coins"], BP: ["BP", "Battle Points"], W: ["W", "Watts"], LP: ["LP", "League Points"] };
+  var NOTE = {
+    used: "<strong>A TM breaks after one use here.</strong> Think twice before using one marked " + ONCE + ".",
+    keep: "TMs never break in these games, so one copy is enough. " + ONCE + " means there is a single copy to find; you can't miss out by using it.",
+    tr: "TRs break after one use, but none of them is one of a kind: the Watt Traders' stock changes every day, and raids drop them too.",
+    craft: "TMs break after one use, but once you've found one you can craft it again at any TM Machine for League Points and materials. Beating Team Star also unlocks many recipes. Places are where to find the first copy."
+  };
+  function how(h) {   // [filter key, icon, text]
+    var m = /^(\$|C|BP|W|LP)(\d+)$/.exec(h);
+    if (!h) return ["once", ONCE, ""];
+    if (!m) return ["again", AGAIN, h.slice(2)];
+    var n = (+m[2]).toLocaleString("en-US");
+    if (m[1] === "$") return ["buy", MONEY, n];
+    return [m[1] === "LP" ? "again" : "buy", '<span class="tm-cur" title="' + CUR[m[1]][1] + '">' + CUR[m[1]][0] + "</span>", n];
+  }
+  function tmTable(L, type, show) {
+    var out = "", last = "", n = 0;
+    L.rows.forEach(function (r) {
+      var h = how(r[6]);
+      if (type && r[2] !== type || show && h[0] !== show) return;
+      n++;
+      if (r[2] !== last) { out += '<tr class="tm-t"><th colspan="4" scope="colgroup"><i class="ty ty-' + r[2].toLowerCase() + '">' + r[2] + "</i></th></tr>"; last = r[2]; }
+      out += '<tr><td><strong>' + r[1] + '</strong> <span class="tm-n">' + r[0] + '</span></td><td class="tm-p">' + (r[4] > 0 ? "<b>" + r[4] + "</b> " : r[4] < 0 ? "<b>Varies</b> " : "") + "<span>" + { P: "Physical", S: "Special", T: "Status" }[r[3]] + '</span></td><td class="tm-h">' + h[1] + (h[2] ? " <span>" + h[2] + "</span>" : "") + "</td><td>" + r[5] + "</td></tr>";
+    });
+    return n ? '<div class="tablewrap"><table class="tms"><tr><th>Move</th><th>Power</th><th>How</th><th>Where</th></tr>' + out + "</table></div>" : "<p>No TMs match these filters.</p>";
+  }
+  function tmHtml(g) {
+    var A = window.TMS[g], types = {};
+    A[0].rows.forEach(function (r) { types[r[2]] = 1; });
+    return "<h2>TMs</h2>" + (g === "8" ? "<p>Legends: Arceus has no TMs. Zisu at the training grounds in Jubilife Village teaches moves for money instead.</p>" : "") +
+      '<div class="toolbar tm-bar">' + (A.length > 1 ? '<select data-tm="game" aria-label="Game">' + A.map(function (x, i) { return '<option value="' + i + '">' + x.n + "</option>"; }).join("") + "</select>" : "") +
+      '<select data-tm="type" aria-label="Type"><option value="">All types</option>' + Object.keys(types).sort().map(function (t) { return "<option>" + t + "</option>"; }).join("") + "</select>" +
+      '<select data-tm="show" aria-label="How to get it"><option value="">Any way to get it</option><option value="buy">Can be bought</option><option value="once">Only one in the game</option><option value="again">Can be had again</option></select></div><div data-tms></div>';
+  }
+  function tmDraw(root, g) {
+    var v = function (k) { var e = root.querySelector('[data-tm="' + k + '"]'); return e ? e.value : ""; };
+    var L = window.TMS[g][+v("game") || 0];
+    var has = {}; L.rows.forEach(function (r) { has[how(r[6])[0]] = 1; });
+    var key = [];
+    if (L.rows.some(function (r) { return r[6][0] === "$"; })) key.push(MONEY + " can be bought for the price shown");
+    L.rows.some(function (r) {
+      var m = /^(C|BP|W|LP)\d/.exec(r[6]);
+      if (m) key.push('<span class="tm-cur">' + CUR[m[1]][0] + "</span> costs " + CUR[m[1]][1]);
+      return m;
+    });
+    if (has.once) key.push(ONCE + " only one in the game");
+    if (L.rows.some(function (r) { return r[6][0] === "r"; })) key.push(AGAIN + " free, and you can get it again");
+    root.querySelector("[data-tms]").innerHTML = '<p class="tm-key">' + key.map(function (k) { return "<span>" + k + "</span>"; }).join("") + "</p><p>" + NOTE[L.use] + "</p>" + tmTable(L, v("type"), v("show"));
+  }
+
   function sec(title, a) { return a.length ? "<h3>" + title + "</h3><ul>" + a.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" : ""; }
   window.Moves = {
     html: function (g) {
       var m = M[g]; if (!m) return "";
-      return "<h2>Move Reminder and Move Deleter</h2><p>" + m.quick + "</p>" +
+      return '<p class="mv-nav"><button type="button" data-go="mv-catch">Catcher</button><button type="button" data-go="mv-tms">TMs</button><button type="button" data-go="mv-rem">Move Reminder</button></p>' +
+        '<h2 id="mv-catch">Recommended catcher</h2>' + catcher(g) + tmHtml(g).replace("<h2>", '<h2 id="mv-tms">') + '<h2 id="mv-rem">Move Reminder and Move Deleter</h2>' + "<p>" + m.quick + "</p>" +
         (g === "9" ? "" : "<p>The <strong>Reminder</strong> brings back a move your Pokémon forgot or skipped. The <strong>Deleter</strong> removes a move for good, HM moves included, and is always free.</p>") +
         '<div class="tablewrap"><table class="stack"><tr><th>Game</th><th>Move Reminder</th><th>Costs</th><th>Move Deleter</th></tr>' +
         m.rows.map(function (r) {
           return "<tr><td>" + r[0] + '</td><td data-l="Reminder">' + r[1] + '</td><td data-l="Costs">' + r[2] + '</td><td data-l="Deleter">' + r[3] + "</td></tr>";
         }).join("") + "</table></div>" +
         sec("When this guide needs them", m.need) + sec("Where to get Heart Scales", m.scales) + sec("Good to know", m.tips) +
-        '<h3>Sources</h3><p class="small">' + SRC.concat(m.src).map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + "</a>"; }).join(" · ") + "</p>";
+        '<h3>Sources</h3><p class="small">' + SRC.concat(TSRC[g], m.src).map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + "</a>"; }).join(" · ") + "</p>";
+    },
+    // Called after html() is on the page.
+    wire: function (root, g) {
+      root.querySelectorAll("[data-tm]").forEach(function (e) { e.addEventListener("change", function () { tmDraw(root, g); }); });
+      root.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () { document.getElementById(b.dataset.go).scrollIntoView(); }); });
+      tmDraw(root, g);
     }
   };
 })();

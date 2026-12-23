@@ -301,6 +301,7 @@
     root.dataset.gen = state.gen;
     root.innerHTML = (v === "money" ? Money : Moves).html(state.gen);
     linkNames(root, DEX[state.gen]);
+    if (v === "moves") Moves.wire(root, state.gen);
   }
 
   // ---------- walkthrough (walkthrough.js draws it; the text and maps load on first visit) ----------
