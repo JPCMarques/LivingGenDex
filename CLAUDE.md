@@ -73,6 +73,7 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - Tracker "Nat. Dex" column (`dexNo()`, #0387 style); on phones it's hidden and shown before the name instead.
 - Tracker "Gender ratio" column: `GENDER_RATE` in app.js (PokeAPI gender_rate per Dex number, female eighths,
   x = genderless; #916 hand-fixed). Also shows the boxed species' ratio when it differs (Ralts for Gallade).
+- Tracker "EVs given" column (`evYieldCell()`): EVs for defeating the row's Pokémon, and the boxed one when that differs. `yields.js` is **generated** by `tools/yields/make.py` (also has catch rates); Gens 3–5 differences come from the decompilations. Legends: Arceus rows stay blank.
 - Box tracker (30-slot boxes), tracker table, step badges (`buildSteps`), guide sprites that tick slots.
 - Time left (`TIME` table in app.js): one entry per row of each guide's speed-plan time table. Rows with
   Pokémon shrink as slots are ticked; rows without Pokémon only clear via their Done tick.

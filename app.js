@@ -103,7 +103,7 @@
     if (c === "0") return "♂ only";
     if (c === "8") return "♀ only";
     var f = +c * 12.5;
-    return "♂ " + (100 - f) + "% · ♀ " + f + "%";
+    return "♂\u00a0" + (100 - f) + "% · ♀\u00a0" + f + "%";
   }
   // Ratio of the row's Pokémon, plus the boxed species' ratio when that differs (Ralts for Gallade, Burmy for Mothim…).
   function genderCell(r) {
@@ -113,6 +113,19 @@
     var html = esc(own);
     if (box && box !== own) html += '<span class="g-box">' + esc(m[1]) + ": " + esc(box) + "</span>";
     return html;
+  }
+
+  // EVs each species gives when you defeat it (yields.js), for the row's Pokémon and for the boxed one when that differs.
+  var STATS = ["HP", "Attack", "Defense", "Sp. Atk", "Sp. Def", "Speed"];
+  function evText(num, form) {
+    var Y = window.YIELDS || {}, own = Y[state.gen] || {}, all = Y.all || {}, v = (form && all[num + "|" + form]) || own[num] || all[num];
+    if (!v) return "";
+    return STATS.map(function (s, k) { return +v[k] ? v[k] + " " + s : ""; }).filter(Boolean).join(", ");
+  }
+  function evYieldCell(r) {
+    if (r[5] === "LA") return '<td class="ev empty" data-k="EVs given"></td>';   // no EVs in that game
+    var own = evText(+r[0], r[7] && r[7].f), m = SPECIES_RE.exec(r[3] || ""), n = m ? SPECIES_NUM[m[1]] : 0, box = n && n !== +r[0] ? evText(n) : "";
+    return '<td class="ev" data-k="EVs given">' + esc(own) + (box && box !== own ? '<span class="g-box">' + esc(m[1]) + ": " + esc(box) + "</span>" : "") + "</td>";
   }
 
   // How the row's Pokémon evolves from its pre-evolution (evolutions.js), by form when the form evolves differently.
@@ -493,6 +506,7 @@
         '<td class="mon" data-k="Pokémon"><span class="dexno">#' + dexNo(r[0]) + ' </span><a href="' + bulba(r[1]) + '" target="_blank" rel="noopener" title="Sprites and forms on Bulbapedia">' + hl(r[1], nt) + "</a></td>" +
         '<td data-k="Form"' + (r[2] === "—" ? ' class="empty"' : "") + ">" + hl(r[2], nt) + "</td>" +
         '<td class="gender" data-k="Gender ratio">' + genderCell(r) + "</td>" +
+        evYieldCell(r) +
         '<td data-k="Box">' + hl(r[3], nt) + "</td>" +
         evoCell(r) +
         '<td data-k="Where">' + hl(r[4], pt) + (map ? ' <a class="map" href="' + map + '" target="_blank" rel="noopener" title="Location page on Serebii PokéArth">map ↗</a>' : "") + howLine(r) + wayLine(r) + "</td>" +
@@ -505,7 +519,7 @@
     if (show !== "all") filters.push($("show").options[$("show").selectedIndex].text);
     if (cart) filters.push(cart);
     $("rows").innerHTML = html.join("") ||
-      '<tr><td colspan="11" class="muted">' + (toks.length
+      '<tr><td colspan="12" class="muted">' + (toks.length
         ? "No " + (scope === "name" ? "Pokémon" : scope === "place" ? "places" : "Pokémon or places") + " match “" + esc(q.trim()) + "”" +
           (filters.length ? " with the filters " + esc(filters.join(", ")) + "." : ".")
         : "Nothing matches.") + "</td></tr>";
