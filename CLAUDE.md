@@ -12,6 +12,10 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - `evolutions.js`: generated `window.EVOLUTIONS = {"num" or "num|pokeapiForm": "From X: method"}` for the tracker's
   "Evolution" column (PokeAPI evolution chains, current default method; regional forms name their game).
   Rebuild by pasting `tools/evolutions/browser.js` into a console on pokeapi.co.
+- `travel.js`: hand-written `window.TRAVEL` for the tracker's "Get there" line under Where (`wayTo()` in app.js): quickest way to each
+  place from the closest Fly / glide / taxi spot. Species entries win over place entries; place keys must match the Where cell exactly, or
+  its start with `*`. If you edit a Where cell, update its key (`node tools/travel/check.js` lists rows without directions and unused keys).
+  Gens 3–5 spots and step counts were measured on the decompilations' maps (`tools/travel/`); Gens 6–9 use Bulbapedia's fly lists.
 - `data.js`: generated data. `window.DEX[gen] = {region, label, games, guide (HTML), rows, unob}`.
   - Row: `[num, name, form, box, where, cart, note, {f: pokeapiFormSlug|null, fem: bool}]`.
   - Row id (used for progress) = `num|name|form|box`. Don't change these casually: saved ticks depend on them.

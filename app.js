@@ -126,6 +126,19 @@
 
   // Wild encounter rates in the row's suggested places (encounters.js; Gens 3–8 Sword/Shield only).
   var ENC = window.ENCOUNTERS || {};
+  // Quickest way to the row's place (travel.js): a species entry wins over a place entry; "*" ends a prefix.
+  function wayTo(r) {
+    var T = (window.TRAVEL || {})[state.gen], k;
+    if (!T) return null;
+    for (k in T.mon) if (k.split(", ").indexOf(r[1]) >= 0) return T.mon[k];
+    if (T.where[r[4]]) return T.where[r[4]];
+    for (k in T.where) if (/\*$/.test(k) && r[4].indexOf(k.slice(0, -1)) === 0) return T.where[k];
+    return null;
+  }
+  function wayLine(r) {
+    var w = wayTo(r);
+    return w ? '<span class="way"><b>Get there:</b> ' + esc(w[0]) + "." + (w[1] ? ' <span class="steps">' + (w[1] < 10 ? "A few" : "About " + Math.round(w[1] / 5) * 5) + " steps.</span>" : "") + "</span>" : "";
+  }
   function encCell(id, toks) {
     var lines = ENC[id];
     if (!lines || !lines.length) return '<td class="enc empty" data-k="Encounter rate"></td>';
@@ -468,7 +481,7 @@
         '<td class="gender" data-k="Gender ratio">' + genderCell(r) + "</td>" +
         '<td data-k="Box">' + hl(r[3], nt) + "</td>" +
         evoCell(r) +
-        '<td data-k="Where">' + hl(r[4], pt) + (map ? ' <a class="map" href="' + map + '" target="_blank" rel="noopener" title="Location page on Serebii PokéArth">map ↗</a>' : "") + "</td>" +
+        '<td data-k="Where">' + hl(r[4], pt) + (map ? ' <a class="map" href="' + map + '" target="_blank" rel="noopener" title="Location page on Serebii PokéArth">map ↗</a>' : "") + wayLine(r) + "</td>" +
         encCell(id, pt) +
         '<td class="cart" data-k="Cart">' + esc(r[5]) + "</td>" +
         '<td class="note' + (r[6] ? "" : " empty") + '" data-k="Notes">' + esc(r[6] || "") + "</td></tr>"

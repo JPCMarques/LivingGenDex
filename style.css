@@ -101,6 +101,10 @@ button{cursor:pointer}
 .tracker .evo{font-size:.85rem;min-width:9rem}
 .tracker .evo-from{display:block;color:var(--muted);font-size:.8rem}
 .tracker .enc-line{display:block}
+.tracker .way{display:block;margin-top:4px;font-size:.84rem;line-height:1.4;color:var(--muted);min-width:15rem}
+.tracker .way b{font-weight:600;color:var(--ink)}
+.tracker .steps{white-space:nowrap}
+.way-note{margin:0 0 10px;max-width:75ch}
 .tracker .enc-line+.enc-line{margin-top:2px}
 .tracker .enc b{font-weight:600}
 .tracker .note{color:var(--muted);font-size:.85rem}
@@ -123,6 +127,7 @@ button{cursor:pointer}
   .tracker td.empty{display:none}
   .tracker .gender{white-space:normal}
   .tracker .g-box{display:inline;margin-left:6px}
+  .tracker .way{min-width:0}
   .tracker .enc{min-width:0}
   .tracker .evo{min-width:0}
   .tracker .evo-from{display:inline;margin-right:4px}
