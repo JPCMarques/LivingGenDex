@@ -381,6 +381,13 @@ tr.is-done td.tleft span{color:var(--done-ink);font-weight:600}
 .bd-bans button{padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
 .bd-card{position:relative;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
 .bd-card .bd-moves{grid-template-columns:1fr!important}
+.bd-now{margin:16px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;min-width:0}
+.bd-now h4{margin:0 0 6px}
+.bd-now td:first-child{font-weight:600}
+.bd-now td .small{color:var(--muted)}
+@media (max-width:700px){ .bd-now table,.bd-now tbody{display:block;min-width:0} .bd-now tr{display:block;padding:9px 10px;border-top:1px solid var(--line)} .bd-now tr:first-child{display:none} .bd-now td{display:block;border:0;padding:2px 0} .bd-now td[data-h]::before{content:attr(data-h) ": ";color:var(--muted)} .bd-now td br{display:none} .bd-now td .small{display:block} }
+.bd-help{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 10px}
+.bd-help select{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
 .bd-stats summary,.bd-how summary{cursor:pointer;font-weight:600;padding:6px 0}
 @media (max-width:700px){ .bd-seg button{flex:1 1 auto} .bd-card{padding:10px} .bd-form{grid-template-columns:repeat(2,minmax(0,1fr))} .bd-name,.bd-form label:has(select){grid-column:1/-1} }
 #builder>h2:first-child{margin-top:0}

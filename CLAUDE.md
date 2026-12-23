@@ -47,6 +47,8 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - `builder-gen{3..9}.js`: **generated** by `tools/builder/make.py` (format in its README), loaded only when the tab opens. Move values live in `tools/builder/rules.py`;
   what opens with N badges in `tools/builder/progress.txt` (places, field moves, evolution items), used by the badge filter (`cap()`, `within()`, `minLevel()` in builder.js) and for EV spots (`G.ev`).
   EV items are hand-written in `ITEMS` in builder.js.
+- Builder "EVs it has now" (`evNow()`, `evRange()`): from the typed stats (`data-st`) and optional IVs (`data-iv`) it tries every IV and EV total that gives the number, caps the ranges at 510 in total, then counts battles at the best reachable EV spot (`opt.boost`: Macho Brace, Power item, Pokérus).
+- Test after ANY edit to `openRoute()` that every Show route button in the tracker, Moves and Builder still opens a map.
 - Builder blacklist: the red "no" button on a team card adds the Pokémon's slug to `opt.ban[gen]`; `lineOf()` also blocks what it evolves from and into, not its sister evolutions. Only the suggested teams use it.
 - Sprites load from PokeAPI at runtime (nothing stored in the repo).
 

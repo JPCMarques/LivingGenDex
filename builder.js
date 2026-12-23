@@ -362,6 +362,64 @@
     if (G.vg === 24) return "";
     return "<p><strong>EVs:</strong> " + spreadText(r) + '.</p><ul class="bd-ev">' + spread(r).slice(0, 2).map(function (x) { return "<li>" + SN[x[0]] + ": " + spotHtml(x[0]) + "</li>"; }).join("") + "</ul>";
   }
+  // ---------- EVs it already has, from the stats typed in ----------
+  // For one stat: every EV total that gives this number for some IV. [lowest, highest, average over the possible IVs]
+  function evRange(m, lv, k, val, iv) {
+    if (m[4][0] === 1 && !k) return [0, 0, 0];   // Shedinja
+    var b = m[4][k], n = NAT[opt.nature] || [0, 0], up = k && n[0] !== n[1] ? (n[0] === k ? 110 : n[1] === k ? 90 : 100) : 100, lo = 999, hi = -1, sum = 0, cnt = 0;
+    for (var i = iv == null ? 0 : iv; i <= (iv == null ? 31 : iv); i++) {
+      var a = 0, c = 0;
+      for (var q = 0; q < 64; q++) {
+        var x = Math.floor((2 * b + i + q) * lv / 100);
+        if ((k ? Math.floor((x + 5) * up / 100) : x + lv + 10) !== val) continue;
+        lo = Math.min(lo, q * 4); hi = Math.max(hi, q < 63 ? q * 4 + 3 : 252); a += q * 4; c++;
+      }
+      if (c) { sum += a / c; cnt++; }
+    }
+    return cnt ? [lo, hi, sum / cnt] : null;
+  }
+  function boost() { var B = opt.boost || {}, x = B.item || ""; if (x === "brace" && gen === "9" || x === "power" && gen === "3") x = ""; return { item: x, rus: !!B.rus && gen !== "9" }; }
+  function battles(k, need) {   // [battles, place] at the best place you can reach
+    var x = null, B = boost(); ((gen === "9" ? SV : G.ev)[k] || []).forEach(function (y) { if (within(y[0])) x = y; });
+    if (!x || need <= 0) return null;
+    var per = ((x[2] || 1) + (B.item === "power" ? (+gen > 6 ? 8 : 4) : 0)) * (B.item === "brace" ? 2 : 1) * (B.rus ? 2 : 1);
+    return [Math.ceil(need / per), x[1]];
+  }
+  function evNow(m, lv, r) {
+    if (G.vg === 24) return "";
+    var E = [], bad = [], n = 0;
+    root.querySelectorAll("[data-st]").forEach(function (e) {
+      var k = +e.dataset.st, v = +e.value, f = root.querySelector('[data-iv="' + k + '"]').value, iv = f === "" ? null : Math.max(0, Math.min(31, Math.round(+f)));
+      if (!(v > 0)) return;
+      n++; E[k] = evRange(m, lv, k, v, iv); if (!E[k]) bad.push(SN[k]);
+    });
+    if (!n) return "";
+    var head = '<section class="bd-now"><h4>EVs it has now</h4>';
+    if (bad.length) return head + '<p class="bd-warn">No EVs give that number for ' + bad.join(", ") + " at Lv. " + lv + " with a " + opt.nature + " nature. Check the level, the nature, the form" + (root.querySelector("[data-iv]") ? ", the IVs" : "") + " and the numbers.</p></section>";
+    // a Pokémon has 510 at most, so the lowest totals of the others limit each stat
+    var min = 0, lo = 0, hi = 0, mid = 0; E.forEach(function (x) { min += x[0]; });
+    if (min > 510) return head + '<p class="bd-warn">These stats need more than 510 EVs in total, which isn\'t possible. Check the level, the nature and the numbers.</p></section>';
+    E.forEach(function (x) { x[1] = Math.min(x[1], 510 - min + x[0]); x[2] = Math.min(x[2], x[1]); mid += x[2]; });
+    if (mid > 510) E.forEach(function (x) { x[2] = x[0] + (x[2] - x[0]) * (510 - min) / (mid - min); });
+    mid = 0; E.forEach(function (x) { lo += x[0]; hi += x[1]; x[2] = Math.round(x[2]); mid += x[2]; }); hi = Math.min(510, hi);
+    var R = function (a, b) { return a === b ? "<strong>" + a + "</strong>" : "<strong>" + a + "–" + b + "</strong>"; }, about = function (x) { return x[1] - x[0] > 3 ? ' <span class="muted">(likely about ' + x[2] + ")</span>" : ""; };
+    var full = n === 6, left = Math.max(0, 510 - mid), goal = {}, wide = 0, waste = 0, B = boost();
+    if (r.moves.length) spread(r).forEach(function (x) { goal[x[0]] = x[1]; });
+    E.forEach(function (x, k) { waste += Math.max(0, x[2] - (goal[k] || 0)); });
+    function fight(k, need) { var b = battles(k, need); return need <= 0 ? "" : b ? '<br><span class="small">' + (gen === "9" ? "up to " : "about ") + b[0] + " battle" + (b[0] === 1 ? "" : "s") + ", " + esc(b[1]) + "</span>" : '<br><span class="small">no good place ' + (when() || "here") + "</span>"; }
+    var rowsHtml = SN.map(function (s, k) {
+      var x = E[k]; if (!x) return "<tr><td>" + s + '</td><td colspan="3" class="muted">Type its ' + s + " to see this.</td></tr>";
+      if (m[4][0] === 1 && !k) return "<tr><td>" + s + '</td><td colspan="3" class="muted">Always 1 HP.</td></tr>';
+      wide = Math.max(wide, x[1] - x[0]);
+      var can = Math.min(252 - x[2], left), a = Math.max(0, Math.min(252 - x[1], 510 - hi)), z = Math.min(252 - x[0], 510 - lo), g = goal[k], need = g == null ? 0 : Math.max(0, g - x[2]);
+      return "<tr><td>" + s + '</td><td data-h="Has now">' + R(x[0], x[1]) + about(x) + '</td><td data-h="Can still gain">' + (can > 0 ? (z - a > 3 ? "about " : "") + "<strong>" + can + "</strong>" + fight(k, can) : "Nothing more") + '</td><td data-h="Goal for this set">' +
+        (g == null ? "–" : need < 4 ? g + ": done" + (x[1] - x[0] > 3 && g > x[0] ? ", probably" : "") : g + ": <strong>" + need + " more</strong>" + (need > left ? '<br><span class="small">only ' + left + " left in total</span>" : "") + fight(k, Math.min(need, left))) + "</td></tr>";
+    }).join("");
+    return head + "<p>" + (full ? "In total it has " + R(lo, hi) + " of 510" + (hi - lo > 3 ? ", likely about " + mid : "") + ", so it can still gain about <strong>" + left + "</strong>." : "Type all six stats to see its total.") + (r.moves.length && waste > 8 ? " About " + waste + " of them are in stats this set doesn't need" + (G.n === "Ruby, Sapphire" || G.n === "FireRed" ? "." : ": see how to undo EVs below.") : "") + "</p>" +
+      '<div class="bd-help"><label>Held item <select data-boost="item"><option value="">None</option>' + (gen === "9" ? "" : '<option value="brace"' + (B.item === "brace" ? " selected" : "") + ">Macho Brace</option>") + (gen === "3" ? "" : '<option value="power"' + (B.item === "power" ? " selected" : "") + ">Power item of that stat</option>") + "</select></label>" + (gen === "9" ? "" : '<label><input type="checkbox" data-boost="rus"' + (B.rus ? " checked" : "") + "> Has or had Pokérus</label>") + "</div>" +
+      '<div class="tablewrap"><table><tr><th>Stat</th><th>Has now</th><th>Can still gain</th><th>Goal for this set</th></tr>' + rowsHtml + "</table></div>" +
+      '<p class="small muted">' + (wide > 3 ? "It's a range because IVs change stats too. " + (lv < 40 ? "At a low level the stats say little about EVs. " : "") + "Type its IVs above if you know them. Battles use the likely number. " : "") + "“Can still gain” is per stat; all of them share the total that's left." + (+gen < 5 ? " In this generation new EVs only show in the stats after a level-up or after taking it out of a PC box." : "") + "</p></section>";
+  }
   function evGuide() {
     var I = ITEMS[G.n].map(function (x) { return "<li>" + x + "</li>"; }).join("");
     if (G.vg === 24) return '<details class="bd-evs"><summary>Raising stats in this game</summary><ul>' + I + "</ul></details>";
@@ -418,7 +476,7 @@
     var ab = $("#bd-ab").value || m[5][0], r = best(G, i, lv, st, ab), n = natures(r), have = NAT[opt.nature], need = r.phys > 0.67 ? 1 : r.phys < 0.34 ? 3 : 0;
     var bad = need && have[0] !== have[1] && have[1] === need;
     out.innerHTML = (low > lv ? '<p class="bd-warn">' + esc(m[2]) + " can't be Lv. " + lv + (when() ? " " + when() : "") + ". The lowest you can have it at is <strong>Lv. " + low + "</strong>.</p>" : "") + '<div class="bd-head"><img src="' + SPR + m[0] + '.png" width="96" height="96" alt=""><div><h3>' + esc(m[2]) + "</h3><p>" + types(m[3]) + '</p><p class="muted small">' + SN.map(function (s, k) { return s + " " + st[k]; }).join(" · ") + "</p></div></div>" +
-      (r.moves.length ? '<ol class="bd-moves">' + r.moves.map(function (x) { return moveHtml(G, r, x); }).join("") + "</ol>" : m[1] === 235 ? "<p>Smeargle only learns Sketch, which copies a move for good. It can have almost any set: see <a href=\"#gen" + gen + "/moves/catcher\">the catcher setups</a> for its best use.</p>" : "<p>No usable moves with these settings. Turn on more move sources.</p>") +
+      evNow(m, lv, r) + (r.moves.length ? '<ol class="bd-moves">' + r.moves.map(function (x) { return moveHtml(G, r, x); }).join("") + "</ol>" : m[1] === 235 ? "<p>Smeargle only learns Sketch, which copies a move for good. It can have almost any set: see <a href=\"#gen" + gen + "/moves/catcher\">the catcher setups</a> for its best use.</p>" : "<p>No usable moves with these settings. Turn on more move sources.</p>") +
       (r.rest.length ? "<p><strong>Also good:</strong> " + r.rest.map(function (x) { var s = r.P[x.m][0]; return G.moves[x.m][0] + " (" + (s.href ? '<a href="#gen' + gen + "/moves/" + s.href + '">' + esc(s.text.split(":")[0]) + "</a>" : esc(s.text)) + ")"; }).join(", ") + ".</p>" : "") +
       (r.moves.length ? "<p><strong>Best natures for this set:</strong> " + n.join(" or ") + "." + (bad ? " Yours, " + opt.nature + ", lowers the " + SN[need] + " it attacks with." : "") + "</p>" + evHtml(r) : "") + evGuide();
     out.querySelectorAll("img").forEach(function (g) { g.addEventListener("error", function () { g.style.visibility = "hidden"; }); });
@@ -443,7 +501,7 @@
   }
   function choose(i) {
     opt.mon[gen] = i; save(); $("#bd-q").value = D.mon[i][2]; $("#bd-hits").hidden = true; $("#bd-q").setAttribute("aria-expanded", false);
-    root.querySelectorAll("[data-st]").forEach(function (e) { e.value = ""; });
+    root.querySelectorAll("[data-st],[data-iv]").forEach(function (e) { e.value = ""; });
     showOne();
   }
 
@@ -582,7 +640,7 @@
       "<fieldset><legend>Good for</legend>" + seg("goal", [["story", "Story and Elite Four"], ["comp", "Competitive"]], opt.goal) + "</fieldset>" +
       progHtml() + '<label class="bd-check"><input type="checkbox" id="bd-sure"' + (opt.sure ? " checked" : "") + "> Prefer moves with 100% accuracy or that never miss</label>" +
       '<fieldset><legend>Moves may come from</legend><div class="bd-srcs">' + S.map(function (s) { return '<label class="bd-check"><input type="checkbox" data-src="' + s[0] + '"' + (src(s[0]) ? " checked" : "") + "> " + s[1] + "</label>"; }).join("") + "</div></fieldset>" +
-      (one ? '<details class="bd-stats" hidden><summary>Enter its exact stats (optional)</summary><p class="small muted">Copy them from its summary screen. Empty boxes use the average for its level and nature.</p><div class="bd-form">' + SN.map(function (s, k) { return "<label>" + s + '<input type="number" inputmode="numeric" min="1" max="999" data-st="' + k + '"></label>'; }).join("") + "</div></details>" : "") +
+      (one ? '<details class="bd-stats" hidden><summary>Enter its exact stats (optional)</summary><p class="small muted">Copy them from its summary screen. Empty boxes use the average for its level and nature.' + (G.vg === 24 ? "" : " With them it also shows the EVs it already has, so check that its level and nature are right.") + '</p><div class="bd-form">' + SN.map(function (s, k) { return "<label>" + s + '<input type="number" inputmode="numeric" min="1" max="999" data-st="' + k + '"></label>'; }).join("") + "</div>" + (G.vg === 24 ? "" : '<p class="small muted">Its IVs, 0 to 31, if you know them. They make the EV count much more precise.' + (+gen > 6 ? " A Hyper Trained stat counts as 31." : "") + '</p><div class="bd-form">' + SN.map(function (s, k) { return "<label>" + s + ' IV<input type="number" inputmode="numeric" min="0" max="31" data-iv="' + k + '"></label>'; }).join("") + "</div>") + "</details>" : "") +
       '<div class="bd-out" aria-live="polite"></div><details class="bd-how"><summary>How it chooses</summary><p>It tries every move the Pokémon can have on the likely opponents of that game at the same level, using the damage formula, its stats, types and Ability. Moves that miss, recoil, recharge or lower your stats count for less. Story sets favor steady damage; competitive sets give more room to setup, healing, status and entry hazards. The progress filter follows the usual story order for places, field moves, rods, evolution items, TMs and tutors, and assumes you can trade. Held items and EVs aren\'t counted in the damage, so treat the result as a strong starting point.</p><p class="small">Learnsets, stats and move data: PokéAPI. Legends: Arceus move data: Serebii. Scarlet, Violet and Legends: Arceus wild Pokémon: PKHeX. TM and tutor places: see the Moves tab.</p></details>';
     if (one) showOne(); else build();
   }
@@ -603,7 +661,7 @@
     root.addEventListener("input", function (e) {
       var t = e.target;
       if (t.id === "bd-q") search();
-      if (t.dataset.st) showOne();
+      if (t.dataset.st || t.dataset.iv) showOne();
       if (t.id === "bd-level") { opt.level = level(t.value); save(); showOne(); }
       if (t.id === "bd-tlevel") { opt.tlevel = level(t.value); save(); build(); }
     });
@@ -612,6 +670,7 @@
       if (t.id === "bd-game") { opt.game[gen] = +t.value; G = D.games[+t.value]; save(); page(); }
       if (t.id === "bd-nature") { opt.nature = t.value; save(); showOne(); }
       if (t.id === "bd-ab") showOne();
+      if (t.dataset.boost) { (opt.boost = opt.boost || {})[t.dataset.boost] = t.type === "checkbox" ? t.checked : t.value; save(); showOne(); var bt = root.querySelector('[data-boost="' + t.dataset.boost + '"]'); if (bt) bt.focus({ preventScroll: true }); }
       if (t.id === "bd-sure") { opt.sure = t.checked; save(); if (opt.mode === "one") showOne(); else build(); }
       if (t.id === "bd-leg") { opt.legends = t.checked; save(); build(); }
       if (t.dataset.src === "late") { (opt.late = opt.late || {})[opt.goal] = t.checked; save(); if (opt.mode === "one") showOne(); else build(); }
