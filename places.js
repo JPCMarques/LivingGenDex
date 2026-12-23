@@ -158,7 +158,7 @@
   }
   function script(name, get, cb) {
     if (get()) return cb(get());
-    var s = document.createElement("script"); s.src = name + ".js?v=1";   // raise when the data changes
+    var s = document.createElement("script"); s.src = name + ".js?v=2";   // raise when the data changes
     s.onload = function () { cb(get()); }; s.onerror = function () { cb(null); }; document.head.appendChild(s);
   }
   function wire() {

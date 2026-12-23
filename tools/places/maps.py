@@ -70,6 +70,22 @@ STILL=re.search(r"^STILL=(\{.*?\})\ndef",open(H+'/make.py').read(),re.S|re.M)[1]
 for z in dict.fromkeys(list(SIG)+TOWNS+STILL):
     try: G,ox,oy=draw(z)
     except Exception as e: bad.append((z,repr(e)[:80])); continue
+    indoor=not M[z].get('connections') if g=='3' else G4.key(z)==z
+    if indoor:   # floor nobody can stand on (no door, item or person in it) is the void around the rooms: draw it as wall
+        ev=[(e['x'],e['y']) for k in('object_events','coord_events','bg_events') for e in M[z].get(k) or [] if 'x' in e] if g=='3' else [(e['x'],e['z']) for k in('object_events','coord_events','bg_events') for e in G4.g.ev(z).get(k,[]) if 'x' in e and 'z' in e] if PL else [(q['x'],q.get('z',q.get('y'))) for k in('npcs','triggers','bg_events') for e in G4.g.ev(z).get(k,[]) for q in [e.get('grid')] if q]
+        seed={(x+ox+a_,y+oy+b_) for x,y in ev+[t[:2] for t in dest(z)] for a_,b_ in((0,0),(1,0),(-1,0),(0,1),(0,-1))}; seen=set(); hh,ww=len(G),len(G[0]); comps=[]
+        for y in range(hh):
+            for x in range(ww):
+                if (x,y) in seen or G[y][x]=='#': continue
+                Q=[(x,y)]; seen.add((x,y))
+                for a_,b_ in Q:
+                    for q in((a_+1,b_),(a_-1,b_),(a_,b_+1),(a_,b_-1)):
+                        if 0<=q[0]<ww and 0<=q[1]<hh and q not in seen and G[q[1]][q[0]]!='#': seen.add(q); Q.append(q)
+                comps.append(Q)
+        dead=[c for c in comps if not seed&set(c) and all(G[b_][a_] in '.sb' for a_,b_ in c)]
+        if len(dead)<len(comps):
+            for c in dead:
+                for a_,b_ in c: G[b_][a_]='#'
     full=lambda c:all(q=='#' for q in c)
     while len(G)>8 and full(G[0]) and full(G[1]): G.pop(0); oy-=1
     while len(G)>8 and full(G[-1]) and full(G[-2]): G.pop()
