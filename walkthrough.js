@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   window.WALK = window.WALK || {};
-  var HAS = { 4: 1, 5: 1 };
+  var HAS = { 3: 1, 4: 1, 5: 1 };   // Gen 3 has only the "Special Pokémon" section (special.js)
   var NS = "http://www.w3.org/2000/svg";
   var KINDS = { i: "Item", h: "Hidden item", t: "Trainer", r: "Rock Smash rock", c: "Cut tree", o: "Strength boulder", P: "Pokémon Center", M: "Poké Mart", G: "Gym" };
   var CLASS = { "#": "x", B: "b", g: "g", d: "d", w: "w", s: "s", n: "n", m: "m", i: "i", b: "br", D: "dr", F: "wf", C: "rc", S: "sl", O: "ho", v: "lg", "^": "lg", "<": "lg", ">": "lg" };
@@ -11,6 +11,7 @@
   try { Object.assign(prefs, JSON.parse(localStorage.getItem("livingdex:walkmap") || "{}")); } catch (e) { /* ignore */ }
 
   function load(gen, cb) {
+    if (+gen === 3) window.WALK[3] = window.WALK[3] || { html: '<h2>Special Pokémon of Hoenn</h2><p>Gen 3 has no full walkthrough here. These are the Pokémon that take more than a walk through the grass, step by step.</p><h3>Contents</h3><ol class="toc"></ol>', maps: {} };
     if (window.WALK[gen]) return cb(window.WALK[gen]);
     var s = document.createElement("script");
     s.src = "walkthrough-gen" + gen + ".js?v=3";   // raise when the data format changes, so a cached old file isn't used
@@ -243,8 +244,38 @@
     inp.addEventListener("input", show); show();
   }
 
-  function build(root, w) {
+  // ---------- special Pokémon (special.js) ----------
+  function rich(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>"); }
+  // The entry for a tracker row, or null.
+  function special(gen, mon, form) {
+    return ((window.SPECIAL || {})[gen] || []).filter(function (e) { return e.mon.indexOf(mon) >= 0 && (!e.form || String(form).toLowerCase().indexOf(e.form) >= 0); })[0] || null;
+  }
+  // route(mon) gives [text, steps] when the tracker has a drawn route for it.
+  function specialHtml(gen, route) {
+    var L = (window.SPECIAL || {})[gen]; if (!L) return "";
+    var id = "w" + gen + "-";
+    return '<h2 id="' + id + 'special">Special Pokémon</h2><p>Pokémon with a method of their own. Each one links from its row in the Tracker.</p><p class="sp-jump">' +
+      L.map(function (e) { return '<a href="#gen' + gen + "/walkthrough/" + e.id + '" data-to="' + id + e.id + '">' + rich(e.t) + "</a>"; }).join("") + "</p>" +
+      L.map(function (e) {
+        var ways = [], seen = {};
+        e.mon.forEach(function (m) { var w = route(m, e.form); if (w && !seen[w[0]]) { seen[w[0]] = 1; ways.push([m, w]); } });
+        return '<h3 id="' + id + e.id + '">' + rich(e.t) + '</h3><p class="sp-need"><b>You need:</b> ' + rich(e.need) + ".</p><ol>" + e.steps.map(function (s) { return "<li>" + rich(s) + "</li>"; }).join("") + "</ol>" +
+          (e.tips ? '<p class="sp-tip">' + rich(e.tips) + "</p>" : "") +
+          (ways.length || e.see ? '<p class="sp-links">' + ways.map(function (w) { return '<button type="button" class="way-btn" data-way="' + w[0] + '" data-form="' + (e.form || "") + '">Show route' + (ways.length > 1 ? ": " + w[0] : "") + "</button>"; }).join("") +
+            (e.see || []).map(function (s) { return s[0].charAt(0) === "#" ? '<a href="' + s[0] + '">' + rich(s[1]) + "</a>" : '<a href="#gen' + gen + "/walkthrough/" + s[0].replace(/^w\d-/, "") + '" data-to="' + s[0] + '">' + rich(s[1]) + "</a>"; }).join("") + "</p>" : "");
+      }).join("");
+  }
+
+  function build(root, w, gen, route) {
     root.innerHTML = w.html; dex = w.mon || [];
+    var sp = specialHtml(gen, route), toc = root.querySelector(".toc");
+    if (sp) {
+      // before the sources at the very end
+      var src = Array.prototype.filter.call(root.querySelectorAll("h3"), function (h) { return h.textContent === "Sources"; }).pop(), t = el("div"); t.innerHTML = sp;
+      if (+gen === 3) { t.querySelector("h2").nextElementSibling.remove(); t.querySelector("h2").remove(); toc.previousElementSibling.remove(); toc.remove(); }
+      else toc.insertAdjacentHTML("beforeend", '<li><a href="#w' + gen + '-special" data-to="w' + gen + '-special">Special Pokémon</a></li>');
+      while (t.firstChild) if (src) src.parentNode.insertBefore(t.firstChild, src); else root.appendChild(t.firstChild);
+    }
     var slot = root.querySelector("[data-switches]");
     if (slot) slot.appendChild(switches(root));
     root.querySelectorAll("[data-honey]").forEach(honey);
@@ -324,5 +355,5 @@
     var s = document.createElement("script"); s.src = "routes-gen" + gen + ".js?v=1";   // raise when the maps change
     s.onload = show; s.onerror = fail; document.head.appendChild(s);
   }
-  window.Walkthrough = { hasRoute: hasRoute, openRoute: openRoute, has: function (g) { return !!HAS[g]; }, load: load, build: build };
+  window.Walkthrough = { special: special, hasRoute: hasRoute, openRoute: openRoute, has: function (g) { return !!HAS[g]; }, load: load, build: build };
 })();

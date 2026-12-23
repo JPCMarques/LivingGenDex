@@ -135,6 +135,11 @@
     for (k in T.where) if (/\*$/.test(k) && r[4].indexOf(k.slice(0, -1)) === 0) return T.where[k];
     return null;
   }
+  // Pokémon with a method of their own link to their section in the Walkthrough tab (special.js).
+  function howLine(r) {
+    var s = window.Walkthrough.special(state.gen, r[1], r[2]);
+    return s ? '<a class="how" href="#gen' + state.gen + "/walkthrough/" + s.id + '" aria-label="How to get ' + esc(r[1]) + ', step by step">How to get it</a>' : "";
+  }
   function wayLine(r) {
     var w = wayTo(r);
     return w ? '<span class="way"><b>Get there:</b> ' + esc(w[0]) + "." + (w[1] ? ' <span class="steps">' + (w[1] < 10 ? "A few" : "About " + Math.round(w[1] / 5) * 5) + " steps.</span>" : "")
@@ -317,7 +322,10 @@
     Walkthrough.load(g, function (w) {
       if (state.gen !== g || walkGen !== g) return;
       if (!w) { walkGen = null; root.innerHTML = "<p>The walkthrough couldn't load. Check your connection and reload the page.</p>"; return; }
-      Walkthrough.build(root, w);
+      Walkthrough.build(root, w, g, function (mon, form) {
+        var r = DEX[g].rows.filter(function (x) { return x[1] === mon && (!form || x[2].toLowerCase().indexOf(form) >= 0); })[0], t = r && wayTo(r);
+        return t && Walkthrough.hasRoute(g, t[0]) ? t : null;
+      });
       linkNames(root, DEX[g]);
       // Catch reminders: <li data-mon="Species" data-form="west sea"> gets the guide's tickable sprite.
       root.querySelectorAll("li[data-mon]").forEach(function (li) {
@@ -341,6 +349,8 @@
   }
   // Contents links scroll in place, so the #gen address stays intact.
   $("walk").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-way]");
+    if (b) return showRoute(DEX[state.gen].rows.filter(function (x) { return x[1] === b.dataset.way && x[2].toLowerCase().indexOf(b.dataset.form) >= 0; })[0]);
     var a = e.target.closest("a[data-to]"); if (!a) return;
     e.preventDefault();
     var t = document.getElementById(a.dataset.to);
@@ -485,7 +495,7 @@
         '<td class="gender" data-k="Gender ratio">' + genderCell(r) + "</td>" +
         '<td data-k="Box">' + hl(r[3], nt) + "</td>" +
         evoCell(r) +
-        '<td data-k="Where">' + hl(r[4], pt) + (map ? ' <a class="map" href="' + map + '" target="_blank" rel="noopener" title="Location page on Serebii PokéArth">map ↗</a>' : "") + wayLine(r) + "</td>" +
+        '<td data-k="Where">' + hl(r[4], pt) + (map ? ' <a class="map" href="' + map + '" target="_blank" rel="noopener" title="Location page on Serebii PokéArth">map ↗</a>' : "") + howLine(r) + wayLine(r) + "</td>" +
         encCell(id, pt) +
         '<td class="cart" data-k="Cart">' + esc(r[5]) + "</td>" +
         '<td class="note' + (r[6] ? "" : " empty") + '" data-k="Notes">' + esc(r[6] || "") + "</td></tr>"
@@ -522,9 +532,12 @@
   }
   $("rows").addEventListener("click", function (e) {
     var b = e.target.closest("[data-route]"); if (!b) return;
-    var r = DEX[state.gen].rows.filter(function (x) { return rowId(x) === b.dataset.route; })[0], w = r && wayTo(r);
-    if (w) window.Walkthrough.openRoute(state.gen, "Route to " + r[1], w[0], w[1] >= 10 ? "About " + Math.round(w[1] / 5) * 5 + " steps." : "");
+    showRoute(DEX[state.gen].rows.filter(function (x) { return rowId(x) === b.dataset.route; })[0]);
   });
+  function showRoute(r) {
+    var w = r && wayTo(r);
+    if (w) window.Walkthrough.openRoute(state.gen, "Route to " + r[1], w[0], w[1] >= 10 ? "About " + Math.round(w[1] / 5) * 5 + " steps." : "");
+  }
   $("rows").addEventListener("change", function (e) {
     var cb = e.target; if (!cb.dataset.id) return;
     setDone(cb.dataset.id, cb.checked);

@@ -21,10 +21,12 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - `data.js`: generated data. `window.DEX[gen] = {region, label, games, guide (HTML), rows, unob}`.
   - Row: `[num, name, form, box, where, cart, note, {f: pokeapiFormSlug|null, fem: bool}]`.
   - Row id (used for progress) = `num|name|form|box`. Don't change these casually: saved ticks depend on them.
-- `walkthrough.js`: the Walkthrough tab (Gens 4 and 5 only; `HAS`): loads `walkthrough-gen{N}.js` on first visit and draws its
+- `walkthrough.js`: the Walkthrough tab (Gens 4 and 5; Gen 3 has only the special Pokémon; `HAS`): loads `walkthrough-gen{N}.js` on first visit and draws its
   tile maps as SVG, plus marker switches, the enlarged view and the trainer's team pop-up (`openTeam()`: splits the marker text
   "Class Name (double battle): Species Lv, ..."; sprite, types and weaknesses come from the generated `mon` list, indexed by the marker's 5th field; `mon()` in make.py uses that game's type chart and the trainer Pokémon's Ability;
   the 6th field is Def, Sp. Def per Pokémon: `stats()` in make.py repeats the games' own Nature and IV sums. Boss tables use it too).
+- `special.js`: hand-written "Special Pokémon" entries (Gens 3–5): the last section of the Walkthrough tab (Gen 3's tab has nothing else). `mon` lists the tracker species that get a "How to get it" link
+  to `#gen{N}/walkthrough/{id}` (`howLine()` in app.js, `special()` and `specialHtml()` in walkthrough.js). Conditions were read from the decompilations.
 - `walkthrough-gen4.js` (Platinum), `walkthrough-gen5.js` (Black 2, White 2 notes): **generated**, don't edit. Text lives in
   `tools/walkthrough/text-gen{N}.md`, map panels in `maps_gen{N}.py` (routes in both games follow floor heights and solve Strength boulders), catch lists and boss tables in `make.py`; see the README there. The last section, "Optional areas" (map ids start with `o`), covers side caves, towers and ruins.
 - `money.js`: the Money tab (every gen): hand-written methods, renders through `Money.html(gen)`. Prize amounts for Gens 3–5 were computed from the

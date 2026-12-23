@@ -19,7 +19,7 @@ window.TRAVEL = {
       "Barboach, Whiscash": ["Fly to Mauville City and go north: fish the pond at the start of Route 111", 10],
       "Shuppet, Banette": ["Fly to Lilycove City, go west on Route 121 and surf south on Route 122 to Mt. Pyre. 1F has nothing else", 155],
       "Duskull, Dusclops": ["Fly to Lilycove City, go west on Route 121, surf south on Route 122 to Mt. Pyre and climb to 4F", 177],
-      "Azurill": ["Fly to Petalburg City and surf on the pond in town: every encounter is a Marill. Then breed it at the Day Care on Route 117 (Fly to Verdanturf Town)"],
+      "Azurill": ["Fly to Petalburg City and surf on the pond in town: every encounter is a Marill. Then breed it, holding the Sea Incense, at the Day Care on Route 117 (Fly to Verdanturf Town)"],
       "Swablu, Altaria": ["Fly to Fallarbor Town and go west, then south, on Route 114", 56],
       "Snorunt, Glalie": ["Fly to Mossdeep City, surf north on Route 125 to Shoal Cave at low tide (3–9 AM or PM) and go down to the ice room", 316],
       "Spheal, Sealeo, Walrein": ["Fly to Mossdeep City and surf north on Route 125 to Shoal Cave", 94]
