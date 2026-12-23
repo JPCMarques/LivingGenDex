@@ -276,5 +276,53 @@
       window.addEventListener("beforeprint", function () { holds.forEach(run); });
     } else holds.forEach(run);
   }
-  window.Walkthrough = { has: function (g) { return !!HAS[g]; }, load: load, build: build };
+  // ---------- drawn routes for the tracker's "Get there" lines (routes.js, routes-gen{N}.js; made by tools/travel/routes.py) ----------
+  function hid(t) { var h = 5381; for (var i = 0; i < t.length; i++) h = (Math.imul(h, 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); }
+  function hasRoute(gen, text) { var s = (window.ROUTE_IDS || {})[gen]; return !!s && (" " + s + " ").indexOf(" " + hid(text) + " ") >= 0; }
+  var rdlg = null;
+  function openRoute(gen, title, text, foot) {
+    if (!rdlg) {
+      rdlg = el("dialog", "wm-dlg rt-dlg");
+      var bar = el("div", "wm-bar"), x = el("button", "iconbtn", "✕");
+      x.type = "button"; x.setAttribute("aria-label", "Close route"); x.addEventListener("click", function () { rdlg.close(); });
+      bar.appendChild(el("strong", "wm-dt")); bar.appendChild(x); rdlg.appendChild(bar); rdlg.appendChild(el("div", "rt-body"));
+      rdlg.addEventListener("click", function (e) { if (e.target === rdlg) rdlg.close(); });
+      document.body.appendChild(rdlg);
+    }
+    var body = rdlg.querySelector(".rt-body"), key = hid(text);
+    rdlg.querySelector(".wm-dt").textContent = title; rdlg.setAttribute("aria-label", title);
+    body.innerHTML = ""; body.appendChild(el("p", "rt-text", text + "." + (foot ? " " + foot : "")));
+    var wait = el("p", "small", "Loading the map…"); body.appendChild(wait);
+    rdlg._key = key; if (!rdlg.open) rdlg.showModal(); body.scrollTop = 0;
+    function fail() { wait.textContent = "The map didn't load. Check your connection and try again."; }
+    function show() {
+      if (rdlg._key !== key) return;
+      var R = window.ROUTES[gen], ids = R.way[key], maps;
+      function put() {
+        if (rdlg._key !== key) return;
+        wait.remove();
+        maps = ids.map(function (i) { return typeof i === "string" ? window.WALK[gen].maps[i.slice(1)] : R.maps[i]; }).filter(Boolean);
+        var wide = 0, hi = window.innerHeight * 0.68;
+        maps.forEach(function (m) { wide = Math.max(wide, Math.min(m.w * 16, hi * m.w / m.h)); });
+        rdlg.style.setProperty("--rw", Math.round(Math.max(480, wide) + 24) + "px");
+        maps.forEach(function (m, i) {
+          var f = el("figure", "wm"), head = el("figcaption", "wm-head"), b = el("button", "iconbtn", "Enlarge"), info = el("p", "wm-info"), hold = el("div", "wm-hold");
+          head.appendChild(el("strong", "", (maps.length > 1 ? i + 1 + ". " : "") + m.t)); b.type = "button"; b.setAttribute("aria-label", "Enlarge map: " + m.t);
+          b.addEventListener("click", function () { openBig(m); }); head.appendChild(b); f.appendChild(head);
+          hold.style.maxWidth = Math.round(Math.min(m.w * 16, hi * m.w / m.h)) + "px";
+          var map = draw(m, info); hold.appendChild(map); f.appendChild(hold); info.setAttribute("aria-live", "polite"); f.appendChild(info);
+          map.addEventListener("click", function (e) { var r = map.getBoundingClientRect(); openBig(m, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); });
+          if (m.p.length) f.appendChild(pinList(m));
+          if (!m.r.length && m.p.length > 2) f.appendChild(el("p", "small", "No line on this one: find the place by its number."));
+          body.appendChild(f);
+        });
+        setMode(rdlg);
+      }
+      if (ids.some(function (i) { return typeof i === "string"; })) load(gen, function (w) { if (!w) return fail(); dex = w.mon || []; put(); }); else put();
+    }
+    if (window.ROUTES && window.ROUTES[gen]) return show();
+    var s = document.createElement("script"); s.src = "routes-gen" + gen + ".js?v=1";   // raise when the maps change
+    s.onload = show; s.onerror = fail; document.head.appendChild(s);
+  }
+  window.Walkthrough = { hasRoute: hasRoute, openRoute: openRoute, has: function (g) { return !!HAS[g]; }, load: load, build: build };
 })();

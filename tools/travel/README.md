@@ -10,3 +10,8 @@ Measures how far every map is from each Fly landing spot, with all field moves. 
 Output goes to `TRAVEL_OUT` (default: current folder); don't commit it. Boulders that must fill a hole and maps on rails (Castelia, the bridges) aren't crossed.
 
 `run(..., goals={(map, x, y): name})` in both files measures the way to a tile next to a person instead of to the first grass (used for the Money tab).
+
+## Drawn routes
+`python3 tools/travel/routes.py 3|4|5` (same environment variables) writes `routes-gen{N}.js` (maps and which map goes with which text) and `routes.js`
+(hashes of the texts that have one, so the tracker knows where to show its button). `-v` lists what each text was matched to: **check that list after editing `travel.js`**.
+A text is matched by its Fly spot and step count; `SPEC` at the top gives the goal where that isn't enough. If a text changes and this isn't run again, its button disappears.

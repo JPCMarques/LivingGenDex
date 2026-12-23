@@ -137,7 +137,8 @@
   }
   function wayLine(r) {
     var w = wayTo(r);
-    return w ? '<span class="way"><b>Get there:</b> ' + esc(w[0]) + "." + (w[1] ? ' <span class="steps">' + (w[1] < 10 ? "A few" : "About " + Math.round(w[1] / 5) * 5) + " steps.</span>" : "") + "</span>" : "";
+    return w ? '<span class="way"><b>Get there:</b> ' + esc(w[0]) + "." + (w[1] ? ' <span class="steps">' + (w[1] < 10 ? "A few" : "About " + Math.round(w[1] / 5) * 5) + " steps.</span>" : "")
+      + (window.Walkthrough.hasRoute(state.gen, w[0]) ? ' <button type="button" class="way-btn" data-route="' + esc(rowId(r)) + '" aria-label="Show the route to ' + esc(r[1]) + ' on a map">Show route</button>' : "") + "</span>" : "";
   }
   function encCell(id, toks) {
     var lines = ENC[id];
@@ -519,6 +520,11 @@
     $("ptext").textContent = n + " / " + d.rows.length + " slots (" + pct + "%)" + (timeLeft == null ? "" : " · " + (timeLeft <= 0.04 ? "all done" : fmtH(timeLeft) + " left"));
     $("bcount").textContent = n + " / " + d.rows.length + " collected";
   }
+  $("rows").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-route]"); if (!b) return;
+    var r = DEX[state.gen].rows.filter(function (x) { return rowId(x) === b.dataset.route; })[0], w = r && wayTo(r);
+    if (w) window.Walkthrough.openRoute(state.gen, "Route to " + r[1], w[0], w[1] >= 10 ? "About " + Math.round(w[1] / 5) * 5 + " steps." : "");
+  });
   $("rows").addEventListener("change", function (e) {
     var cb = e.target; if (!cb.dataset.id) return;
     setDone(cb.dataset.id, cb.checked);
