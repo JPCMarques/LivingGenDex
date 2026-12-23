@@ -38,12 +38,16 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - `tms.js`: **generated** `window.TMS[gen] = [{n: game, use, rows: [TM, move, type, P/S/T, power, place, how]}]`, sorted by type, then power. Places and prices live in
   `tools/tms/places.txt`; `tools/tms/make.py` adds type and power as they were in that game (PokeAPI CSVs). Icons: money = can be bought, gold 1 = only one in the game, blue arrow = can be had again.
   Gens 3–5 places were checked against the decompilations (Diamond, Pearl, Black and White lists come from Pokémon Database), Gens 6–9 come from the sources on the page.
+- `routes-tm.js`, `routes-tm-gen{3,4,5}.js`: **generated** by `tools/tms/routes.py` (see `tools/tms/ROUTES.md`): drawn routes from the closest Fly spot to every TM (shops too) and every EV spot.
+  `routes-tm.js` is the small index (`TM_ROUTE_IDS`) that decides where a "Show route" button appears (`Walkthrough.spotBtn()`), the big files load on the first click. Keys: `<list index>_<TM>_<0|1>` and `<game index>_ev:<place>[#<level>]`.
+  Run it again after editing `places.txt`, the order of the TM lists or `progress.txt`. Diamond/Pearl use Platinum's maps and Black/White Black 2's, with a note; Gens 6–9 have none.
 - `tms.js` also holds HMs and move tutor lists (`use: "tutor"`, named "Game: tutors"). `Moves.jump()` handles `#gen3/moves/<list>_<moveslug>`, `/reminder`, `/egg`, `/tms`, `/catcher`.
 - `builder.js`: the Builder tab (every gen): four moves for one Pokémon, or a team from the ticked slots. `best()` scores sets with the damage formula against
   likely opponents (`targets()`), `late()`/`LATE` lists places that open after the League, `src()` the move-source switches, `opt.sure` prefers moves that can't miss. Raise `VER` when the data format changes.
 - `builder-gen{3..9}.js`: **generated** by `tools/builder/make.py` (format in its README), loaded only when the tab opens. Move values live in `tools/builder/rules.py`;
   what opens with N badges in `tools/builder/progress.txt` (places, field moves, evolution items), used by the badge filter (`cap()`, `within()`, `minLevel()` in builder.js) and for EV spots (`G.ev`).
   EV items are hand-written in `ITEMS` in builder.js.
+- Builder blacklist: the red "no" button on a team card adds the Pokémon's slug to `opt.ban[gen]`; `lineOf()` also blocks what it evolves from and into, not its sister evolutions. Only the suggested teams use it.
 - Sprites load from PokeAPI at runtime (nothing stored in the repo).
 
 ## Saved state (browser only)

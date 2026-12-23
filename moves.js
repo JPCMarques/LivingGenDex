@@ -179,14 +179,19 @@
     return [m[1] === "LP" ? "again" : "buy", '<span class="tm-cur" title="' + CUR[m[1]][1] + '">' + CUR[m[1]][0] + "</span>", n + (m[1] === "C" ? ' <span class="tm-yen">(' + MONEY + " " + (m[2] * 20).toLocaleString("en-US") + ")</span>" : "")];   // 50 Coins cost 1,000 at every Game Corner
   }
   function slug(n) { return n.toLowerCase().replace(/[^a-z0-9]/g, ""); }
-  function tmTable(L, type, show) {
+  // Drawn routes to a TM: the first place in its text, then the one after "also".
+  function ways(g, li, L, r) {
+    if (L.use === "tutor") return "";
+    return r[5].split("; also ").slice(0, 2).map(function (p, k) { return window.Walkthrough.spotBtn(g, li + "_" + r[0] + "_" + k, r[0] + " " + r[1], p.charAt(0).toUpperCase() + p.slice(1), k ? "Route to the other one" : ""); }).join("");
+  }
+  function tmTable(L, type, show, g, li) {
     var out = "", last = "", n = 0;
     L.rows.forEach(function (r) {
       var h = how(r[6]);
       if (type && r[2] !== type || show && h[0] !== show) return;
       n++;
       if (r[2] !== last) { out += '<tr class="tm-t"><th colspan="4" scope="colgroup"><i class="ty ty-' + r[2].toLowerCase() + '">' + r[2] + "</i></th></tr>"; last = r[2]; }
-      out += '<tr data-mv="' + slug(r[1]) + '"><td><strong>' + r[1] + '</strong> <span class="tm-n">' + r[0] + '</span></td><td class="tm-p">' + (r[4] > 0 ? "<b>" + r[4] + "</b> " : r[4] < 0 ? "<b>Varies</b> " : "") + "<span>" + { P: "Physical", S: "Special", T: "Status" }[r[3]] + '</span></td><td class="tm-h">' + h[1] + (h[2] ? " <span>" + h[2] + "</span>" : "") + "</td><td>" + r[5] + "</td></tr>";
+      out += '<tr data-mv="' + slug(r[1]) + '"><td><strong>' + r[1] + '</strong> <span class="tm-n">' + r[0] + '</span></td><td class="tm-p">' + (r[4] > 0 ? "<b>" + r[4] + "</b> " : r[4] < 0 ? "<b>Varies</b> " : "") + "<span>" + { P: "Physical", S: "Special", T: "Status" }[r[3]] + '</span></td><td class="tm-h">' + h[1] + (h[2] ? " <span>" + h[2] + "</span>" : "") + "</td><td>" + r[5] + ways(g, li, L, r) + "</td></tr>";
     });
     return n ? '<div class="tablewrap"><table class="tms"><tr><th>Move</th><th>Power</th><th>How</th><th>Where</th></tr>' + out + "</table></div>" : "<p>No moves match these filters.</p>";
   }
@@ -211,7 +216,7 @@
     });
     if (has.once) key.push(ONCE + " only one in the game");
     if (L.rows.some(function (r) { return r[6][0] === "r"; })) key.push(AGAIN + " free, and you can get it again");
-    root.querySelector("[data-tms]").innerHTML = '<p class="tm-key">' + key.map(function (k) { return "<span>" + k + "</span>"; }).join("") + "</p><p>" + NOTE[L.use] + "</p>" + tmTable(L, v("type"), v("show"));
+    root.querySelector("[data-tms]").innerHTML = '<p class="tm-key">' + key.map(function (k) { return "<span>" + k + "</span>"; }).join("") + "</p><p>" + NOTE[L.use] + "</p>" + tmTable(L, v("type"), v("show"), g, +v("game") || 0);
   }
 
   function sec(title, a) { return a.length ? "<h3>" + title + "</h3><ul>" + a.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" : ""; }

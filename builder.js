@@ -13,7 +13,7 @@
 
   function load() {
     var o; try { o = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { o = {}; }
-    return Object.assign({ mode: "one", goal: "story", list: "all", src: {}, game: {}, mon: {}, level: 50, tlevel: 50, nature: "Hardy", legends: false, sure: false, badges: {}, start: {} }, o);
+    return Object.assign({ mode: "one", goal: "story", list: "all", src: {}, game: {}, mon: {}, level: 50, tlevel: 50, nature: "Hardy", legends: false, sure: false, badges: {}, start: {}, ban: {} }, o);
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(opt)); } catch (e) { /* ignore */ } }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
@@ -355,7 +355,8 @@
   function spotHtml(st) {   // best place you can reach
     var x = null;
     ((gen === "9" ? SV : G.ev)[st] || []).forEach(function (y) { if (within(y[0])) x = y; });
-    return x ? "<strong>" + esc(x[1]) + "</strong>: " + esc(x[3]) + " (" + (x[2] ? "about " + x[2] + " per battle" : "1 or 2 each") + ", from Lv. " + x[4] + ")" : "No good place " + (when() || "in this game") + ". Use vitamins or other items.";
+    var gi = D.games.indexOf(G), pl = x && x[1], W = window.Walkthrough, tt = "EV training: " + SN[st];
+    return x ? "<strong>" + esc(x[1]) + "</strong>: " + esc(x[3]) + " (" + (x[2] ? "about " + x[2] + " per battle" : "1 or 2 each") + ", from Lv. " + x[4] + ")" + (W.spotBtn(gen, gi + "_ev:" + pl + "#" + x[4], tt, pl) || W.spotBtn(gen, gi + "_ev:" + pl, tt, pl)) : "No good place " + (when() || "in this game") + ". Use vitamins or other items.";
   }
   function evHtml(r) {
     if (G.vg === 24) return "";
@@ -472,13 +473,22 @@
     })(i, []);
     return out;
   }
+  // Pokémon the player doesn't want suggested: opt.ban[gen] = [slug]. A ban covers the rest of its line, but not sister evolutions.
+  function lineOf(a, b) { while (b >= 0) { if (b === a) return true; b = D.mon[b][7]; } return false; }
+  function bans() { var L = opt.ban[gen] || []; return D.mon.map(function (m, i) { return L.indexOf(m[11]) >= 0 ? i : -1; }).filter(function (i) { return i >= 0; }); }
+  function banHtml() {
+    var L = bans(); if (!L.length) return "";
+    return '<div class="bd-bans" role="group" aria-label="Pokémon you don\'t want suggested"><span>Not suggested:</span>' + L.map(function (i) { return '<button type="button" data-unban="' + D.mon[i][11] + '" aria-label="Suggest ' + esc(D.mon[i][2]) + ' again" title="Suggest again">' + esc(D.mon[i][2]) + " ✕</button>"; }).join("") +
+      (L.length > 1 ? '<button type="button" data-unban="">Allow all</button>' : "") + "</div>";
+  }
+  var NO = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="#e3202b" stroke-width="3"><circle cx="12" cy="12" r="9.5"/><path d="M5.3 5.3l13.4 13.4"/></g></svg>';
   function family(i) { while (D.mon[i][7] >= 0) i = D.mon[i][7]; return D.mon[i][1]; }
   function build() {
     var out = $(".bd-out"), lv = level($("#bd-tlevel").value), my = ++run, box = ticked();
     if (!box.length) { out.innerHTML = '<p>Nothing is ticked in this generation yet. Mark Pokémon as collected in the <a href="#gen' + gen + '/tracker">Tracker</a>, then come back.</p>'; return; }
-    var cand = [], dup = {}, left = 0;
-    box.forEach(function (b) { if (!G.learn[b] || minLevel(b) > lv) { left++; return; } finals(b, lv).forEach(function (f) { var m = D.mon[f[0]]; if (dup[f[0]] || !opt.legends && m[9] & 3) return; dup[f[0]] = 1; cand.push({ b: b, i: f[0], steps: f[1] }); }); });
-    if (!cand.length) { out.innerHTML = "<p>None of your ticked Pokémon can be used in " + G.n.replace(", ", " or ") + " at Lv. " + lv + (when() ? " " + when() : "") + (opt.legends ? "" : " without legendaries") + ". Try another game" + (opt.legends ? "" : ", or allow legendaries") + ".</p>"; return; }
+    var cand = [], dup = {}, left = 0, no = bans();
+    box.forEach(function (b) { if (!G.learn[b] || minLevel(b) > lv) { left++; return; } finals(b, lv).forEach(function (f) { var m = D.mon[f[0]]; if (dup[f[0]] || !opt.legends && m[9] & 3 || no.some(function (x) { return lineOf(x, f[0]) || lineOf(f[0], x); })) return; dup[f[0]] = 1; cand.push({ b: b, i: f[0], steps: f[1] }); }); });
+    if (!cand.length) { out.innerHTML = banHtml() + "<p>None of your ticked Pokémon can be used in " + G.n.replace(", ", " or ") + " at Lv. " + lv + (when() ? " " + when() : "") + (opt.legends ? "" : " without legendaries") + ". Try another game" + (opt.legends ? "" : ", or allow legendaries") + ".</p>"; return; }
     var k = 0, T = targets(G, lv), n = T.length;
     out.innerHTML = '<p class="muted" role="status">Comparing ' + cand.length + " Pokémon…</p>";
     (function step() {
@@ -528,10 +538,10 @@
       });
       var hit = {}; team.forEach(function (c) { c.r.dmg.forEach(function (d) { strong(d.t).forEach(function (b) { hit[b] = 1; }); }); });
       var miss = D.types.filter(function (t, b) { return !hit[b] && (b < 17 || +gen > 5); });
-      out.innerHTML = "<p>From " + box.length + " collected Pokémon, for " + (opt.goal === "comp" ? "competitive battles" : "the story and the Elite Four") + " at Lv. " + lv + (when() ? ", " + when() : "") + ". " + (left ? "Left out: " + left + " you can't have at that level" + (when() ? " or that early" : "") + " in this game. " : "") + (miss.length ? "No strong attack against " + miss.join(", ") + "." : "Together they have a strong attack against every type.") + (shared ? " Each one-of-a-kind TM or tutor is used only once." : "") + "</p>" +
+      out.innerHTML = banHtml() + "<p>From " + box.length + " collected Pokémon, for " + (opt.goal === "comp" ? "competitive battles" : "the story and the Elite Four") + " at Lv. " + lv + (when() ? ", " + when() : "") + ". " + (left ? "Left out: " + left + " you can't have at that level" + (when() ? " or that early" : "") + " in this game. " : "") + (miss.length ? "No strong attack against " + miss.join(", ") + "." : "Together they have a strong attack against every type.") + (shared ? " Each one-of-a-kind TM or tutor is used only once." : "") + "</p>" +
         '<div class="bd-team">' + team.map(function (c) {
           var m = D.mon[c.i], b = D.mon[c.b];
-          return '<section class="bd-card"><div class="bd-head"><img src="' + SPR + m[0] + '.png" width="96" height="96" alt=""><div><h3>' + esc(m[2]) + "</h3><p>" + types(m[3]) + "</p>" + (c.steps.length ? '<p class="small">In your box: <strong>' + esc(b[2]) + "</strong>. To evolve it: " + c.steps.map(function (s) { return esc(D.mon[s][8] || "see Bulbapedia"); }).join(", then ") + ".</p>" : "") +
+          return '<section class="bd-card"><button type="button" class="bd-no" data-ban="' + m[11] + '" aria-label="Don\'t suggest ' + esc(m[2]) + '" title="Don\'t suggest ' + esc(m[2]) + '">' + NO + '</button><div class="bd-head"><img src="' + SPR + m[0] + '.png" width="96" height="96" alt=""><div><h3>' + esc(m[2]) + "</h3><p>" + types(m[3]) + "</p>" + (c.steps.length ? '<p class="small">In your box: <strong>' + esc(b[2]) + "</strong>. To evolve it: " + c.steps.map(function (s) { return esc(D.mon[s][8] || "see Bulbapedia"); }).join(", then ") + ".</p>" : "") +
             '<p class="small">Nature: ' + natures(c.r).join(" or ") + (c.ab && m[5].length > 1 ? " · Ability: " + esc(D.abil[c.ab]) : "") + "</p>" + (G.vg === 24 ? "" : '<p class="small">EVs: ' + spreadText(c.r) + "</p>") + "</div></div>" +
             '<ol class="bd-moves">' + c.r.moves.map(function (x) { return moveHtml(G, c.r, x); }).join("") + '</ol><p><button type="button" class="bd-open" data-i="' + c.i + '">Open in the builder</button></p></section>';
         }).join("") + "</div>" + (team.length < 6 ? "<p>That's everyone you can use so far. Tick more Pokémon for a full team, or change your level and progress.</p>" : "") + evGuide();
@@ -584,6 +594,9 @@
       if (g) { q = '[data-badge="' + g.dataset.badge + '"]'; opt.badges[key()] = g.dataset.badge; }
       if (st) { q = '[data-start="' + st.dataset.start + '"][data-k="' + st.dataset.k + '"]'; (opt.start[key()] = opt.start[key()] || [])[+st.dataset.k] = st.dataset.start; }
       if (q) { save(); page(); $(q).focus({ preventScroll: true }); }
+      var no = e.target.closest("[data-ban]"), yes = e.target.closest("[data-unban]"), L = opt.ban[gen] = opt.ban[gen] || [];
+      if (no) { if (L.indexOf(no.dataset.ban) < 0) L.push(no.dataset.ban); save(); build(); }
+      if (yes) { opt.ban[gen] = yes.dataset.unban ? L.filter(function (x) { return x !== yes.dataset.unban; }) : []; save(); build(); }
       if (h) choose(+h.dataset.i);
       if (o) { opt.mode = "one"; opt.level = opt.tlevel; opt.mon[gen] = +o.dataset.i; save(); page(); root.scrollIntoView(); window.scrollBy(0, -140); }
     });

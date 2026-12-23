@@ -311,7 +311,17 @@
   function hid(t) { var h = 5381; for (var i = 0; i < t.length; i++) h = (Math.imul(h, 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); }
   function hasRoute(gen, text) { var s = (window.ROUTE_IDS || {})[gen]; return !!s && (" " + s + " ").indexOf(" " + hid(text) + " ") >= 0; }
   var rdlg = null;
-  function openRoute(gen, title, text, foot) {
+  // Routes to TMs and EV training places (routes-tm.js, routes-tm-gen{N}.js; made by tools/tms/routes.py). key: list_TM_place or game_ev:place.
+  function hasSpot(gen, key) { return ("|" + ((window.TM_ROUTE_IDS || {})[gen] || "") + "|").indexOf("|" + key + "|") >= 0; }
+  function spotBtn(gen, key, title, place, label) {
+    var q = function (s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); };
+    return hasSpot(gen, key) ? '<button type="button" class="way-btn" data-spot="' + q(key) + '" data-title="' + q(title) + '" data-place="' + q(place) + '" aria-label="' + q("Show the route: " + title + ", " + place) + '">' + (label || "Show route") + "</button>" : "";
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-spot]"); if (!b) return;
+    var g = /gen(\d)/.exec(location.hash); if (g) openRoute(g[1], b.dataset.title, b.dataset.place, "", b.dataset.spot);
+  });
+  function openRoute(gen, title, text, foot, spot) {
     if (!rdlg) {
       rdlg = el("dialog", "wm-dlg rt-dlg");
       var bar = el("div", "wm-bar"), x = el("button", "iconbtn", "✕");
@@ -320,7 +330,7 @@
       rdlg.addEventListener("click", function (e) { if (e.target === rdlg) rdlg.close(); });
       document.body.appendChild(rdlg);
     }
-    var body = rdlg.querySelector(".rt-body"), key = hid(text);
+    var body = rdlg.querySelector(".rt-body"), key = spot || hid(text), STORE = spot ? "TMROUTES" : "ROUTES";
     rdlg.querySelector(".wm-dt").textContent = title; rdlg.setAttribute("aria-label", title);
     body.innerHTML = ""; body.appendChild(el("p", "rt-text", text + "." + (foot ? " " + foot : "")));
     var wait = el("p", "small", "Loading the map…"); body.appendChild(wait);
@@ -328,7 +338,10 @@
     function fail() { wait.textContent = "The map didn't load. Check your connection and try again."; }
     function show() {
       if (rdlg._key !== key) return;
-      var R = window.ROUTES[gen], ids = R.way[key], maps;
+      var R = window[STORE][gen], ids = R.way[key], maps;
+      if (spot) {   // [Fly spot, steps, maps, note]
+        body.firstChild.textContent = "Fly to " + ids[0] + ". Goal: " + text + "." + (ids[1] >= 10 ? " About " + Math.round(ids[1] / 5) * 5 + " steps." : "") + (ids[3] ? " " + ids[3] : ""); ids = ids[2];
+      }
       function put() {
         if (rdlg._key !== key) return;
         wait.remove();
@@ -347,13 +360,16 @@
           if (!m.r.length && m.p.length > 2) f.appendChild(el("p", "small", "No line on this one: find the place by its number."));
           body.appendChild(f);
         });
+        var kinds = {}; maps.forEach(function (m) { m.m.forEach(function (k) { kinds[k[0]] = 1; }); });
+        var key = [["c", "small tree (Cut)"], ["r", "rock (Rock Smash)"], ["o", "boulder (Strength)"]].filter(function (k) { return kinds[k[0]]; });
+        if (key.length) { var kp = el("p", "rt-key"); key.forEach(function (k) { var s = el("span"); s.appendChild(el("i", "wm-dot k-" + k[0])); s.appendChild(document.createTextNode(k[1])); kp.appendChild(s); }); body.insertBefore(kp, body.children[1]); }
         setMode(rdlg);
       }
       if (ids.some(function (i) { return typeof i === "string"; })) load(gen, function (w) { if (!w) return fail(); dex = w.mon || []; put(); }); else put();
     }
-    if (window.ROUTES && window.ROUTES[gen]) return show();
-    var s = document.createElement("script"); s.src = "routes-gen" + gen + ".js?v=1";   // raise when the maps change
+    if (window[STORE] && window[STORE][gen]) return show();
+    var s = document.createElement("script"); s.src = (spot ? "routes-tm-gen" : "routes-gen") + gen + ".js?v=1";   // raise when the maps change
     s.onload = show; s.onerror = fail; document.head.appendChild(s);
   }
-  window.Walkthrough = { special: special, hasRoute: hasRoute, openRoute: openRoute, has: function (g) { return !!HAS[g]; }, load: load, build: build };
+  window.Walkthrough = { spotBtn: spotBtn, special: special, hasRoute: hasRoute, openRoute: openRoute, has: function (g) { return !!HAS[g]; }, load: load, build: build };
 })();
