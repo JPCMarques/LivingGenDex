@@ -31,6 +31,7 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
   `tools/walkthrough/text-gen{N}.md`, map panels in `maps_gen{N}.py` (routes in both games follow floor heights and solve Strength boulders), catch lists and boss tables in `make.py`; see the README there. The last section, "Optional areas" (map ids start with `o`), covers side caves, towers and ruins.
 - `places.js`: the Places tab (every gen): pick a place, see its map (Gens 3–5) and wild Pokémon with rate, levels, EVs and gender; clicking one opens the catch calculator (`chance()`, `balls()`: one formula per generation).
   Data: `places-gen{N}.js` and `places-maps-gen{N}.js`, **generated** by `tools/places` (see its README), loaded on the first visit. Settings in `localStorage["livingdex:places"]`. Serebii links show only for pages the tracker already links to.
+- `balls.js`: hand-written `BALLSHOPS[game]`: where each Ball is sold, shown in the catch calculator. Gens 3–5 places get a drawn route (`<game index>_ball:<place>` in `routes-tm`; zones in `BALL` in `tools/tms/fix.py`, so add new places there and rebuild); Gens 6–9 link to Serebii or Bulbapedia.
 - `money.js`: the Money tab (every gen): hand-written methods, renders through `Money.html(gen)`. Prize amounts for Gens 3–5 were computed from the
   decompilations (last Pokémon's level × 4 × class value, ×2 for doubles, ×2 with the Amulet Coin); Gens 6–9 come from the sources listed in each entry. No glitches.
   Trainer rows have a "Get there" line (5th value); Gens 3–5 step counts come from `tools/travel` with `goals` (see its README).

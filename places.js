@@ -63,6 +63,18 @@
       (safari ? "" : '<p class="pl-ch">' + (+gen > 3 ? '<label class="bd-check"><input type="checkbox" data-c="dark"' + (opt.dark ? " checked" : "") + "> Night, or in a cave</label>" : "") + '<label class="bd-check"><input type="checkbox" data-c="caught"' + (caught ? " checked" : "") + "> Caught this species before</label></p>") +
       '<div class="pl-balls"></div></div>';
   }
+  // Where this game sells a Ball. Each place opens its drawn route (Gens 3 to 5) or a page with its map.
+  var LIST = { "Emerald": 0, "Ruby": 1, "Sapphire": 1, "FireRed": 2, "Platinum": 0, "Diamond": 1, "Pearl": 1, "Black 2": 0, "White 2": 0, "Black": 1, "White": 1 }, REGION = { 6: "Kalos", 7: "Alola", 8: "Galar", 9: "Paldea" };
+  function shops(b) { return ((window.BALLSHOPS || {})[G[0]] || {})[b]; }
+  function sold(b) {
+    var s = shops(b); if (!s) return '<div class="pl-buy">Not sold in this game</div>';
+    var L = s.at.map(function (p) {
+      if (G[0] in LIST) return window.Walkthrough.spotBtn(gen, LIST[G[0]] + "_ball:" + p, "Where to buy a " + b, (/Store|Mall|League/.test(p) ? "the shop at " + (/Mall/.test(p) ? "" : "the ") : "the shop in ") + p, p) || '<span class="pl-nomap">' + esc(p) + "</span>";
+      var t = p.split(", ")[0], u = link(t, "") || "https://bulbapedia.bulbagarden.net/wiki/" + encodeURIComponent((/^Route \d/.test(t) ? REGION[gen] + " " : "") + (/Boutique/.test(p) ? "Poké Ball Boutique" : t)).replace(/%20/g, "_").replace(/%2C/g, ",");
+      return '<a class="spot" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(p) + " ↗</a>";
+    });
+    return '<div class="pl-buy">' + (s.note ? "<span>Buy at " + esc(s.note) + ":</span> " : "<span>Buy in</span> ") + L.slice(0, 3).join(" ") + (L.length > 3 ? '<button type="button" class="pl-more" data-more>+' + (L.length - 3) + " more</button><span hidden>" + L.slice(3).join(" ") + "</span>" : "") + "</div>";
+  }
   function calc() {
     var box = $(".pl-balls"); if (!box || !open) return;
     var o = open, m = D.mon[o.r[0]], meth = D.meth[o.meth], safari = +gen < 5 && /Safari|Great Marsh/.test(o.place), lv = Math.max(1, Math.min(100, Math.round(+$('[data-c="lv"]').value) || o.lv));
@@ -70,10 +82,10 @@
     var n = +opt.n || 0, cb = $('[data-c="caught"]'), c = { lv: lv, t: m[3], turn: Math.max(1, Math.round(+opt.turn) || 1), dark: opt.dark, water: /Surf|Rod|water/i.test(meth), under: /Underwater|Seaweed/i.test(o.area + meth), caught: cb && cb.checked, crit: critOf(n ? n + 1 : 0), grass: gen === "5" && meth === "Dark grass" ? grassOf(n ? n + 1 : 0) : 1 };
     var L = (safari ? [["Safari Ball", 0, 1.5]] : balls(c)).map(function (b) { var p = chance(m[5], b[2], max, hp, !safari && opt.st === "sleep", !safari && opt.st === "para", c); return [b[0], b[1], p, b[2] > 1 && b[3] ? b[3] : ""]; });
     L.sort(function (a, b) { return b[2] - a[2] || a[1] - b[1]; });
-    var top = L[0], cheap = L.filter(function (b) { return b[1]; }).sort(function (a, b) { return a[1] / a[2] - b[1] / b[2]; })[0];
-    box.innerHTML = '<p class="pl-best"><strong>' + top[0] + ": " + pctText(top[2]) + "</strong> a throw" + (top[2] < 0.9995 ? ", so about " + (1 / top[2]).toFixed(top[2] > 0.1 ? 1 : 0) + " throws" : "") + "." + (cheap && cheap !== top && cheap[1] / cheap[2] < top[1] / top[2] * 0.9 ? " Cheapest: " + cheap[0] + ", about ₽" + Math.round(cheap[1] / cheap[2]).toLocaleString("en-US") + "." : "") + "</p>" +
+    var top = L[0], cheap = L.filter(function (b) { return b[1] && shops(b[0]); }).sort(function (a, b) { return a[1] / a[2] - b[1] / b[2]; })[0];
+    box.innerHTML = '<p class="pl-best"><strong>' + top[0] + ": " + pctText(top[2]) + "</strong> a throw" + (top[2] < 0.9995 ? ", so about " + (1 / top[2]).toFixed(top[2] > 0.1 ? 1 : 0) + " throws" : "") + "." + (cheap && cheap !== top && (!shops(top[0]) || cheap[1] / cheap[2] < top[1] / top[2] * 0.9) ? " Cheapest: " + cheap[0] + ", about ₽" + Math.round(cheap[1] / cheap[2]).toLocaleString("en-US") + "." : "") + "</p>" +
       (safari ? '<p class="small muted">In the ' + (/Marsh/.test(o.place) ? "Great Marsh" : "Safari Zone") + " you can't weaken it. This is without bait, Pokéblocks or mud.</p>" :
-        '<table class="pl-bt"><tr><th>Ball</th><th>Chance</th><th>Throws</th><th>Cost</th></tr>' + L.map(function (b) { return "<tr><td>" + b[0] + (b[3] ? ' <span class="muted small">' + b[3] + "</span>" : "") + '</td><td><span class="pl-bar"><i style="width:' + Math.max(2, b[2] * 100).toFixed(0) + '%"></i></span>' + pctText(b[2]) + "</td><td>" + (1 / b[2]).toFixed(1) + "</td><td>₽" + Math.round(b[1] / b[2]).toLocaleString("en-US") + "</td></tr>"; }).join("") + "</table>") +
+        '<table class="pl-bt"><tr><th>Ball</th><th>Chance</th><th>Throws</th><th>Cost</th></tr>' + L.map(function (b) { return "<tr><td><div>" + b[0] + (b[3] ? ' <span class="muted small">' + b[3] + "</span>" : "") + "</div>" + sold(b[0]) + '</td><td><span class="pl-bar"><i style="width:' + Math.max(2, b[2] * 100).toFixed(0) + '%"></i></span>' + pctText(b[2]) + "</td><td>" + (1 / b[2]).toFixed(1) + "</td><td>" + (shops(b[0]) ? "₽" + Math.round(b[1] / b[2]).toLocaleString("en-US") : "–") + "</td></tr>"; }).join("") + "</table>") +
       '<p class="small muted">Throws and cost are averages. HP is worked out for average IVs.' + (safari ? "" : " A Master Ball never fails.") + (gen === "8" || gen === "9" ? " This assumes you have the badges to catch at this level." : "") + "</p>";
   }
 
@@ -163,7 +175,8 @@
   }
   function wire() {
     root.addEventListener("click", function (e) {
-      var h = e.target.closest("#pl-hits [data-n]"), a = e.target.closest("[data-area]"), r = e.target.closest(".pl-r");
+      var h = e.target.closest("#pl-hits [data-n]"), a = e.target.closest("[data-area]"), r = e.target.closest(".pl-r"), more = e.target.closest("[data-more]");
+      if (more) { more.nextElementSibling.hidden = false; more.remove(); }
       if (h) { e.preventDefault(); choose(h.dataset.n); }
       if (a) { opt.area[key()] = +a.dataset.area; save(); render(); var again = $('[data-area="' + a.dataset.area + '"]'); if (again) again.focus({ preventScroll: true }); }
       if (r) toggle(r);

@@ -380,7 +380,7 @@
       if (ids.some(function (i) { return typeof i === "string"; })) load(gen, function (w) { if (!w) return fail(); dex = w.mon || []; put(); }); else put();
     }
     if (window[STORE] && window[STORE][gen]) return show();
-    var s = document.createElement("script"); s.src = (spot ? "routes-tm-gen" : "routes-gen") + gen + ".js?v=2";   // raise when the maps change
+    var s = document.createElement("script"); s.src = (spot ? "routes-tm-gen" : "routes-gen") + gen + ".js?v=3";   // raise when the maps change
     s.onload = show; s.onerror = fail; document.head.appendChild(s);
   }
   window.Walkthrough = { figure: figure, switches: function (r, s) { setMode(r); return switches(r, s); }, spotBtn: spotBtn, special: special, hasRoute: hasRoute, openRoute: openRoute, has: function (g) { return !!HAS[g]; }, load: load, build: build };

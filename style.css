@@ -454,3 +454,12 @@ tr.is-done td.tleft span{color:var(--done-ink);font-weight:600}
 .hm-alt div{display:flex;flex-wrap:wrap;gap:6px;max-height:17rem;overflow:auto}
 .hm-alt button{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:.9rem;padding:3px 10px 3px 4px;min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
 .hm-alt img{image-rendering:pixelated}
+.pl-buy{margin-top:3px;font-size:.85rem;color:var(--muted);line-height:1.9}
+.pl-buy button,.pl-buy a.spot,.pl-nomap{display:inline-block;margin:0 2px;padding:2px 9px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font:inherit;font-weight:600;line-height:1.5;text-decoration:none}
+.pl-buy button,.pl-buy a.spot{color:var(--accent);cursor:pointer}
+.pl-nomap{color:var(--ink)}
+.pl-buy .pl-more{color:var(--muted)}
+.pl-bt{max-width:60rem}
+.pl-bt td{vertical-align:top}
+@media (max-width:700px){ .pl-bt,.pl-bt tbody{display:block} .pl-bt tr{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;border-bottom:1px solid var(--line);padding:4px 0} .pl-bt th,.pl-bt td{border:0} .pl-bt td:first-child{display:contents} .pl-bt td:first-child .pl-buy{grid-column:1/-1;grid-row:2;padding:0 4px} }
+.pl-bt td:nth-child(2){white-space:nowrap}
