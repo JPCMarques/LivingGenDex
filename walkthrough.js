@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   window.WALK = window.WALK || {};
-  var HAS = { 3: 1, 4: 1, 5: 1 };   // Gen 3 has only the "Special Pokémon" section (special.js)
+  var HAS = { 3: 1, 4: 1, 5: 1, 6: 1 };   // Gen 3 has only the "Special Pokémon" section (special.js)
   var NS = "http://www.w3.org/2000/svg";
   var KINDS = { i: "Item", h: "Hidden item", t: "Trainer", r: "Rock Smash rock", c: "Cut tree", o: "Strength boulder", P: "Pokémon Center", M: "Poké Mart", G: "Gym" };
   var CLASS = { "#": "x", B: "b", g: "g", d: "d", w: "w", s: "s", n: "n", m: "m", i: "i", b: "br", D: "dr", F: "wf", C: "rc", S: "sl", O: "ho", v: "lg", "^": "lg", "<": "lg", ">": "lg" };
@@ -14,7 +14,7 @@
     if (+gen === 3) window.WALK[3] = window.WALK[3] || { html: '<h2>Special Pokémon of Hoenn</h2><p>Gen 3 has no full walkthrough here. These are the Pokémon that take more than a walk through the grass, step by step.</p><h3>Contents</h3><ol class="toc"></ol>', maps: {} };
     if (window.WALK[gen]) return cb(window.WALK[gen]);
     var s = document.createElement("script");
-    s.src = "walkthrough-gen" + gen + ".js?v=5";   // raise when the data format changes, so a cached old file isn't used
+    s.src = "walkthrough-gen" + gen + ".js?v=6";   // raise when the data format changes, so a cached old file isn't used
     s.onload = function () { cb(window.WALK[gen]); };
     s.onerror = function () { cb(null); };
     document.head.appendChild(s);
@@ -323,6 +323,10 @@
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-spot]"); if (!b) return;
     var g = /gen(\d)/.exec(location.hash); if (g) openRoute(g[1], b.dataset.title, b.dataset.place, "", b.dataset.spot);
+  });
+  // Trainer buttons of the walkthroughs without maps (Gen 6): the team opens in the same pop-up
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-team]"); if (b && window.Battle) window.Battle.open(b.dataset.team);
   });
   // One map with its Enlarge button and numbered pins, for the Places tab.
   function figure(m) {

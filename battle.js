@@ -905,5 +905,10 @@ var late = t === 14 ? 9 : t === 7 ? 7 : -1;   // listed last for Ice and Ghost a
   window.addEventListener("hashchange", function () { setTimeout(function () { if (now() !== gen) draw(); tables(); }, 0); });
   document.addEventListener("DOMContentLoaded", function () { draw(); tables(); });
   window.addEventListener("storage", function (e) { if (e.key === KEY) { all = load(); draw(); tables(); } });
-  window.Battle = { popup: popup, tables: tables, _: { damage: damage, plan: plan, mine: mine, party: party, battle: battle, fight: fight, journey: journey, group: group, league: league, retry: retry, mode: mode, starts: starts, sendOut: sendOut, switches: switches, raw: raw, fighter: fighter, expAt: expAt } };
+  // Opens a trainer's team by the text that names it
+  function openText(text) {
+    var g = now();
+    data(g, function (d) { if (d) trainers(g, function (X) { if (!X || now() !== g) return; set(g, d); var P = party(text, X); if (P) show(text, P); }); });
+  }
+  window.Battle = { open: openText, popup: popup, tables: tables, _: { damage: damage, plan: plan, mine: mine, party: party, battle: battle, fight: fight, journey: journey, group: group, league: league, retry: retry, mode: mode, starts: starts, sendOut: sendOut, switches: switches, raw: raw, fighter: fighter, expAt: expAt } };
 })();

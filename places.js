@@ -126,7 +126,7 @@
   }
   function drawMaps(show) {
     var box = $(".pl-maps"), ids = []; show.forEach(function (a) { a[1].forEach(function (i) { if (ids.indexOf(i) < 0) ids.push(i); }); });
-    if (!ids.length) { box.innerHTML = '<p class="small muted">' + (HASMAP[gen] ? "There's no drawn map for this part." : "There are no drawn maps for Gens 6 to 9: nobody has taken their 3D maps apart into tiles yet.") + "</p>"; return; }
+    if (!ids.length) { box.innerHTML = '<p class="small muted">' + (HASMAP[gen] ? "There's no drawn map for this part." : "There are no drawn maps for Gens 6 to 9: nobody has taken their 3D maps apart into tiles yet." + (+gen === 6 ? ' For exact spots, open <a href="https://www.dittobase.com/x-y/map" target="_blank" rel="noopener">Dittobase\u2019s map of Kalos ↗</a>.' : "")) + "</p>"; return; }
     script("places-maps-gen" + gen, function () { return (window.PLACEMAPS || {})[gen]; }, function (P) {
       if (!P) { box.textContent = "The map didn't load. Check your connection and try again."; return; }
       if (!box.isConnected) return;

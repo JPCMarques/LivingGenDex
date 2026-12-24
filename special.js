@@ -1,6 +1,6 @@
 /* "Special Pokémon": the last section of the Walkthrough tab (Gen 3 has only this one). Hand-written.
    window.SPECIAL[gen] = [{id, t: title, mon: [tracker species], form: only rows whose form contains this, need, steps, tips, see: [[anchor or hash, label]]}].
-   Text allows **bold**. The tracker links rows to their entry (special() in walkthrough.js). Gens 3–5 conditions were read from the decompiled games;
+   Text allows **bold**. The tracker links rows to their entry (special() in walkthrough.js). Gens 3–5 conditions were read from the decompiled games, Gen 6 from Bulbapedia and Serebii;
    Black and White (no decompilation used) and the Mystery Gift steps come from the guide. */
 window.SPECIAL = {
   3: [
@@ -157,5 +157,30 @@ window.SPECIAL = {
     { id: "meloetta", t: "Meloetta and Genesect", mon: ["Meloetta", "Genesect"], need: "DNS Mystery Gift on Black 2",
       steps: ["Receive each one with Mystery Gift and pick it up from the deliveryman in any Pokémon Center.", "Box Meloetta in Aria Forme. Pirouette Forme only lasts for a battle.", "Take any Drive off Genesect before you box it."],
       see: [["#gen5", "Mystery Gift setup is in Part 5 of the Guide tab"]] }
+  ],
+  6: [
+    { id: "vivillon", t: "Vivillon patterns", mon: ["Vivillon"], need: "Y as the restart cart, Pokémon Bank, a 3DS whose region you can change",
+      steps: ["A Scatterbug's pattern is fixed **when the save file is created**, from the Country and Region set on the 3DS. One save = one pattern.",
+        "Set the 3DS to the place in the row's Where cell (System Settings, Other Settings, Profile), then start a new game on Y.",
+        "Play to **Route 2** (about 10 minutes) and catch one Scatterbug there or in Santalune Forest.",
+        "Save, and deposit it in Bank together with the starter. Label it: you can't see the pattern until it's a Vivillon (Spewpa at Lv. 9, Vivillon at Lv. 12).",
+        "Change the region and start again. Put your real region back at the end."],
+      tips: "A 3DS only offers the countries of its own hardware region. The starters you collect on the way cover all nine starter slots.", see: [["#gen6", "The full restart plan is in Part 1 of the Guide tab"]] },
+    { id: "flabebe", t: "Orange and White Flabébé", mon: ["Flabébé", "Floette", "Florges"], need: "Patience, or a Ditto",
+      steps: ["The color matches the flower bed: red and yellow on **Route 4**, yellow and blue (purple flowers) on **Route 7**.", "**Orange** (about 4%) and **White** (about 1%) can appear in any bed on both routes.",
+        "Found one of each? Breed it with a **Ditto** from Pokémon Village at the Day Care on Route 7. The baby keeps the mother's color, so one ♀ is enough for the other two."],
+      tips: "All Flabébé are ♀. Floette evolves from Lv. 19 and Florges with a Shiny Stone, but you can do both on Switch.", see: [["w6-2", "Routes 4 and 7, in Badge 2"]] },
+    { id: "fossils", t: "Tyrunt and Amaura", mon: ["Tyrunt", "Tyrantrum", "Amaura", "Aurorus"], need: "Rock Smash (TM94) for Glittering Cave",
+      steps: ["In **Glittering Cave**, beat Team Flare at the back. The scientist offers two fossils and you can only take one: **Jaw Fossil** (Tyrunt) on X, **Sail Fossil** (Amaura) on Y.", "Revive it at the Fossil Lab in Ambrette Town. It's Lv. 20.",
+        "Trade Y's Amaura to X, then breed each with a **Ditto** for the second copy. They're ♂ seven times out of eight, so Ditto is the easy way."], see: [["w6-2", "Glittering Cave, in Badge 2"]] },
+    { id: "pumpkaboo", t: "Pumpkaboo sizes", mon: ["Pumpkaboo", "Gourgeist"], need: "A Pokémon with Frisk",
+      steps: ["All four sizes live in the long grass of **Route 16**. Small and Average are common, Large is rare and Super is about 1%.", "**Super Size always holds a Miracle Seed.** Lead with a Frisk Pokémon and the game tells you the item as the battle starts.",
+        "The other three only differ in height: check the Pokédex entry or compare them side by side. Catch three or four of each that looks right.", "HOME shows the size, so sort them there."], see: [["w6-7", "Route 16, in Badge 7"]] },
+    { id: "boxlegends", t: "Xerneas and Yveltal", mon: ["Xerneas", "Yveltal"], need: "Seven badges; X for Xerneas, Y for Yveltal",
+      steps: ["After the seventh gym, follow Team Flare from Lysandre Café to **Geosenge Town** and down to the last room of their headquarters.", "**Save before you walk up to it.** It's Lv. 50.", "Its catch rate is 45, high for a legendary: weaken it and throw Ultra Balls, or Dusk Balls. Keep the Master Ball for Zygarde.", "Lysandre battles you right after, so leave some healing items."],
+      see: [["w6-8", "Team Flare's endgame"], ["#gen6/places", "Catch rate calculator"]] },
+    { id: "zygarde", t: "Zygarde", mon: ["Zygarde"], need: "Champion of X; the Master Ball",
+      steps: ["Beat the League once. The Ace Trainer who blocks the way in **Terminus Cave** then steps aside.", "Fly to Couriway Town, go west onto Route 18 and enter the cave. Bring Rock Smash.", "Zygarde (Lv. 70) waits in its chamber. **Save first**, then use the Master Ball: its catch rate is only 3."],
+      tips: "If you knock it out or run, beat the League again and it comes back.", see: [["w6-6", "How to get the Master Ball: Poké Ball Factory, in Badge 6"]] }
   ]
 };

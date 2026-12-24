@@ -46,7 +46,7 @@
 6 | Frost Cavern | | Neil, Delmon, Alonzo, Kinsey, Alain, Kenji, Gabrielle, Lorenzo, Mason, Ross, Brent, Celso, Era, Salvador, Cordelia, Eoin & Wolf, #312, #320, #317, #346
 6 | Route 17 | | Anila
 6 | Anistar City | | #335, #336, #337, #587, #588, #589
-6 | Anistar Gym | | Paschal, Arthur, Johannes, Harry, Melanie, Arachna, Archibald, Andrew, Ernest, Leader Olympia
+6 | Anistar Gym | | Paschal, Arthur, Harry, Melanie, Arachna, Leader Olympia
 7 | Lumiose City, Lysandre Café | | #326, #352
 7 | Lumiose City, Lysandre Labs | | #303, #318, #344, #309, #319, #311, #550, #551, #310, #313, #553, #347, #345, #349, #351
 7 | Geosenge Town, Team Flare Secret HQ | | #525, #526, #470, #471, #472, #473, #474, #475, #476, #477, #478, #479, #610, #611, #612, #314
@@ -66,5 +66,5 @@
 9 | Lumiose City, Restaurant Le Wow | | Christophe, Paula, Morris
 9 | Lumiose City, Sushi High Roller | | Kazu, Thalassa, Cliantha, Nerissa, Gwyneth
 9 | Lumiose City, Looker's cases | | Eris, Nix, Sedna, Callie, Natalie, Lily, Macon, Chalmers, Ernst, Justus, Sonia, Trainer Malva, Essentia, “???”
--1 | Place not confirmed | | Javier, Nysa, Ashton, Barclay, #73, Mercy, Boden, Anton
+-1 | Place not confirmed | | Javier, Nysa, Johannes, Archibald, Andrew, Ernest, Ashton, Barclay, #73, Mercy, Boden, Anton
 skip | | | #131, #132, #435, #436, #437, #575, #576, #577, #596, #597, #598, #338, #339, #340, #590, #591, #592, #604, #605, #606, #607, #608, #609

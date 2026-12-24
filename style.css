@@ -304,6 +304,7 @@ tr.is-done td.tleft span{color:var(--done-ink);font-weight:600}
 .wm-scroll .wm-map{cursor:default}
 .wm-dlg .wm-mk{width:13px;height:13px}.wm-dlg .wm-mk.k-P,.wm-dlg .wm-mk.k-M,.wm-dlg .wm-mk.k-G{width:20px;height:20px;font-size:12px}
 .wm-dlg .wm-pin{width:24px;height:24px;font-size:13px}.wm-dlg .wm-lab{font-size:14px}
+.fights{margin:12px 0}.guide .fights h4{margin:0 0 6px;font-size:.9rem;font-weight:600;color:var(--muted)}.fights>div{display:flex;flex-wrap:wrap;gap:6px}.fights button{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:500 .88rem/1.25 var(--font);padding:7px 10px;cursor:pointer;text-align:left}.fights h4 a{font-weight:400;margin-left:6px;white-space:nowrap}@media(max-width:600px){.fights button{padding:6px 8px;font-size:.84rem}.fights>div{gap:5px}}.fights button:hover{border-color:currentColor}.fights small{color:var(--muted);font-size:.8rem}
 .catch{border:1px solid var(--done-ink);border-radius:8px;background:var(--done);padding:8px 14px 10px;margin:14px 0}
 .catch h4{margin:0 0 4px;font-size:.98rem;color:var(--done-ink)}
 .catch ul{margin:0;padding-left:0;list-style:none}

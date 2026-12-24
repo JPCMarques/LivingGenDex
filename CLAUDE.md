@@ -21,14 +21,16 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - `data.js`: generated data. `window.DEX[gen] = {region, label, games, guide (HTML), rows, unob}`.
   - Row: `[num, name, form, box, where, cart, note, {f: pokeapiFormSlug|null, fem: bool}]`.
   - Row id (used for progress) = `num|name|form|box`. Don't change these casually: saved ticks depend on them.
-- `walkthrough.js`: the Walkthrough tab (Gens 4 and 5; Gen 3 has only the special Pokémon; `HAS`): loads `walkthrough-gen{N}.js` on first visit and draws its
+- `walkthrough.js`: the Walkthrough tab (Gens 4, 5 and 6; Gen 3 has only the special Pokémon; `HAS`): loads `walkthrough-gen{N}.js` on first visit and draws its
   tile maps as SVG, plus marker switches, the enlarged view and the trainer's team pop-up (`openTeam()`: splits the marker text
   "Class Name (double battle): Species Lv, ..."; sprite, types and weaknesses come from the generated `mon` list, indexed by the marker's 5th field; `mon()` in make.py uses that game's type chart and the trainer Pokémon's Ability;
   `mon` entries also hold the EVs given; the 6th field is Def, Sp. Def per Pokémon: `stats()` in make.py repeats the games' own Nature and IV sums. Boss tables use it too).
-- `special.js`: hand-written "Special Pokémon" entries (Gens 3–5): the last section of the Walkthrough tab (Gen 3's tab has nothing else). `mon` lists the tracker species that get a "How to get it" link
+- `special.js`: hand-written "Special Pokémon" entries (Gens 3–6): the last section of the Walkthrough tab (Gen 3's tab has nothing else). `mon` lists the tracker species that get a "How to get it" link
   to `#gen{N}/walkthrough/{id}` (`howLine()` in app.js, `special()` and `specialHtml()` in walkthrough.js). Conditions were read from the decompilations.
 - `walkthrough-gen4.js` (Platinum), `walkthrough-gen5.js` (Black 2, White 2 notes): **generated**, don't edit. Text lives in
   `tools/walkthrough/text-gen{N}.md`, map panels in `maps_gen{N}.py` (routes in both games follow floor heights and solve Strength boulders), catch lists and boss tables in `make.py`; see the README there. The last section, "Optional areas" (map ids start with `o`), covers side caves, towers and ruins.
+- `walkthrough-gen6.js` (X, Y notes): **generated** by `tools/walkthrough/xy.py` from `text-gen6.md` and `trainers-gen6.js`. No maps: `!fights place` lines make tappable trainer buttons (`data-team`, `Battle.open()`), `> name` boss tables, catch lists are in `CATCH`.
+  No reusable tile maps of X/Y exist: Dittobase's terms forbid copying its maps or reading them with bots (link only), Bulbapedia's and Serebii's are copyrighted, so routes link out. Real maps would need the user's own cartridge dump.
 - `places.js`: the Places tab (every gen): pick a place, see its map (Gens 3–5) and wild Pokémon with rate, levels, EVs and gender; clicking one opens the catch calculator (`chance()`, `balls()`: one formula per generation).
   Data: `places-gen{N}.js` and `places-maps-gen{N}.js`, **generated** by `tools/places` (see its README), loaded on the first visit. Settings in `localStorage["livingdex:places"]`. Serebii links show only for pages the tracker already links to.
 - `balls.js`: hand-written `BALLSHOPS[game]`: where each Ball is sold, shown in the catch calculator. Gens 3–5 places get a drawn route (`<game index>_ball:<place>` in `routes-tm`; zones in `BALL` in `tools/tms/fix.py`, so add new places there and rebuild); Gens 6–9 link to Serebii or Bulbapedia.
