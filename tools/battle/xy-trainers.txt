@@ -1,0 +1,489 @@
+# Trainers of Pokémon X and Y: number|name|Pokémon level; Ability; Nature; IV; held item; moves|...
+# Transcribed Dec 2026 from the community spreadsheet "X/Y Sheets" (docs.google.com/spreadsheets/d/1flpjsAVSKy-x4SPxu8eRNA0ssFxvW7LihTYhw2Xu76g); empty = unknown there. Diantha's and AZ's IVs worked out from the stats it lists.
+137|Pokémon Trainer Shauna|Froakie 5; Torrent; Hasty; 24; ; Pound, Growl, Bubble
+37|Youngster Austin|Zigzagoon 5; Gluttony; Quirky; 0; ; Tackle, Growl, Tail Whip
+45|Lass Anna|Pikachu 5; Static; Lonely; 0; ; Tail Whip, Thunder Shock, Growl
+166|Roller Skater Rinka|Zigzagoon 7; Gluttony; Serious; 0; ; Tackle, Growl, Tail Whip
+48|Lass Charlotte|Kakuna 7; Shed Skin; Brave; 10; ; Harden, Poison Sting|Combee 9; Honey Gather; Careful; 10; ; Gust
+6|Leader Viola|Surskit 10; Swift Swim; Naive; 22; ; Quick Attack, Bubble, Water Sport|Vivillon 12; Shield Dust; Calm; 22; ; Harden, Infestation, Tackle
+327|Pokémon Professor Sycamore|Bulbasaur 10; Overgrow; Naive; 22; ; Tackle, Growl, Leech Seed, Vine Whip|Squirtle 10; Torrent; Docile; 22; ; Tackle, Tail Whip, Water Gun, Withdraw|Charmander 10; Blaze; Modest; 22; ; Scratch, Growl, Ember, Smokescreen
+573|Pokémon Trainer Tierno|Corphish 12; Shell Armor; Gentle; 24; ; Swords Dance, Vise Grip
+438|Pokémon Trainer Tierno|Corphish 16; Shell Armor; Naughty; 24; ; Swords Dance, Vise Grip
+439|Pokémon Trainer Trevor|Pikachu 14; Static; Adamant; 24; ; Thunder Shock, Quick Attack|Flabebe 14; Flower Veil; Impish; 24; ; Vine Whip, Fairy Wind
+107|Team Flare Grunt|Houndour 18; Early Bird; Naughty; 0; ; Howl, Smog, Roar, Bite|Zubat 18; Inner Focus; Timid; 0; ; Supersonic, Astonish, Bite, Wing Attack
+110|Team Flare Grunt|Gulpin 18; Liquid Ooze; Calm; 0; ; Poison Gas, Sludge, Amnesia, Yawn|Electrike 18; Lightning Rod; Bold; 0; ; Thunder Wave, Leer, Howl, Quick Attack
+108|Team Flare Grunt|Scraggy 20; Moxie; Calm; 0; ; Feint Attack, Headbutt, Swagger, Brick Break
+111|Team Flare Grunt|Croagunk 20; Dry Skin; Lax; 0; ; Poison Sting, Taunt, Pursuit, Feint Attack
+76|Leader Grant|Amaura 25; Refrigerate; Careful; 22; ; Aurora Beam, Rock Tomb, Thunder Wave, Take Down|Tyrunt 25; Strong Jaw; Hardy; 22; ; Rock Tomb, Bite, Stomp
+613|Leader Korrina|Lucario 25; Steadfast; Timid; 22; ; Feint, Metal Sound, Swords Dance, Power-Up Punch|Lucario 25; Steadfast; Timid; 22; ; Feint, Metal Sound, Swords Dance, Power-Up Punch
+144|Backpacker Lane|Linoone 26; Gluttony; Adamant; 0; ; Headbutt, Sand Attack, Odor Sleuth, Mud Sport
+153|Ace Trainer Monique|Doduo 24; Early Bird; Bashful; 0; ; Rage, Fury Attack, Pursuit, Uproar|Granbull 24; Intimidate; Relaxed; 0; ; Charm, Bite, Lick, Headbutt|Helioptile 25; Dry Skin; Bold; 0; ; Mud-Slap, Quick Attack, Razor Wind, Parabolic Charge
+143|Psychic Franz|Chimecho 24; Levitate; Modest; 0; ; Astonish, Confusion, Uproar, Take Down|Golett 24; Klutz; Hasty; 0; ; Rollout, Shadow Punch, Iron Defense, Mega Punch
+329|Pokémon Trainer Calem|Meowstic-M 28; Keen Eye; Calm; 22; ; Psybeam, Fake Out, Light Screen, Disarming Voice|Absol 28; Super Luck; Relaxed; 22; ; Slash, Bite, Quick Attack|Braixen 30; Blaze; Quiet; 22; ; Psybeam, Fire Spin
+581|Pokémon Trainer Serena|Meowstic-F 28; Keen Eye; Adamant; 22; ; Psybeam, Fake Out, Light Screen, Disarming Voice|Absol 28; Super Luck; Gentle; 22; ; Slash, Bite, Quick Attack|Braixen 30; Blaze; Bashful; 22; ; Psybeam, Fire Spin
+146|Roller Skater Kate|Meditite 28; Pure Power; Modest; 10; ; HP Fighting, Mind Reader, Feint, Calm Mind|Mienfoo 28; Regenerator; Mild; 10; ; Fake Out, Double Slap, Swift, Calm Mind
+83|Roller Skater Shun|Pancham 27; Mold Breaker; Naive; 10; ; Comet Punch, Slash, Circle Throw, Vital Throw|Throh 27; Inner Focus; Rash; 10; ; Seismic Toss, Vital Throw, Revenge, Storm Throw|Machoke 27; Guts; Brave; 10; ; Low Sweep, Foresight, Seismic Toss, Revenge
+147|Roller Skater Dash|Heracross 30; Swarm; Docile; 10; ; Chip Away, Counter, Brick Break, Take Down
+84|Roller Skater Rolanda|Sawk 27; Inner Focus; Brave; 10; ; Double Kick, Low Sweep, Counter, Karate Chop|Hariyama 29; Guts; Timid; 10; ; Whirlwind, Knock Off, Smelling Salts, Belly Drum
+21|Leader Korrina|Mienfoo 29; Inner Focus; Sassy; 22; ; Power-Up Punch, Fake Out, Double Slap|Machoke 28; Guts; Gentle; 22; ; Power-Up Punch, Rock Tomb, Leer|Hawlucha 32; Unburden; Serious; 22; ; Flying Press, Hone Claws, Power-Up Punch
+188|Successor Korrina|Lucario 32; Steadfast; ; 20; Lucarionite; Swords Dance, Power-Up Punch, Metal Sound, Bone Rush
+184|Pokémon Trainer Calem|Meowstic-M 31; Keen Eye; Brave; 22; ; Psybeam, Fake Out, Disarming Voice, Light Screen|Braixen 33; Blaze; Hasty; 22; ; Psybeam, Fire Spin|Absol 31; Super Luck; Quiet; 22; ; Slash, Bite, Quick Attack
+578|Pokémon Trainer Serena|Meowstic-F 31; Keen Eye; Lax; 22; ; Psybeam, Fake Out, Disarming Voice, Light Screen|Braixen 33; Blaze; Impish; 22; ; Psybeam, Fire Spin|Absol 31; Super Luck; Quirky; 22; ; Slash, Bite, Quick Attack
+123|Pokémon Ranger Chaise|Simisage 32; Gluttony; Lonely; 0; ; Leer, Lick, Fury Swipes, Seed Bomb
+121|Pokémon Ranger Brooke|Roselia 30; Poison Point; Modest; 0; ; Magical Leaf, Grass Whistle, Giga Drain, Toxic Spikes|Wormadam 30; Anticipation; Hasty; 0; ; HP Fighting, Confusion, Razor Leaf, Growth
+122|Pokémon Ranger Twiggy|Gloom 29; Chlorophyll; Careful; 0; ; Stun Spore, Sleep Powder, Mega Drain, Lucky Chant|Exeggutor 31; Chlorophyll; Hasty; 0; ; Confusion, Stomp, Psyshock, Egg Bomb
+22|Leader Ramos|Jumpluff 30; Chlorophyll; Rash; 22; ; Grass Knot, Acrobatics, Leech Seed|Weepinbell 31; Chlorophyll; Mild; 22; ; Grass Knot, Acid, Poison Powder, Gastro Acid|Gogoat 34; Sap Sipper; Brave; 22; ; Grass Knot, Bulldoze, Take Down
+308|Team Flare Grunt|Houndoom 31; Early Bird; Brave; 0; ; Bite, Odor Sleuth, Beat Up, Fire Fang|Golbat 33; Inner Focus; Hasty; 0; ; Confuse Ray, Swift, Air Cutter, Acrobatics
+183|Team Flare Grunt|Scraggy 32; Shed Skin; Lonely; 0; ; Brick Break, Payback, Chip Away, High Jump Kick|Croagunk 32; Anticipation; Sassy; 0; ; Revenge, Swagger, Mud Bomb, Sucker Punch
+182|Team Flare Grunt|Croagunk 31; Anticipation; Relaxed; 0; ; Revenge, Swagger, Mud Bomb, Sucker Punch|Golbat 33; Inner Focus; Naughty; 0; ; Confuse Ray, Swift, Air Cutter, Acrobatics
+176|Team Flare Grunt|Mightyena 34; Quick Feet; Relaxed; 0; ; Odor Sleuth, Roar, Swagger, Assurance
+177|Team Flare Grunt|Scraggy 32; Shed Skin; Rash; 0; ; Brick Break, Payback, Chip Away, High Jump Kick|Golbat 32; Inner Focus; Hardy; 0; ; Wing Attack, Confuse Ray, Swift, Air Cutter
+178|Team Flare Grunt|Golbat 32; Inner Focus; Hardy; 0; ; Wing Attack, Confuse Ray, Swift, Air Cutter|Mightyena 32; Quick Feet; Rash; 0; ; Odor Sleuth, Roar, Swagger, Assurance
+179|Team Flare Grunt|Swalot 34; Liquid Ooze; Modest; 0; ; Amnesia, Encore, Body Slam, Toxic
+180|Team Flare Grunt|Liepard 31; Unburden; Calm; 0; ; Torment, Fake Out, Hone Claws, Assurance|Swalot 33; Sticky Hold; Hardy; 0; ; Amnesia, Encore, Body Slam, Toxic
+181|Team Flare Grunt|Croagunk 31; Anticipation; Relaxed; 0; ; Revenge, Swagger, Mud Bomb, Sucker Punch|Scraggy 31; Shed Skin; Sassy; 0; ; Brick Break, Payback, Chip Away, High Jump Kick|Liepard 31; Unburden; Calm; 0; ; Torment, Fake Out, Hone Claws, Assurance
+174|Team Flare Admin|Houndoom 36; Flash Fire; Careful; 20; ; Odor Sleuth, Beat Up, Fire Fang, Feint Attack
+175|Team Flare Aliana|Mightyena 38; Intimidate; Hardy; 4; ; Roar, Swagger, Assurance, Scary Face
+463|Schoolboy Finnian|Dedenne 34; Pickup; Mild; 20; ; Volt Switch, Rest, Snore, Charge Beam
+464|Rising Star Estel|Raichu 35; Static; Naughty; 0; ; Thunder Shock, Tail Whip, Quick Attack, Thunderbolt
+30|Ace Trainer Rico|Ampharos 36; Static; Serious; 0; ; Electro Ball, Confuse Ray, Thunder Punch, Power Gem
+468|Poké Fan Lydie|Plusle 34; Plus; Brave; 0; ; Play Nice, Copycat, Electro Ball, Swift
+23|Leader Clemont|Emolga 35; Static; Lax; 22; ; Volt Switch, Quick Attack, Aerial Ace|Magneton 35; Sturdy; Relaxed; 22; ; Thunderbolt, Electric Terrain, Mirror Shot|Heliolisk 37; Dry Skin; Relaxed; 22; ; Thunderbolt, Quick Attack, Grass Knot
+332|Pokémon Trainer Calem|Meowstic-M 35; Keen Eye; Impish; 22; ; Psychic, Fake Out, Disarming Voice, Light Screen|Absol 35; Super Luck; Impish; 22; ; Slash, Swords Dance, Quick Attack, Bite|Delphox 37; Blaze; Calm; 22; ; Mystical Fire, Psybeam
+584|Pokémon Trainer Serena|Meowstic-F 35; Keen Eye; Quirky; 22; ; Psychic, Fake Out, Disarming Voice, Light Screen|Absol 35; Super Luck; Mild; 22; ; Slash, Swords Dance, Quick Attack, Bite|Delphox 37; Blaze; Hasty; 22; ; Mystical Fire, Psybeam
+24|Leader Valerie|Mawile 38; Hyper Cutter; Jolly; 22; ; Feint Attack, Crunch, Iron Defense|Mr. Mime 39; Soundproof; Hardy; 22; ; Light Screen, Reflect, Psychic, Dazzling Gleam|Sylveon 42; Cute Charm; Lax; 22; ; Dazzling Gleam, Quick Attack, Swift, Charm
+304|Team Flare Admin|Scraggy 37; Moxie; Quirky; 0; ; Payback, Chip Away, High Jump Kick, Scary Face|Houndoom 38; Early Bird; Impish; 0; ; Odor Sleuth, Beat Up, Fire Fang, Feint Attack
+348|Team Flare Celosia|Manectric 41; Lightning Rod; Calm; 0; ; Spark, Odor Sleuth, Bite, Thunder Fang
+350|Team Flare Bryony|Liepard 41; ; ; 14; ; Hone Claws, Assurance, Slash, Taunt
+317|Team Flare Grunt|Golbat 42; Inner Focus; Adamant; 0; ; Air Cutter, Acrobatics, Mean Look, Poison Fang|Manectric 42; Static; Impish; 0; ; Odor Sleuth, Bite, Thunder Fang, Roar
+346|Team Flare Mable|Houndoom 48; Flash Fire; Modest; 2; ; Fire Fang, Feint Attack, Embargo, Foul Play
+335|Pokémon Trainer Calem|Meowstic-M 44; Keen Eye; Quirky; 22; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Jolteon 44; Volt Absorb; Calm; 22; ; Discharge, Double Kick, Quick Attack|Delphox 46; Blaze; Quiet; 22; ; Flamethrower, Psychic|Absol 44; Super Luck; Quiet; 22; ; Slash, Swords Dance, Quick Attack, Night Slash
+587|Pokémon Trainer Serena|Meowstic-F 44; Keen Eye; Modest; 22; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Jolteon 44; Volt Absorb; Quiet; 22; ; Discharge, Double Kick, Quick Attack|Delphox 46; Blaze; Rash; 22; ; Flamethrower, Psychic|Absol 44; Super Luck; Relaxed; 22; ; Slash, Swords Dance, Quick Attack, Night Slash
+170|Psychic Paschal|Exeggutor 46; Chlorophyll; Brave; 10; ; Stomp, Psyshock, Egg Bomb, Wood Hammer
+25|Leader Olympia|Sigilyph 44; Magic Guard; Careful; 22; ; Psychic, Air Slash, Light Screen, Reflect|Slowking 45; Oblivious; Lonely; 22; ; Psychic, Calm Mind, Power Gem, Yawn|Meowstic-F 48; Infiltrator; Naughty; 0; ; Psychic, Calm Mind, Fake Out, Shadow Ball
+326|Team Flare Grunt|Scrafty 46; Shed Skin; Sassy; 0; ; High Jump Kick, Scary Face, Crunch, Facade
+352|Team Flare Grunt|Liepard 46; Unburden; Brave; 0; ; Assurance, Slash, Taunt, Night Slash
+303|Team Flare Lysandre|Mienfoo 45; Inner Focus; Hardy; 20; ; Swords Dance, High Jump Kick, Acrobatics|Murkrow 45; Super Luck; Brave; 20; ; Foul Play, Aerial Ace, Retaliate, Steel Wing|Pyroar 47; Rivalry; Jolly; 20; ; Hyper Voice, Fire Blast, Dark Pulse|Gyarados 49; Intimidate; Gentle; 20; ; Aqua Tail, Earthquake, Iron Head, Outrage
+318|Team Flare Grunt|Swalot 46; Liquid Ooze; Hasty; 0; ; Acid Spray, Stockpile, Spit Up, Swallow
+344|Team Flare Aliana|Mightyena 46; Intimidate; Quirky; 4; ; Taunt, Sucker Punch, Crunch, Embargo|Druddigon 48; Sheer Force; Serious; 4; ; Dragon Claw, Crunch, Shadow Claw, Surf
+309|Team Flare Grunt|Liepard 44; Limber; Lax; 0; ; Assurance, Slash, Taunt, Night Slash|Mightyena 44; Quick Feet; Gentle; 0; ; Swagger, Assurance, Scary Face, Taunt
+319|Team Flare Grunt|Houndoom 44; Early Bird; Hardy; 0; ; Beat Up, Fire Fang, Feint Attack, Embargo|Toxicroak 44; Anticipation; Quiet; 0; ; Mud Bomb, Sucker Punch, Venoshock, Nasty Plot
+311|Team Flare Grunt|Golbat 46; Inner Focus; Impish; 0; ; Air Cutter, Acrobatics, Mean Look, Poison Fang
+550|Team Flare Grunt|Toxicroak 44; Anticipation; Quiet; 0; ; Mud Bomb, Sucker Punch, Venoshock, Nasty Plot|Liepard 44; Limber; Impish; 0; ; Assurance, Slash, Taunt, Night Slash
+347|Team Flare Mable|Houndoom 46; Early Bird; Careful; 2; ; Snarl, Flamethrower, Sludge Bomb, Foul Play|Weavile 48; Pressure; Timid; 2; ; Night Slash, Quick Attack, Ice Shard, Low Sweep
+345|Team Flare Xerosic|Crobat 46; Inner Focus; Quirky; 12; ; X-Scissor, Cross Poison, Steel Wing, Air Slash|Malamar 48; Contrary; Adamant; 12; ; Superpower, Payback, Psycho Cut, Retaliate
+313|Team Flare Grunt|Manectric 45; Lightning Rod; Lonely; 0; ; Odor Sleuth, Bite, Thunder Fang, Roar|Scrafty 45; Moxie; Brave; 0; ; High Jump Kick, Scary Face, Crunch, Facade|Golbat 45; Inner Focus; Bold; 0; ; Air Cutter, Acrobatics, Mean Look, Poison Fang
+525|Team Flare Lysandre|Mienshao 47; Inner Focus; Serious; 20; ; Swords Dance, High Jump Kick, Acrobatics|Honchkrow 47; Insomnia; Sassy; 20; ; Night Slash, Aerial Ace, Retaliate, Steel Wing|Pyroar 49; Unnerve; Impish; 20; ; Hyper Voice, Fire Blast, Dark Pulse|Gyarados 51; Intimidate; Serious; 20; ; Aqua Tail, Earthquake, Iron Head, Outrage
+470|Team Flare Admin|Toxicroak 50; Dry Skin; Gentle; 20; ; Sucker Punch, Venoshock, Nasty Plot, Poison Jab
+611|Team Flare Grunt|Liepard 48; ; ; 0; ; Slash, Taunt, Night Slash, Snatch
+476|Team Flare Admin|Manectric 50; Static; Lax; 20; ; Bite, Thunder Fang, Roar, Discharge
+612|Team Flare Grunt|Mightyena 48; Intimidate; ; 0; ; Assurance, Scary Face, Taunt, Embargo
+472|Team Flare Admin|Houndoom 50; Early Bird; Gentle; 20; ; Feint Attack, Embargo, Foul Play, Flamethrower
+610|Team Flare Grunt|Scrafty 48; ; ; 0; ; High Jump Kick, Scary Face, Crunch, Facade
+479|Team Flare Admin|Mightyena 47; Quick Feet; Lonely; 20; ; Assurance, Scary Face, Taunt, Embargo|Houndoom 48; Flash Fire; Adamant; 20; ; Fire Fang, Feint Attack, Embargo, Foul Play
+477|Team Flare Admin|Swalot 50; Liquid Ooze; Calm; 20; ; Stockpile, Spit Up, Swallow, Belch
+473|Team Flare Admin|Golbat 50; Inner Focus; Timid; 20; ; Acrobatics, Mean Look, Poison Fang, Haze
+478|Team Flare Admin|Liepard 47; Limber; Lax; 20; ; Slash, Taunt, Night Slash, Snatch|Manectric 48; Static; Gentle; 20; ; Odor Sleuth, Bite, Thunder Fang, Roar
+526|Team Flare Boss Lysandre|Mienshao 49; Inner Focus; Jolly; 20; ; Swords Dance, High Jump Kick, Acrobatics|Honchkrow 49; Super Luck; Hasty; 20; ; Night Slash, Aerial Ace, Retaliate, Steel Wing|Pyroar 51; Unnerve; Modest; 20; ; Hyper Voice, Fire Blast, Dark Pulse|Gyarados 53; Mold Breaker; Adamant; 20; Gyaradosite; Aqua Tail, Earthquake, Iron Head, Outrage
+328|Pokémon Professor Sycamore|Venusaur 50; Overgrow; Adamant; 22; ; Petal Dance, Worry Seed, Synthesis, Petal Blizzard|Charizard 50; Blaze; Bashful; 22; ; Flame Burst, Wing Attack, Slash, Flamethrower|Blastoise 50; Torrent; Naughty; 22; ; Water Pulse, Aqua Tail, Skull Bash, Iron Defense
+321|Pokémon Trainer Shauna|Delcatty 49; Cute Charm; Lonely; 24; ; Charm, Play Rough, Feint Attack, Return|Goodra 49; Sap Sipper; Brave; 24; ; Dragon Pulse, Sludge Wave, Body Slam, Earthquake|Greninja 51; Torrent; Adamant; 24; ; Water Shuriken, Extrasensory, Double Team
+324|Pokémon Trainer Tierno|Talonflame 48; Flame Body; Lax; 24; ; Swords Dance, Acrobatics, Quick Attack|Crawdaunt 52; Shell Armor; Careful; 24; ; Swords Dance, Crabhammer, Night Slash|Roserade 49; Poison Point; Docile; 24; ; Petal Dance
+325|Pokémon Trainer Trevor|Raichu 49; Static; Docile; 24; ; Thunderbolt, Quick Attack, Nuzzle, Slam|Florges 51; Flower Veil; Gentle; 24; ; Moonblast, Energy Ball, Confide, Misty Terrain|Aerodactyl 49; Rock Head; Rash; 24; ; Crunch, Ancient Power, Sky Drop, Supersonic
+169|Ace Trainer Imelda|Sneasel 54; Inner Focus; Lax; 0; ; Slash, Snatch, Punishment, Ice Shard|Cloyster 55; Shell Armor; Bold; 0; ; Aurora Beam, Spike Cannon, Spikes, Icicle Crash
+32|Ace Trainer Viktor|Delibird 54; Hustle; Modest; 0; ; Present|Mamoswine 55; Snow Cloak; Hardy; 0; ; Mist, Thrash, Earthquake, Blizzard
+168|Ace Trainer Shannon|Cryogonal 52; Levitate; Bold; 0; ; Slash, Confuse Ray, Recover, Freeze-Dry|Piloswine 53; Oblivious; Sassy; 0; ; Mist, Thrash, Earthquake, Blizzard|Jynx 54; Oblivious; Careful; 0; ; Wake-Up Slap, Avalanche, Body Slam, Wring Out
+31|Ace Trainer Theo|Beartic 54; Snow Cloak; Gentle; 0; ; Icicle Crash, Rest, Blizzard, Hail|Vanilluxe 55; Ice Body; Lax; 0; ; Acid Armor, Ice Beam, Hail, Mirror Coat
+26|Leader Wulfric|Abomasnow 56; Snow Warning; Relaxed; 22; ; Ice Beam, Ice Shard, Energy Ball|Cryogonal 55; Levitate; Impish; 22; ; Ice Beam, Confuse Ray, Flash Cannon, Hail|Avalugg 59; Ice Body; Quiet; 22; ; Avalanche, Crunch, Curse, Gyro Ball
+302|Ace Trainer Robbie|Carbink 56; Clear Body; Bold; 0; ; Power Gem, Moonblast, Psychic, Stealth Rock|Raichu 56; Static; Modest; 0; ; Thunderbolt, Grass Knot, Quick Attack, Nuzzle|Kingdra 57; Swift Swim; Impish; 0; ; Scald, Dragon Pulse, Flash Cannon, Ice Beam
+527|Ace Trainer Alanza|Weavile 60; Pressure; Sassy; 0; ; Night Slash, Quick Attack, Ice Punch, Low Kick
+341|Pokémon Trainer Calem|Meowstic-M 57; Keen Eye; Lonely; 22; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Jolteon 57; Volt Absorb; Naive; 22; ; Discharge, Double Kick, Quick Attack|Altaria 58; Natural Cure; Hasty; 22; ; Dragon Pulse, Dazzling Gleam, Confide|Absol 59; Super Luck; Docile; 22; ; Slash, Swords Dance, Quick Attack, Night Slash|Delphox 61; Blaze; Impish; 22; ; Psychic, Flamethrower, Shadow Ball
+593|Pokémon Trainer Serena|Meowstic-F 57; Keen Eye; Quirky; 22; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Jolteon 57; Volt Absorb; Impish; 22; ; Discharge, Double Kick, Quick Attack|Altaria 58; Natural Cure; Calm; 22; ; Dragon Pulse, Dazzling Gleam, Confide|Absol 59; Super Luck; Hasty; 22; ; Slash, Swords Dance, Quick Attack, Night Slash|Delphox 61; Blaze; Impish; 22; ; Psychic, Flamethrower, Shadow Ball
+537|Veteran Gerard|Banette 57; Frisk; Quirky; 0; ; Shadow Ball, Thunderbolt, Dark Pulse, Thunder Wave|Leafeon 59; Leaf Guard; Quiet; 0; ; Leaf Blade, Aerial Ace, Swords Dance, Double-Edge
+538|Veteran Timeo|Trevenant 57; Frisk; Naive; 0; ; Shadow Claw, Wood Hammer, Will-O-Wisp, Curse|Gigalith 59; Sturdy; Calm; 0; ; Stone Edge, Earthquake, Protect, Sandstorm
+540|Veteran Catrina|Glaceon 57; Snow Cloak; Mild; 0; ; Blizzard, Ice Shard, Mirror Coat, Quick Attack|Snorlax 59; Thick Fat; Rash; 0; ; Crunch, Body Slam, Power-Up Punch, Earthquake
+541|Veteran Gilles|Skarmory 55; Sturdy; Naughty; 0; ; Steel Wing, Slash, Night Slash, X-Scissor|Umbreon 55; Synchronize; Lonely; 0; ; Quick Attack, Payback, Moonlight, Toxic|Alakazam 57; Synchronize; Hasty; 0; ; Psychic, Shadow Ball, Dazzling Gleam, Focus Blast
+269|Elite Four Malva|Pyroar 63; Rivalry; Docile; 22; ; Hyper Voice, Flamethrower, Wild Charge, Noble Roar|Torkoal 63; White Smoke; Hasty; 22; ; Curse, Earthquake, Stone Edge, Flame Wheel|Chandelure 63; Flame Body; Naive; 22; ; Flamethrower, Shadow Ball, Confuse Ray, Confide|Talonflame 65; Flame Body; Quirky; 22; ; Brave Bird, Quick Attack, Flare Blitz, Flail
+187|Elite Four Wikstrom|Klefki 63; Prankster; Bold; 22; ; Dazzling Gleam, Flash Cannon, Torment, Spikes|Scizor 63; Technician; Hardy; 22; ; Bullet Punch, X-Scissor, Iron Head, Night Slash|Probopass 63; Sturdy; Lax; 22; ; Earth Power, Power Gem, Discharge, Flash Cannon|Aegislash 65; Stance Change; Impish; 22; ; King’s Shield, Sacred Sword, Shadow Claw, Iron Head
+270|Elite Four Drasna|Dragalge 63; Poison Point; Careful; 22; ; Dragon Pulse, Surf, Sludge Bomb, Thunderbolt|Druddigon 63; Rough Skin; Careful; 22; ; Dragon Tail, Revenge, Retaliate, Chip Away|Altaria 63; Natural Cure; Brave; 22; ; Moonblast, Dragon Pulse, Cotton Guard, Sing|Noivern 65; Frisk; Bold; 22; ; Air Slash, Dragon Pulse, Flamethrower, Super Fang
+271|Elite Four Siebold|Clawitzer 63; Mega Launcher; Hardy; 22; ; Water Pulse, Dark Pulse, Dragon Pulse, Aura Sphere|Gyarados 63; Intimidate; Impish; 22; ; Waterfall, Ice Fang, Earthquake, Dragon Dance|Starmie 63; Illuminate; Bold; 22; ; Dazzling Gleam, Psychic, Surf, Light Screen|Barbaracle 65; Tough Claws; Calm; 22; ; Cross Chop, Stone Edge, Razor Shell, X-Scissor
+276|Champion Diantha|Hawlucha 64; Limber; Hasty; 8; ; Swords Dance, Flying Press, X-Scissor, Poison Jab|Tyrantrum 65; Strong Jaw; Relaxed; 8; ; Head Smash, Earthquake, Dragon Claw, Crunch|Aurorus 65; Refrigerate; Hardy; 8; ; Thunder, Blizzard, Light Screen, Reflect|Gourgeist 65; Pickup; Quirky; 8; ; Trick-or-Treat, Phantom Force, Seed Bomb, Shadow Sneak|Goodra 66; Sap Sipper; Impish; 8; ; Dragon Pulse, Muddy Water, Fire Blast, Focus Blast|Gardevoir 68; Pixilate; Jolly; 8; Gardevoirite; Moonblast, Psychic, Shadow Ball, Thunderbolt
+602|Pokémon Trainer AZ|Torkoal 60; White Smoke; ; 8; ; Lava Plume, Stone Edge, Body Slam, Return|Sigilyph 60; Magic Guard; ; 8; ; Air Slash, Psychic, Cosmic Power, Return|Golurk 60; Iron Fist; ; 8; ; Heavy Slam, Phantom Force, Mega Punch, Return
+55|Preschooler Oliver|Caterpie 2; Shield Dust; ; 0; ; Tackle, String Shot|Azurill 4; Huge Power; ; 0; ; Splash, Water Gun, Tail Whip
+3|Lass Lise|Weedle 2; Shield Dust; ; 0; ; Poison Sting, String Shot|Bunnelby 4; Cheek Pouch; ; 0; ; Tackle, Agility, Leer
+36|Youngster Joey|Scatterbug 3; Compound Eyes; ; 0; ; Tackle, String Shot|Fletchling 3; Big Pecks; ; 0; ; Tackle, Growl
+49|Schoolboy Brighton|Pansage 3; Gluttony; ; 20; ; Scratch, Play Nice, Leer|Pansear 3; Gluttony; ; 20; ; Scratch, Play Nice, Leer|Panpour 3; Gluttony; ; 20; ; Scratch, Play Nice, Leer
+138|Pokémon Trainer Shauna|Chespin 5; Overgrow; ; 22; ; Tackle, Growl, Vine Whip
+139|Pokémon Trainer Shauna|Fennekin 5; Blaze; Hasty; 24; ; Scratch, Tail Whip, Ember
+57|Preschooler Ella|Pichu 5; Static; ; 0; ; Charm, Thunder Shock, Tail Whip
+46|Lass Elin|Goldeen 6; Water Veil; ; 0; ; Peck, Water Sport, Tail Whip|Marill 6; Huge Power; ; 0; ; Tackle, Defense Curl
+61|Rising Star Louise|Psyduck 6; Damp; ; 8; ; Water Sport, Scratch, Tail Whip|Litleo 7; Unnerve; ; 8; ; Tackle, Leer, Ember
+52|Schoolgirl Bridget|Bidoof 6; Unaware; ; 20; ; Tackle, Growl
+68|Poké Fan Agnes|Burmy 7; Shed Skin; ; 0; ; Tackle, Protect|Burmy 7; Shed Skin; ; 0; ; Tackle, Protect|Burmy 7; Shed Skin; ; 0; ; Tackle, Protect
+67|Poké Fan Gabe|Pichu 7; Static; ; 0; ; Thunder Shock, Charm, Tail Whip|Pikachu 9; Static; ; 0; ; Tail Whip, Thunder Shock, Growl, Play Nice|Combee 9; ; ; 1; ; Gust
+50|Schoolboy Rabbie|Pidgey 7; Keen Eye; ; 20; ; Gust, Tackle, Sand Attack|Metapod 5; Shed Skin; ; 20; ; Harden, Tackle
+54|Schoolgirl Emily|Skitty 8; ; ; 20; ; |Ralts 8; ; ; 20; ; 
+47|Lass Elsa|Flabebe 8; Flower Veil; ; 0; ; Tackle, Vine Whip, Fairy Wind
+53|Schoolgirl Mackenzie|Bunnelby 8; Pickup; ; 20; ; Tackle, Agility, Leer, Quick Attack
+58|Preschooler Mia|Budew 9; Natural Cure; ; 0; ; Water Sport, Absorb, Growth
+164|Roller Skater Winnie|Bunnelby 9; Cheek Pouch; ; 0; ; Tackle, Agility, Leer, Quick Attack|Skiddo 11; Sap Sipper; ; 0; ; Tackle, Growth, Vine Whip, Tail Whip
+56|Preschooler Adrian|Magikarp 9; Swift Swim; ; 0; ; Splash
+59|Rising Star Loïc|Riolu 9; Inner Focus; ; 8; ; Foresight, Quick Attack, Endure, Counter
+39|Youngster David|Ledyba 10; Swarm; ; 10; ; Tackle, Supersonic, Comet Punch
+40|Youngster Zachary|Spewpa 10; Shed Skin; ; 10; ; Harden, Tackle
+299|Chef Roger|Pansage 10; Gluttony; ; 0; ; Play Nice, Leer, Lick, Vine Whip|Pansear 10; Gluttony; ; 0; ; Play Nice, Leer, Lick, Incinerate
+301|Chef Roger|Panpour 10; Gluttony; ; 0; ; Play Nice, Leer, Lick, Water Gun|Pansage 10; Gluttony; ; 0; ; Play Nice, Leer, Lick, Vine Whip
+42|Youngster Anthony|Carvanha 10; Rough Skin; ; 0; ; Leer, Bite, Focus Energy, Rage|Pancham 10; Iron Fist; ; 0; ; Tackle, Leer, Arm Thrust, Work Up
+460|Roller Skater Calida|Fletchling 10; Big Pecks; ; 0; ; Tackle, Growl, Quick Attack, Peck
+459|Roller Skater Roland|Pidgey 10; Tangled Feet; ; 0; ; Tackle, Sand Attack, Gust
+300|Chef Roger|Pansear 10; Gluttony; ; 0; ; Play Nice, Leer, Lick, Incinerate|Panpour 10; Gluttony; ; 0; ; Play Nice, Leer, Lick, Water Gun
+51|Schoolboy Javier|Farfetch’d 10; ; ; 2; ; 
+70|Gardener Wheaton|Corphish 10; Shell Armor; ; 0; ; Bubble, Vise Grip, Mud Sport
+71|Gardener Fabian|Corphish 10; Shell Armor; ; 0; ; Bubble, Vise Grip, Mud Sport
+72|Gardener Grover|Corphish 10; Shell Armor; ; 0; ; Bubble, Vise Grip, Mud Sport
+73|Gardener|Corphish 10; ; ; 0; ; Bubble, Vise Grip, Mud Sport
+74|Gardener Ashton|Corphish 10; ; ; 0; ; Bubble, Vise Grip, Mud Sport
+75|Gardener Barclay|Corphish 10; ; ; 0; ; Bubble, Vise Grip, Mud Sport
+80|Tourist Hiroko|Pikachu 11; Static; ; 0; ; Thunder Shock, Growl, Play Nice, Quick Attack|Psyduck 11; Cloud Nine; ; 0; ; Scratch, Tail Whip, Water Gun, Disable|Pidgey 11; Keen Eye; ; 0; ; Tackle, Sand Attack, Gust
+88|Twins Faith & Joy|Minun 11; Minus; Relaxed; 0; ; Growl, Quick Attack, Thunder Wave, Helping Hand|Plusle 11; Plus; Hardy; 0; ; Growl, Quick Attack, Thunder Wave, Helping Hand
+43|Youngster Jacob|Croagunk 11; Anticipation; Lonely; 0; ; Astonish, Mud Slap, Poison Sting, Taunt|Beedrill 13; Swarm; Serious; 0; ; Fury Attack, Focus Energy
+79|Tourist Eriko|Zigzagoon 11; Gluttony; ; 0; ; Tackle, Tail Whip, Headbutt, Baby-Doll Eyes|Gulpin 11; Liquid Ooze; ; 0; ; Pound, Yawn, Poison Gas|Ralts 11; Synchronize; ; 0; ; Growl, Confusion, Double Team
+165|Roller Skater Florin|Doduo 12; Early Bird; ; 0; ; Peck, Growl, Quick Attack, Rage
+41|Youngster Keita|Pansage 12; Gluttony; ; 0; ; Play Nice, Leer, Lick, Vine Whip
+603|Rising Star Tyson|Bidoof 12; Unaware; ; 8; ; Tackle, Growl, Defense Curl|Oddish 10; Chlorophyll; ; 8; ; Absorb, Sweet Scent, Acid
+44|Youngster Tyler|Venipede 12; Swarm; ; 0; ; Rollout, Poison Sting, Pursuit, Screech|Scraggy 12; Shed Skin; ; 0; ; Low Kick, Sand Attack, Feint Attack, Headbutt
+95|Pokémon Breeder Mercy|Ducklett 12; Big Pecks; ; 16; ; Water Gun, Water Sport, Defog, Wing Attack|Litleo 12; Rivalry; ; 16; ; Leer, Ember, Work Up, Headbutt|Oddish 12; Chlorophyll; ; 16; ; Absorb, Sweet Scent, Acid|Pikachu 12; Static; ; 16; ; Thunder Shock, Growl, Play Nice, Quick Attack
+89|Beauty Brigitte|Espurr 12; Infiltrator; ; 0; ; Scratch, Leer, Covet, Confusion|Butterfree 12; Compound Eyes; ; 0; ; Confusion, Poison Powder, Stun Spore, Sleep Powder
+62|Rising Star Nysa|Bibarel 12; ; ; 8; ; |Oddish 10; ; ; 8; ; 
+85|Backpacker Heike|Sentret 12; Keen Eye; ; 0; ; Scratch, Foresight, Defense Curl, Quick Attack
+60|Rising Star Hamish|Kadabra 13; Synchronize; Quiet; 8; ; Kinesis, Confusion
+78|Tourist Mari|Illumise 14; Oblivious; ; 0; ; Play Nice, Sweet Scent, Charm, Moonlight
+86|Backpacker Jerome|Fletchling 14; Big Pecks; ; 0; ; Growl, Quick Attack, Peck, Agility
+87|Backpacker Roderick|Bunnelby 14; Cheek Pouch; ; 0; ; Leer, Quick Attack, Double Slap, Mud Slap
+94|Pokémon Breeder Boden|Whismur 14; ; ; 16; ; |Swirlix 14; ; ; 16; ; 
+69|Poké Fan Family Jan & Erin|Furfrou 14; Fur Coat; ; 0; ; Headbutt, Growl|Furfrou 14; Fur Coat; ; 0; ; Headbutt, Tail Whip
+77|Tourist Takemi|Volbeat 14; Illuminate; ; 0; ; Moonlight, Confuse Ray, Double Team, Tackle
+436|Pokémon Trainer Calem|Fletchling 15; Gale Wings; ; 22; ; Peck, Quick Attack, Growl|Frogadier 16; Torrent; ; 22; ; Bubble, Quick Attack
+437|Pokémon Trainer Calem|Fletchling 15; Gale Wings; ; 22; ; Peck, Quick Attack, Growl|Quilladin 16; Overgrow; ; 22; ; Vine Whip, Bite
+435|Pokémon Trainer Calem|Fletchling 15; Gale Wings; ; 22; ; Peck, Quick Attack, Growl|Braixen 16; Blaze; ; 22; ; Ember, Scratch
+480|Rising Star Rhys|Pancham 15; ; ; 8; ; Arm Thrust, Tackle, Leer|Skiddo 16; ; ; 8; ; Razor Leaf, Tackle, Growth|Goldeen 17; ; ; 8; ; Water Pulse, Peck, Supersonic
+596|Pokémon Trainer Serena|Fletchling 15; Gale Wings; ; 22; ; Peck, Quick Attack, Growl|Braixen 16; Blaze; ; 22; ; Ember, Scratch
+597|Pokémon Trainer Serena|Fletchling 15; Gale Wings; ; 22; ; Peck, Quick Attack, Growl|Frogadier 16; Torrent; ; 22; ; Bubble, Quick Attack
+598|Pokémon Trainer Serena|Fletchling 15; Gale Wings; ; 22; ; Peck, Quick Attack, Growl|Quilladin 16; Overgrow; ; 22; ; Vine Whip, Bite
+20|Sky Trainer Howe|Drifloon 15; ; ; 16; ; Ominous Wind, Gust|Pidgeotto 18; ; ; 16; ; Quick Attack, Gust
+91|Artist Georgia|Smeargle 16; Technician; ; 4; ; Ember, Water Gun, Vine Whip, Brick Break
+90|Artist Pierre|Smeargle 16; Technician; ; 4; ; Thunder Shock, Powder Snow, Rock Throw, Rock Smash
+92|Artist Family Mona & Paolo|Smeargle 16; Own Tempo; ; 4; ; Helping Hand, Pursuit, Confusion, Twister|Smeargle 16; Own Tempo; ; 4; ; Helping Hand, Metal Claw, Gust, Clear Smog
+575|Pokémon Trainer Serena|Espurr 18; Keen Eye; ; 22; ; |Absol 18; Super Luck; ; 22; ; |Braixen 20; Blaze; ; 22; ; 
+132|Pokémon Trainer Calem|Espurr 18; Keen Eye; ; 22; ; |Absol 18; Super Luck; ; 22; ; |Quilladin 20; Overgrow; ; 22; ; 
+131|Pokémon Trainer Calem|Espurr 18; Keen Eye; ; 22; ; |Absol 18; Super Luck; ; 22; ; |Frogadier 20; Torrent; ; 22; ; 
+576|Pokémon Trainer Serena|Espurr 18; Keen Eye; ; 22; ; |Absol 18; Super Luck; ; 22; ; |Frogadier 20; Torrent; ; 22; ; 
+577|Pokémon Trainer Serena|Espurr 18; Keen Eye; ; 22; ; |Absol 18; Super Luck; ; 22; ; |Quilladin 20; Overgrow; ; 22; ; 
+82|Tourist Tomoko|Drifloon 19; ; ; 0; ; |Pachirisu 19; ; ; 0; ; |Hippopotas 19; ; ; 0; ; 
+99|Swimmer ♀ Genevieve|Wingull 19; ; ; 0; ; Water Pulse, Supersonic, Wing Attack|Psyduck 21; ; ; 0; ; Water Pulse, Confusion
+113|Psychic Sayid|Meditite 19; Pure Power; Calm; 0; ; |Kirlia 21; Trace; Rash; 0; ; 
+119|Sky Trainer Aveza|Skiploom 19; ; ; 16; ; Fairy Wind, Stun Spore, Bullet Seed|Swoobat 22; ; ; 16; ; Heart Stamp, Assurance, Air Cutter
+81|Tourist Fumiko|Skiploom 19; Chlorophyll; Mild; 0; ; Stun Spore, Poison Powder, Sleep Powder, Fairy Wind|Dunsparce 19; Run Away; Hardy; 0; ; Yawn, Ancient Power, Screech, Pursuit|Azumarill 19; Thick Fat; Hasty; 0; ; Defense Curl, Bubble Beam, Rollout, Helping Hand
+96|Fisherman Wharton|Tentacool 19; Liquid Ooze; Rash; 0; ; |Tentacool 19; Liquid Ooze; Rash; 0; ; |Tentacool 19; Liquid Ooze; Rash; 0; ; 
+97|Fisherman Shad|Shellder 20; Skill Link; Relaxed; 0; ; |Staryu 20; Illuminate; Calm; 0; ; 
+104|Black Belt Cadoc|Machop 20; ; ; 7; ; Karate Chop, Foresight
+109|Team Flare Grunt|Houndour 21; Early Bird; ; 0; ; Roar, Bite, Smog, Odor Sleuth|Golbat 23; Inner Focus; ; 0; ; Confuse Ray, Wing Attack, Bite, Astonish
+64|Rising Star Didier|Dwebble 21; Sturdy; Serious; 8; ; Rock Blast, Feint Attack|Relicanth 23; Swift Swim; Bold; 8; ; Yawn, Rock Tomb, Water Gun
+118|Sky Trainer Orion|Ledian 21; ; ; 16; ; Mach Punch, Supersonic, Silver Wind
+105|Hiker Bernard|Rhyhorn 21; Lightning Rod; Relaxed; 10; ; Rock Tomb, Stomp|Nosepass 21; Sturdy; Hardy; 10; ; Thunder Wave, Rock Throw, Tackle|Onix 21; Rock Head; Lax; 10; ; Rock Throw, Tackle, Bind
+100|Swimmer ♀ Marissa|Masquerain 22; ; ; 0; ; Gust, Quick Attack, Bubble
+145|Hiker Dunstan|Sandile 22; Moxie; Adamant; 0; ; |Dwebble 23; Shell Armor; Impish; 0; ; |Diggersby 24; Cheek Pouch; Lax; 0; ; 
+63|Rising Star Manon|Solrock 22; Levitate; Sassy; 8; ; Psywave, Rock Throw, Fire Spin|Lunatone 22; Levitate; Quiet; 8; ; Psywave, Rock Throw, Hypnosis
+120|Sky Trainer Yvette|Emolga 23; ; ; 16; ; Spark, Light Screen, Acrobatics, Double Team
+129|Team Flare Grunt|Electrike 23; ; ; 0; ; |Croagunk 21; ; ; 0; ; 
+106|Hiker Craig|Roggenrola 24; ; ; 10; ; Smack Down, Mud-Slap, Headbutt
+307|Team Flare Grunt|Scraggy 24; ; ; 0; ; 
+115|Psychic Emanuel|Solosis 24; ; ; 0; ; |Sigilyph 24; ; ; 0; ; 
+149|Fisherman Murray|Magikarp 24; ; ; 0; ; |Magikarp 24; ; ; 0; ; |Magikarp 24; ; ; 0; ; |Magikarp 24; ; ; 0; ; |Magikarp 24; ; ; 0; ; |Magikarp 24; ; ; 0; ; 
+112|Team Flare Grunt|Gulpin 24; ; ; 0; ; 
+162|Battle Girl Hedvig|Throh 25; Guts; Gentle; 28; ; Vital Throw, Revenge, Bulldoze|Hawlucha 26; ; ; 28; ; Aerial Ace, Karate Chop, Rock Tomb
+27|Ace Trainer Emil|Absol 26; ; ; 16; ; |Pinsir 25; ; ; 16; ; 
+142|Tourist Monami|Nidorina 26; Rivalry; Lax; 0; ; 
+141|Tourist Haruto|Nidorino 26; Poison Point; Brave; 0; ; 
+140|Honeymooners Yuu & Ami|Vespiquen 26; ; ; 0; ; |Combee 26; ; ; 0; ; 
+114|Brains & Brawn Frank & Sly|Mr. Mime 26; ; ; 0; ; |Machoke 28; ; ; 2; ; 
+482|Swimmer ♂ Kieran|Remoraid 27; ; ; 0; ; |Skrelp 27; ; ; 0; ; |Wailmer 27; ; ; 0; ; 
+1|Youngster Aidan|Yanma 27; ; ; 0; ; |Whirlipede 27; ; ; 0; ; |Mothim 27; ; ; 0; ; 
+151|Pokémon Breeder Amala|Seviper 27; ; ; 16; ; |Miltank 29; ; ; 16; ; 
+150|Pokémon Breeder Foster|Zangoose 27; ; ; 16; ; |Tauros 29; ; ; 16; ; 
+98|Fisherman Ewan|Clauncher 27; ; ; 0; ; Bubble Beam, Flail, Vise Grip|Carvanha 29; ; ; 0; ; Aqua Jet, Crunch, Ice Fang
+116|Battle Girl Gerardine|Mienfoo 28; ; ; 7; ; Force Palm, Swift, Double Slap, Fake Out
+117|Sky Trainer Colm|Mantyke 28; ; ; 16; ; Water Pulse, Wing Attack, Headbutt, Confuse Ray|Jumpluff 29; ; ; 16; ; Bullet Seed, Fairy Wind, Stun Spore, Infestation
+583|Pokémon Trainer Serena|Meowstic 28; Keen Eye; ; 22; ; Psybeam, Fake Out, Light Screen, Disarming Voice|Absol 28; Super Luck; ; 22; ; Slash, Bite, Quick Attack|Quilladin 30; Overgrow; ; 22; ; Needle Arm, Bite
+102|Swimmer ♂ Estaban|Skrelp 28; ; ; 0; ; |Horsea 28; ; ; 0; ; 
+148|Backpacker Joren|Linoone 28; ; ; 0; ; 
+163|Black Belt Igor|Sawk 28; Sturdy; ; 7; ; Retaliate, Double Kick, Bulldoze
+330|Pokémon Trainer Calem|Meowstic 28; Keen Eye; ; 22; ; Psybeam, Fake Out, Light Screen, Disarming Voice|Absol 28; Super Luck; ; 22; ; Slash, Bite, Quick Attack|Frogadier 30; Torrent; ; 22; ; Water Pulse, Quick Attack
+331|Pokémon Trainer Calem|Meowstic 28; Keen Eye; Calm; 22; ; Psybeam, Fake Out, Light Screen, Disarming Voice|Absol 28; Super Luck; Relaxed; 22; ; Slash, Bite, Quick Attack|Quilladin 30; Overgrow; Lonely; 22; ; Needle Arm, Bite
+582|Pokémon Trainer Serena|Meowstic 28; Keen Eye; Adamant; 22; ; Psybeam, Fake Out, Light Screen, Disarming Voice|Absol 28; Super Luck; ; 22; ; Slash, Bite, Quick Attack|Frogadier 30; Torrent; ; 22; ; Water Pulse, Quick Attack
+522|Sky Trainer Elata|Fletchinder 28; ; ; 16; ; Flame Charge, Acrobatics, Steel Wing, Confide|Pelipper 29; ; ; 16; ; Roost, Payback, Water Pulse, Double Team
+524|Swimmer ♀ Isla|Corsola 28; ; ; 0; ; |Lanturn 28; ; ; 0; ; 
+66|Ace Trainer Hilde|Sharpedo 29; ; ; 16; ; |Gardevoir 30; ; ; 16; ; 
+124|Pokémon Ranger Maurice|Ferroseed 29; ; ; 16; ; |Carnivine 29; ; ; 16; ; |Lombre 29; ; ; 16; ; 
+152|Swimmer ♂ Alessandro|Qwilfish 29; ; ; 0; ; |Binacle 27; ; ; 0; ; 
+566|Owner Toro|Diggersby 30; ; ; 1; ; 
+567|Punk Guy Faust|Haunter 30; ; ; 1; ; 
+568|Punk Girl Lillian|Krokorok 30; ; ; 1; ; 
+565|Waitress Paget|Kirlia 30; ; ; 1; ; 
+101|Swimmer ♂ Ramses|Tentacool 30; ; ; 0; ; 
+103|Swimmers Kai & Lani|Luvdisc 30; ; ; 0; ; |Gyarados 30; ; ; 0; ; 
+569|Black Belt Killian|Machoke 30; ; ; 1; ; Karate Chop, Rock Tomb
+563|Chef Kamaboko|Pidgeotto 30; ; ; 1; ; 
+483|Swimmer ♀ Romy|Slowpoke 30; ; ; 0; ; 
+564|Garçon Jacopo|Gabite 30; ; ; 1; ; 
+383|Sky Trainer Indra|Sigilyph 31; ; ; 16; ; Psybeam, Air Cutter, Charge Beam, Thunder Wave
+580|Pokémon Trainer Serena|Meowstic 31; Keen Eye; ; 22; ; Psybeam, Fake Out, Disarming Voice, Light Screen|Absol 31; Super Luck; ; 22; ; Slash, Bite, Quick Attack|Quilladin 33; Overgrow; ; 22; ; Needle Arm, Bite
+579|Pokémon Trainer Serena|Meowstic 31; Keen Eye; ; 22; ; Psybeam, Fake Out, Disarming Voice, Light Screen|Absol 31; Super Luck; ; 22; ; Slash, Bite, Quick Attack|Frogadier 33; Torrent; ; 22; ; Water Pulse, Quick Attack
+185|Pokémon Trainer Calem|Meowstic 31; Keen Eye; ; 22; ; Psybeam, Fake Out, Disarming Voice, Light Screen|Absol 31; Super Luck; ; 22; ; Slash, Bite, Quick Attack|Frogadier 33; Torrent; ; 22; ; Water Pulse, Quick Attack
+454|Owner Yannick|Zangoose 31; ; ; 6; ; Thunder Punch, Quick Attack, Shadow Claw, Protect|Zangoose 31; ; ; 6; ; Ice Punch, Quick Attack, X-Scissor, Poison Jab|Zangoose 31; ; ; 6; ; Fire Punch, Quick Attack, Brick Break, Rock Slide
+186|Pokémon Trainer Calem|Meowstic 31; Keen Eye; ; 22; ; Psybeam, Fake Out, Disarming Voice, Light Screen|Absol 31; Super Luck; ; 22; ; Slash, Bite, Quick Attack|Quilladin 33; Overgrow; ; 22; ; Needle Arm, Bite
+458|Chef Albern|Simisage 31; Gluttony; ; 6; ; Seed Bomb, Shadow Claw, Round, Crunch|Simisear 31; Gluttony; ; 6; ; Flamethrower, Focus Blast, Round, Crunch|Simipour 31; Gluttony; ; 6; ; Waterfall, Rock Slide, Round, Crunch
+65|Ace Trainer Adelbert|Lucario 31; ; ; 16; ; 
+280|Owner Yannick|Zangoose 31; ; ; 6; ; Thunder Punch, Quick Attack, Shadow Claw, Protect|Zangoose 31; ; ; 6; ; Ice Punch, Quick Attack, X-Scissor, Poison Jab|Zangoose 31; ; ; 6; ; Fire Punch, Quick Attack, Brick Break, Rock Slide
+457|Garçon Georges|Shuckle 31; Sturdy; ; 6; ; Toxic, Bulldoze, Bide, Protect|Pidgeot 31; Keen Eye; ; 6; ; Toxic, Fly, Protect|Dugtrio 31; Arena Trap; ; 6; ; Toxic, Dig, Protect
+456|Garçon Georges|Shuckle 31; Sturdy; ; 6; ; Toxic, Bulldoze, Bide, Protect|Pidgeot 31; Keen Eye; ; 6; ; Toxic, Fly, Protect|Dugtrio 31; Arena Trap; ; 6; ; Toxic, Dig, Protect
+298|Chef Albern|Simisage 31; Gluttony; ; 6; ; Seed Bomb, Shadow Claw, Round, Crunch|Simisear 31; Gluttony; ; 6; ; Flamethrower, Focus Blast, Round, Crunch|Simipour 31; Gluttony; ; 6; ; Waterfall, Rock Slide, Round, Crunch
+286|Waitress Talia|Mantine 31; ; ; 6; ; Air Slash, Water Pulse, Protect, Wide Guard|Emolga 31; ; ; 6; ; Air Slash, Spark|Sigilyph 31; ; ; 6; ; Air Slash, Psybeam
+486|Driver Clarence|Sandile 33; ; ; 0; ; 
+489|Driver Wheeler|Sandile 33; ; ; 0; ; 
+488|Driver Hansom|Sandile 33; ; ; 0; ; 
+487|Driver Hackney|Sandile 33; ; ; 0; ; 
+485|Driver Coupe|Sandile 33; ; ; 0; ; 
+156|Fairy Tale Girl Imogen|Floette 33; ; ; 0; ; |Slurpuff 35; ; ; 0; ; 
+461|Schoolboy Arno|Pachirisu 34; ; ; 20; ; 
+571|Beauty Cassandra|Roselia 34; Poison Point; ; 8; ; Ingrain, Giga Drain, Leech Seed, Toxic
+467|Poké Fan Abigail|Minun 34; ; ; 0; ; 
+469|Poké Fan Tara|Pikachu 34; ; ; 0; ; 
+462|Schoolboy Sherlock|Stunfisk 34; ; ; 20; ; 
+572|Beauty Aimee|Fletchinder 34; Flame Body; ; 8; ; Flame Charge, Quick Attack
+570|Beauty Anais|Seadra 34; Sniper; ; 8; ; Brine, Twister, Focus Energy
+157|Hex Maniac Anina|Litwick 34; ; ; 0; ; |Haunter 34; ; ; 0; ; 
+158|Pokémon Ranger Melina|Arbok 35; ; ; 16; ; |Pyroar 37; ; ; 16; ; 
+160|Pokémon Ranger Reed|Poliwhirl 35; ; ; 16; ; |Loudred 34; ; ; 16; ; |Fraxure 36; ; ; 16; ; 
+586|Pokémon Trainer Serena|Meowstic 35; Keen Eye; ; 22; ; Psychic, Fake Out, Disarming Voice, Light Screen|Absol 35; Super Luck; ; 22; ; Slash, Swords Dance, Quick Attack, Bite|Chesnaught 37; Overgrow; ; 22; ; Seed Bomb, Bite
+585|Pokémon Trainer Serena|Meowstic 35; Keen Eye; ; 22; ; Psychic, Fake Out, Disarming Voice, Light Screen|Absol 35; Super Luck; ; 22; ; Slash, Swords Dance, Quick Attack, Bite|Greninja 37; Torrent; ; 22; ; Water Shuriken, Quick Attack
+334|Pokémon Trainer Calem|Meowstic 35; Keen Eye; ; 22; ; Psychic, Fake Out, Disarming Voice, Light Screen|Absol 35; Super Luck; ; 22; ; Slash, Swords Dance, Quick Attack, Bite|Chesnaught 37; Overgrow; ; 22; ; Seed Bomb, Bite
+333|Pokémon Trainer Calem|Meowstic 35; Keen Eye; ; 22; ; Psychic, Fake Out, Disarming Voice, Light Screen|Absol 35; Super Luck; ; 22; ; Slash, Swords Dance, Quick Attack, Bite|Greninja 37; Torrent; ; 22; ; Water Shuriken, Quick Attack
+466|Rising Star Helene|Manectric 35; ; ; 8; ; 
+465|Rising Star Nelly|Magneton 35; ; ; 8; ; 
+305|Team Flare Grunt|Mightyena 36; ; ; 0; ; |Golbat 36; ; ; 0; ; 
+159|Pokémon Ranger Alannah|Poliwhirl 36; ; ; 16; ; |Loudred 37; ; ; 16; ; |Fraxure 38; ; ; 16; ; 
+29|Ace Trainer Maxim|Electrode 36; ; ; 16; ; 
+315|Team Flare Grunt|Scraggy 36; ; ; 0; ; |Mightyena 36; ; ; 0; ; 
+28|Ace Trainer Mathis|Lanturn 36; ; ; 16; ; 
+605|Pokémon Trainer Calem|Meowstic 37; Keen Eye; ; 22; ; Psychic, Fake Out, Disarming Voice, Light Screen|Absol 37; Super Luck; ; 22; ; Slash, Swords Dance, Quick Attack, Bite|Greninja 39; Torrent; ; 22; ; Water Shuriken, Quick Attack
+316|Team Flare Grunt|Swalot 37; ; ; 0; ; 
+411|Fairy Tale Girl Alice|Klefki 37; ; ; 0; ; |Mawile 39; ; ; 0; ; 
+606|Pokémon Trainer Calem|Meowstic 37; Keen Eye; ; 22; ; Psychic, Fake Out, Disarming Voice, Light Screen|Absol 37; Super Luck; ; 22; ; Slash, Swords Dance, Quick Attack, Bite|Chesnaught 39; Overgrow; ; 22; ; Seed Bomb, Bite
+609|Pokémon Trainer Serena|Meowstic 37; Keen Eye; ; 22; ; Psychic, Fake Out, Disarming Voice, Light Screen|Absol 37; Super Luck; ; 22; ; Slash, Swords Dance, Quick Attack, Bite|Chesnaught 39; Overgrow; ; 22; ; Seed Bomb, Bite
+607|Pokémon Trainer Serena|Meowstic 37; Keen Eye; ; 22; ; Psychic, Fake Out, Disarming Voice, Light Screen|Absol 37; Super Luck; ; 22; ; Slash, Swords Dance, Quick Attack, Bite|Delphox 39; Blaze; ; 22; ; Mystical Fire, Psybeam
+423|Roller Skater Jet|Delcatty 37; ; ; 0; ; |Swanna 39; ; ; 0; ; 
+429|Pokémon Ranger Dean|Watchog 37; ; ; 16; ; |Swoobat 38; ; ; 16; ; |Seadra 39; ; ; 16; ; 
+608|Pokémon Trainer Serena|Meowstic 37; Keen Eye; ; 22; ; Psychic, Fake Out, Disarming Voice, Light Screen|Absol 37; Super Luck; ; 22; ; Slash, Swords Dance, Quick Attack, Bite|Greninja 39; Torrent; ; 22; ; Water Shuriken, Quick Attack
+306|Team Flare Grunt|Toxicroak 37; ; ; 0; ; 
+604|Pokémon Trainer Calem|Meowstic 37; Keen Eye; ; 22; ; Psychic, Fake Out, Disarming Voice, Light Screen|Absol 37; Super Luck; ; 22; ; Slash, Swords Dance, Quick Attack, Bite|Delphox 39; Blaze; ; 22; ; Mystical Fire, Psybeam
+410|Fairy Tale Girl Mahalyn|Dedenne 37; ; ; 0; ; |Aromatisse 39; ; ; 0; ; 
+248|Furisode Girl Blossom|Klefki 37; ; ; 1; ; |Kirlia 37; ; ; 1; ; |Granbull 37; ; ; 1; ; 
+380|Sky Trainer Gavin|Chimecho 37; ; ; 16; ; Yawn, Psywave, Safeguard, Echoed Voice|Vibrava 37; ; ; 16; ; Rock Slide, Supersonic, U-turn, Facade|Talonflame 39; ; ; 16; ; Flame Charge, Aerial Ace, Swords Dance, Me First
+396|Fisherman Wade|Poliwhirl 37; ; ; 0; ; |Poliwhirl 39; ; ; 0; ; 
+394|Fisherman Finn|Basculin 38; ; ; 0; ; |Basculin 38; ; ; 0; ; 
+384|Sky Trainer Clara|Emolga 38; ; ; 16; ; Volt Switch, Nuzzle, Acrobatics, U-turn|Swellow 40; ; ; 16; ; Aerial Ace, Double Team, Steel Wing, Return
+161|Pokémon Ranger Nash|Goomy 38; ; ; 16; ; 
+245|Furisode Girl Kali|Dedenne 38; ; ; 1; ; |Azumarill 38; ; ; 1; ; 
+363|Hex Maniac Carrie|Litwick 38; ; ; 0; ; |Duosion 38; ; ; 0; ; 
+430|Pokémon Ranger Silas|Quagsire 39; ; ; 16; ; |Beartic 39; ; ; 16; ; 
+389|Punk Guy Sid|Scrafty 39; ; ; 0; ; |Pawniard 39; ; ; 0; ; |Sharpedo 39; ; ; 0; ; 
+549|Pokémon Ranger Lee|Crawdaunt 39; ; ; 16; ; |Sandslash 39; ; ; 16; ; 
+364|Hex Maniac Osanna|Pumpkaboo 40; ; ; 0; ; 
+243|Furisode Girl Katherine|Slurpuff 40; ; ; 0; ; 
+250|Furisode Girl Linnea|Aromatisse 40; ; ; 1; ; 
+362|Hex Maniac Luna|Chimecho 40; ; ; 0; ; 
+413|Hiker Alain|Graveler 40; ; ; 0; ; |Graveler 41; ; ; 0; ; |Carbink 42; ; ; 0; ; 
+403|Mysterious Sisters Rune & Rime|Drifblim 40; ; ; 0; ; |Floette 40; ; ; 0; ; 
+404|Mysterious Sisters Achlys & Eos|Alakazam 40; ; ; 0; ; |Gardevoir 40; ; ; 0; ; 
+388|Punk Girl Jeanne|Seviper 40; ; ; 0; ; |Arbok 40; ; ; 0; ; 
+422|Roller Skater Olle|Manectric 40; ; ; 0; ; 
+390|Punk Guy Jacques|Skuntank 40; ; ; 0; ; |Crawdaunt 40; ; ; 0; ; 
+395|Fisherman Seward|Whiscash 40; ; ; 0; ; 
+392|Punk Girl Cecile|Liepard 40; ; ; 0; ; Assist, Fury Swipes, Torment, Sand Attack|Liepard 40; ; ; 0; ; Fake Out, Pursuit, Slash, Growl
+428|Pokémon Ranger Pedro|Vileplume 41; ; ; 16; ; 
+548|Pokémon Ranger Bjorn|Sliggoo 41; ; ; 16; ; 
+431|Pokémon Ranger Keith|Gabite 41; ; ; 16; ; 
+381|Sky Trainer Celso|Carnivine 41; ; ; 16; ; Leaf Tornado, Infestation, Payback, Toxic|Swanna 44; ; ; 16; ; Air Slash, Scald, Ice Beam, Aqua Ring
+418|Hiker Lorenzo|Diggersby 41; ; ; 0; ; |Onix 43; ; ; 0; ; 
+386|Sky Trainer Anila|Rotom 42; ; ; 16; ; Discharge, Dark Pulse, Shadow Ball, Confuse Ray|Butterfree 44; ; ; 16; ; Confide, Bug Buzz, Energy Ball, Psychic
+357|Ace Trainer Neil|Raichu 42; ; ; 16; ; |Golduck 42; ; ; 16; ; |Marowak 43; ; ; 16; ; 
+427|Punk Couple Zoya & Asa|Pangoro 42; ; ; 0; ; |Garbodor 42; ; ; 0; ; 
+391|Punk Guy Slater|Dunsparce 42; ; ; 0; ; Drill Run, Glare, Screech, Pursuit
+417|Hiker Mason|Boldore 42; ; ; 0; ; |Dugtrio 42; ; ; 0; ; 
+414|Hiker Delmon|Relicanth 42; ; ; 0; ; |Rhydon 42; ; ; 0; ; 
+367|Black Belt Alonzo|Scrafty 43; ; ; 7; ; High Jump Kick, Dragon Tail, Feint Attack|Throh 44; ; ; 7; ; Storm Throw, Revenge, Bulldoze, Rock Slide
+312|Team Flare Grunt|Mightyena 43; ; ; 0; ; |Toxicroak 45; ; ; 0; ; 
+320|Team Flare Grunt|Manectric 43; ; ; 0; ; |Scrafty 45; ; ; 0; ; 
+397|Battle Girl Kinsey|Sawk 43; ; ; 7; ; Counter, Low Sweep, Payback, Poison Jab|Mienshao 44; ; ; 7; ; Drain Punch, Rock Slide, Fake Out, Retaliate
+336|Pokémon Trainer Calem|Meowstic 44; Keen Eye; ; 22; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Flareon 44; Flash Fire; ; 22; ; Lava Plume, Bite, Quick Attack|Absol 44; Super Luck; ; 22; ; Slash, Swords Dance, Quick Attack, Night Slash|Greninja 46; Torrent; ; 22; ; Water Shuriken, Dark Pulse
+337|Pokémon Trainer Calem|Meowstic 44; Keen Eye; ; 22; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Vaporeon 44; Water Absorb; ; 22; ; Muddy Water, Aurora Beam, Quick Attack|Absol 44; Super Luck; ; 22; ; Slash, Swords Dance, Quick Attack, Night Slash|Chesnaught 46; Overgrow; ; 22; ; Seed Bomb, Brick Break
+416|Hiker Ross|Vibrava 44; ; ; 0; ; 
+588|Pokémon Trainer Serena|Meowstic 44; Keen Eye; ; 22; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Flareon 44; Flash Fire; ; 22; ; Lava Plume, Bite, Quick Attack|Absol 44; Super Luck; ; 22; ; Slash, Swords Dance, Quick Attack, Night Slash|Greninja 46; Torrent; ; 22; ; Water Shuriken, Dark Pulse
+589|Pokémon Trainer Serena|Meowstic 44; Keen Eye; ; 22; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Vaporeon 44; Water Absorb; ; 22; ; Muddy Water, Aurora Beam, Quick Attack|Absol 44; Super Luck; ; 22; ; Slash, Swords Dance, Quick Attack, Night Slash|Chesnaught 46; Overgrow; ; 22; ; Seed Bomb, Brick Break
+415|Hiker Brent|Probopass 44; ; ; 0; ; 
+372|Artist Salvador|Smeargle 44; ; ; 12; ; Air Slash, Power Gem, Dazzling Gleam, Flash Cannon
+379|Brains & Brawn Eoin & Wolf|Grumpig 44; ; ; 0; ; |Hariyama 46; ; ; 0; ; 
+592|Pokémon Trainer Serena|Meowstic 45; Keen Eye; ; 22; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Vaporeon 46; Water Absorb; ; 22; ; Muddy Water, Aurora Beam, Quick Attack|Absol 46; Super Luck; ; 22; ; Slash, Swords Dance, Quick Attack, Night Slash|Chesnaught 49; Overgrow; ; 22; ; Seed Bomb, Brick Break
+591|Pokémon Trainer Serena|Meowstic 45; Keen Eye; ; 22; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Flareon 46; Flash Fire; ; 22; ; Lava Plume, Bite, Quick Attack|Absol 46; Super Luck; ; 22; ; Slash, Swords Dance, Quick Attack, Night Slash|Greninja 49; Torrent; ; 22; ; Water Shuriken, Dark Pulse
+590|Pokémon Trainer Serena|Meowstic 45; Keen Eye; ; 22; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Jolteon 46; Volt Absorb; ; 22; ; Discharge, Double Kick, Quick Attack|Absol 46; Super Luck; ; 22; ; Slash, Swords Dance, Quick Attack, Night Slash|Delphox 49; Blaze; ; 22; ; Flamethrower, Psychic
+551|Team Flare Grunt|Golbat 45; ; ; 0; ; |Golbat 47; ; ; 0; ; 
+385|Sky Trainer Era|Cryogonal 45; ; ; 16; ; Ice Beam, Flash Cannon, Confuse Ray, Ice Shard
+340|Pokémon Trainer Calem|Meowstic 45; Keen Eye; ; 22; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Vaporeon 46; Water Absorb; ; 22; ; Muddy Water, Aurora Beam, Quick Attack|Absol 46; Super Luck; ; 22; ; Slash, Swords Dance, Quick Attack, Night Slash|Chesnaught 49; Overgrow; ; 22; ; Seed Bomb, Brick Break
+339|Pokémon Trainer Calem|Meowstic 45; Keen Eye; ; 22; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Flareon 46; Flash Fire; ; 22; ; Lava Plume, Bite, Quick Attack|Absol 46; Super Luck; ; 22; ; Slash, Swords Dance, Quick Attack, Night Slash|Greninja 49; Torrent; ; 22; ; Water Shuriken, Dark Pulse
+338|Pokémon Trainer Calem|Meowstic 45; Keen Eye; ; 22; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Jolteon 46; Volt Absorb; ; 22; ; Discharge, Double Kick, Quick Attack|Absol 46; Super Luck; ; 22; ; Slash, Swords Dance, Quick Attack, Night Slash|Delphox 49; Blaze; ; 22; ; Flamethrower, Psychic
+310|Team Flare Grunt|Swalot 45; ; ; 0; ; |Liepard 43; ; ; 0; ; 
+349|Team Flare Celosia|Manectric 46; ; ; 24; ; Thunderbolt, Quick Attack, Flamethrower, Thunder Wave|Drapion 48; ; ; 24; ; Night Slash, X-Scissor, Poison Jab, Acupressure
+365|Hex Maniac Melanie|Gardevoir 46; ; ; 1; ; 
+351|Team Flare Bryony|Liepard 46; ; ; 13; ; Fake Out, Sucker Punch, Taunt, Slash|Bisharp 48; ; ; 13; ; Night Slash, Iron Head, X-Scissor, Shadow Claw
+553|Team Flare Grunt|Golbat 46; ; ; 0; ; 
+368|Black Belt Kenji|Gurdurr 46; ; ; 7; ; Rock Slide, Low Kick, Chip Away
+366|Hex Maniac Arachna|Jynx 46; ; ; 1; ; 
+353|Ace Trainer Cordelia|Doublade 46; ; ; 16; ; 
+373|Psychic Ernest|Alakazam 46; ; ; 1; ; 
+398|Battle Girl Gabrielle|Medicham 46; ; ; 7; ; Energy Ball, Focus Blast, Psychic, Shadow Ball
+172|Psychic Arthur|Reuniclus 46; ; ; 1; ; 
+173|Psychic Johannes|Grumpig 46; ; ; 1; ; 
+171|Psychic Harry|Medicham 46; ; ; 1; ; 
+382|Sky Trainer Jeremy|Ninjask 46; ; ; 16; ; Baton Pass, Protect, X-Scissor, Slash|Drifblim 47; ; ; 16; ; Shadow Ball, Amnesia, Thunderbolt, Baton Pass|Flygon 50; ; ; 16; ; Dragon Claw, Stone Edge, Power-Up Punch, Steel Wing
+377|Worker Narek|Graveler 46; ; ; 0; ; |Graveler 47; ; ; 0; ; |Golem 48; ; ; 0; ; 
+375|Psychic Andrew|Medicham 46; ; ; 1; ; 
+374|Psychic Archibald|Chimecho 46; ; ; 1; ; 
+314|Team Flare Grunt|Houndoom 48; ; ; 0; ; 
+401|Battle Girl Hailey|Medicham 48; ; ; 7; ; Force Palm, Zen Headbutt|Hawlucha 51; ; ; 7; ; Steel Wing, U-turn, Flying Press, Retaliate
+421|Hiker Bergin|Boldore 48; ; ; 0; ; |Steelix 48; ; ; 0; ; 
+393|Youngster Jayden|Scolipede 48; ; ; 0; ; |Pinsir 48; ; ; 0; ; 
+409|Lass Sara|Granbull 48; ; ; 0; ; |Dedenne 48; ; ; 0; ; 
+369|Black Belt Yanis|Sawk 49; ; ; 7; ; Low Sweep, Rock Slide, Poison Jab, Earthquake|Pangoro 50; ; ; 7; ; Power-Up Punch
+400|Battle Girl Andrea|Throh 49; ; ; 7; ; Body Slam, Bulldoze, Storm Throw, Rock Slide|Conkeldurr 50; ; ; 7; ; Stone Edge, Hammer Arm, Poison Jab, Retaliate
+371|Black Belt Gunnar|Toxicroak 49; ; ; 7; ; Sludge Bomb, Focus Blast, Shadow Ball, Dark Pulse|Sawk 50; ; ; 7; ; Retaliate, Close Combat, Counter, Poison Jab
+322|Pokémon Trainer Shauna|Delcatty 49; Cute Charm; ; 22; ; Charm, Play Rough, Feint Attack, Return|Goodra 49; Sap Sipper; ; 22; ; Dragon Pulse, Sludge Wave, Body Slam, Earthquake|Chesnaught 51; Overgrow; ; 22; ; Brick Break, Seed Bomb, Spiky Shield
+323|Pokémon Trainer Shauna|Delcatty 49; Cute Charm; ; 22; ; Charm, Play Rough, Feint Attack, Return|Goodra 49; Sap Sipper; ; 22; ; Dragon Pulse, Sludge Wave, Body Slam, Earthquake|Delphox 51; Blaze; ; 22; ; Psychic, Mystical Fire, Calm Mind
+412|Fairy Tale Girl Lovelyn|Mr. Mime 49; ; ; 0; ; |Aromatisse 49; ; ; 0; ; |Azumarill 49; ; ; 0; ; 
+562|Battle Chatelaine Morgan|Mantyke 50; ; ; 12; ; |Gulpin 50; ; ; 12; ; |Deerling 50; ; ; 12; ; 
+561|Battle Chatelaine Dana|Cottonee 50; ; ; 12; ; |Magnemite 50; ; ; 12; ; |Swinub 50; ; ; 12; ; 
+560|Battle Chatelaine Evelyn|Finneon 50; ; ; 12; ; |Mankey 50; ; ; 12; ; 
+559|Battle Chatelaine Nita|Glameow 50; ; ; 12; ; 
+474|Team Flare Admin|Scrafty 50; ; ; 2; ; 
+475|Team Flare Admin|Liepard 50; ; ; 2; ; 
+361|Hex Maniac Josette|Pumpkaboo 50; ; ; 0; ; |Pumpkaboo 50; ; ; 0; ; 
+376|Worker Dimitri|Octillery 50; ; ; 0; ; 
+378|Worker Yusif|Probopass 50; ; ; 0; ; 
+387|Sky Trainer Sera|Noctowl 50; ; ; 16; ; Extrasensory, Air Slash, Hypnosis, Reflect|Aerodactyl 52; ; ; 16; ; Stone Edge, Ice Fang, Thunder Fang, Fire Fang
+471|Team Flare Admin|Mightyena 50; ; ; 2; ; 
+419|Hiker Orestes|Stunfisk 50; ; ; 0; ; 
+420|Hiker Aaron|Rhydon 50; ; ; 0; ; 
+434|Pokémon Ranger Ambre|Emolga 51; ; ; 16; ; |Grumpig 51; ; ; 16; ; 
+556|Poké Fan Roisin|Snubbull 51; ; ; 0; ; |Granbull 53; ; ; 0; ; 
+425|Rangers Fern & Lee|Nidoking 51; ; ; 16; ; |Nidoqueen 51; ; ; 16; ; 
+432|Pokémon Ranger Shinobu|Zangoose 51; ; ; 16; ; |Beartic 51; ; ; 16; ; 
+399|Battle Girl Justine|Mienshao 52; ; ; 7; ; Aura Sphere, Grass Knot, Fake Out, Bounce
+402|Swimmer ♀ Coral|Stunfisk 52; ; ; 0; ; 
+557|Fairy Tale Girl Wynne|Klefki 52; ; ; 0; ; |Azumarill 52; ; ; 0; ; 
+370|Black Belt Ricardo|Hariyama 52; ; ; 7; ; Fake Out, Earthquake, Smack Down, Force Palm
+405|Veteran Guy|Drapion 53; ; ; 24; ; Night Slash, Toxic, Venoshock, X-Scissor|Golurk 54; ; ; 24; ; Earthquake, Heavy Slam, Hammer Arm, Shadow Punch|Staraptor 57; ; ; 24; ; Brave Bird, Quick Attack, Close Combat, U-turn
+498|Schoolgirl Callie|Rapidash 53; ; ; 22; ; |Kingler 53; ; ; 22; ; |Leavanny 53; ; ; 22; ; 
+554|Twins Nana & Nina|Slurpuff 53; ; ; 0; ; |Aromatisse 53; ; ; 0; ; 
+496|Preschooler Natalie|Swinub 53; ; ; 22; ; |Bonsly 53; ; ; 22; ; 
+426|Rangers Ivy & Orrick|Tauros 53; ; ; 16; ; |Miltank 53; ; ; 16; ; 
+433|Pokémon Ranger Clementine|Alomomola 54; ; ; 16; ; 
+555|Poké Fan Corey|Dedenne 54; ; ; 0; ; 
+558|Hex Maniac Desdemona|Trevenant 54; ; ; 1; ; 
+406|Veteran Louis|Hippowdon 55; ; ; 24; ; Protect, Earthquake, Crunch, Yawn|Aurorus 57; ; ; 24; ; Protect, Ice Beam, Flash Cannon, Thunderbolt
+490|Driver Weaver|Krokorok 55; ; ; 0; ; 
+356|Ace Trainer Mireille|Sableye 55; ; ; 16; ; |Crustle 56; ; ; 16; ; 
+491|Driver Schaffer|Krokorok 55; ; ; 0; ; 
+497|Preschooler Lily|Igglybuff 55; ; ; 22; ; 
+492|Driver Wayne|Krokorok 55; ; ; 0; ; 
+493|Driver Cormick|Krokorok 55; ; ; 0; ; 
+494|Driver Cabot|Krokorok 55; ; ; 0; ; 
+528|Ace Trainer Bence|Steelix 56; ; ; 16; ; Earthquake, Iron Tail, Thunder Fang, Ice Fang|Electrode 56; ; ; 16; ; Light Screen, Thunder, Eerie Impulse, Screech|Kangaskhan 57; ; ; 16; ; Dizzy Punch, Crunch, Shadow Claw, Outrage
+500|Lumiose Gang Member Eris|Pangoro 56; Iron Fist; ; 22; ; |Bouffalant 56; Reckless; ; 22; ; 
+545|Hiker Corwin|Torkoal 56; ; ; 0; ; Lava Plume, Confide, Earthquake, Gyro Ball|Golem 56; ; ; 0; ; Stone Edge, Steamroller, Earthquake, Heavy Slam
+502|Lumiose Gang Member Nix|Druddigon 56; Rough Skin; ; 22; ; |Krookodile 56; Intimidate; ; 22; ; 
+536|Fairy Tale Girl Corinne|Azumarill 56; Huge Power; ; 0; ; Aqua Tail, Play Rough, Rollout, Brick Break|Florges 56; Flower Veil; ; 0; ; Petal Dance, Moonblast, Misty Terrain, Flash
+499|Schoolboy Macon|Spiritomb 56; ; ; 24; ; 
+531|Battle Girl Veronique|Hawlucha 57; ; ; 28; ; Acrobatics, Steel Wing, High Jump Kick, Poison Jab|Mienshao 58; ; ; 28; ; High Jump Kick, U-turn, Bounce, Fake Out
+530|Black Belt Ander|Pangoro 57; ; ; 28; ; Hammer Arm, Crunch, Rock Slide, Shadow Claw|Heracross 58; ; ; 28; ; Megahorn, Close Combat, Earthquake, Stone Edge
+594|Pokémon Trainer Serena|Meowstic 57; Keen Eye; ; 24; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Flareon 57; Flash Fire; ; 24; ; Lava Plume, Bite, Quick Attack|Altaria 58; Natural Cure; ; 24; ; Dragon Pulse, Dazzling Gleam, Confide|Absol 59; Super Luck; ; 24; ; Slash, Swords Dance, Quick Attack, Night Slash|Greninja 61; Torrent; ; 24; ; Water Shuriken, Dark Pulse, Ice Beam
+543|Pokémon Ranger Petra|Slowbro 57; ; ; 16; ; Surf, Psychic, Flamethrower, Ice Beam|Altaria 57; ; ; 16; ; Dazzling Gleam, Dragon Pulse, Roost, Sing
+424|Ace Duo Elina & Sean|Wailord 57; ; ; 16; ; |Vileplume 57; ; ; 16; ; 
+595|Pokémon Trainer Serena|Meowstic 57; Keen Eye; ; 24; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Vaporeon 57; Water Absorb; ; 24; ; Muddy Water, Aurora Beam, Quick Attack|Altaria 58; Natural Cure; ; 24; ; Dragon Pulse, Dazzling Gleam, Confide|Absol 59; Super Luck; ; 24; ; Slash, Swords Dance, Quick Attack, Night Slash|Chesnaught 61; Overgrow; ; 24; ; Seed Bomb, Brick Break, Body Slam
+342|Pokémon Trainer Calem|Meowstic 57; Keen Eye; ; 24; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Flareon 57; Flash Fire; ; 24; ; Lava Plume, Bite, Quick Attack|Altaria 58; Natural Cure; ; 24; ; Dragon Pulse, Dazzling Gleam, Confide|Absol 59; Super Luck; ; 24; ; Slash, Swords Dance, Quick Attack, Night Slash|Greninja 61; Torrent; ; 24; ; Water Shuriken, Dark Pulse, Ice Beam
+343|Pokémon Trainer Calem|Meowstic 57; Keen Eye; ; 24; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Vaporeon 57; Water Absorb; ; 24; ; Muddy Water, Aurora Beam, Quick Attack|Altaria 58; Natural Cure; ; 24; ; Dragon Pulse, Dazzling Gleam, Confide|Absol 59; Super Luck; ; 24; ; Slash, Swords Dance, Quick Attack, Night Slash|Chesnaught 61; Overgrow; ; 24; ; Seed Bomb, Brick Break, Body Slam
+544|Ace Trainer Michele|Magcargo 57; ; ; 16; ; Fire Blast, Earth Power, Ancient Power, Yawn|Scizor 58; ; ; 16; ; Bullet Punch, X-Scissor, Night Slash, Swords Dance
+504|Suspicious Child “???”|Whimsicott 57; Prankster; ; 24; ; |Mawile 57; Hyper Cutter; ; 24; ; |Granbull 57; Intimidate; ; 24; ; 
+546|Artist Vincent|Smeargle 58; ; ; 12; ; Thunder, Blizzard, Fire Blast, Hydro Pump
+547|Brains & Brawn Arman & Hugo|Medicham 58; ; ; 0; ; Brick Break, Zen Headbutt, Reflect, Light Screen|Gallade 60; ; ; 0; ; Leaf Blade, Night Slash, Psycho Cut, Swords Dance
+535|Hex Maniac Raziah|Gourgeist 58; ; ; 1; ; Phantom Force, Bullet Seed, Trick-or-Treat, Flamethrower
+534|Psychic William|Espeon 58; ; ; 1; ; Psychic, Psyshock, Future Sight, Dazzling Gleam
+533|Backpacker Farid|Haxorus 58; ; ; 0; ; Guillotine, Dragon Claw, Slash, Assurance
+360|Ace Trainer Evan|Chandelure 58; ; ; 16; ; Flamethrower, Shadow Ball, Confuse Ray
+503|Suspicious Woman “???”|Jellicent 58; Water Absorb; ; 24; ; |Volcarona 60; Flame Body; ; 24; ; 
+501|Lumiose Gang Member Sedna|Mandibuzz 58; Big Pecks; ; 24; ; 
+408|Veteran Trisha|Tyrantrum 59; ; ; 24; ; Crunch, Dragon Claw, Aerial Ace, Brick Break
+542|Pokémon Ranger Ralf|Crobat 59; ; ; 16; ; Air Slash, Cross Poison, X-Scissor, Double Team
+518|Lumiose Gang Member Nix|Druddigon 59; Rough Skin; ; 24; ; |Krookodile 61; Intimidate; ; 24; ; 
+529|Black Belt Markus|Machamp 60; ; ; 28; ; Cross Chop, Poison Jab, Earthquake, Stone Edge
+510|Scientist Sonia|Elgyem 60; ; ; 24; ; |Klinklang 60; ; ; 24; ; 
+505|Suspicious Lady “???”|Persian 60; Limber; ; 24; ; 
+516|Lumiose Gang Member Eris|Pangoro 60; Iron Fist; ; 24; ; |Bouffalant 60; Reckless; ; 24; ; 
+532|Battle Girl Sigrid|Medicham 60; ; ; 28; ; Fire Punch, Thunder Punch, Ice Punch, Zen Headbutt
+539|Veteran Inga|Talonflame 61; ; ; 24; ; Brave Bird, Flare Blitz, Quick Attack, Me First
+509|Scientist Ernst|Weezing 61; ; ; 24; ; |Heliolisk 59; ; ; 24; ; 
+506|Butler Chalmers|Braviary 62; ; ; 24; ; 
+517|Lumiose Gang Member Sedna|Mandibuzz 62; Big Pecks; ; 24; ; 
+508|Scientist Justus|Muk 62; ; ; 24; ; 
+290|Garçon Morris|Floatzel 63; ; ; 9; ; Quick Attack, Aqua Jet, Protect|Lucario 63; ; ; 9; ; Extreme Speed, Me First, Bullet Punch, Protect
+284|Owner Christophe|Qwilfish 63; Poison Point; ; 9; ; Aqua Tail, Venoshock, Confide, Protect|Ferrothorn 63; Iron Barbs; ; 9; ; Gyro Ball, Payback, Confide, Curse
+285|Owner Christophe|Audino 63; Klutz; ; 9; ; Entrainment, Pain Split, Dazzling Gleam, Protect|Alomomola 63; Healer; ; 9; ; Heal Pulse, Aqua Ring, Psychic, Scald|Amoonguss 63; Effect Spore; ; 9; ; Giga Drain, Spore, Ingrain, Feint Attack
+287|Waitress Paula|Exploud 63; Scrappy; ; 9; ; Echoed Voice|Aurorus 63; Refrigerate; ; 9; ; Echoed Voice
+288|Waitress Paula|Chatot 63; Keen Eye; ; 9; ; Echoed Voice|Exploud 63; Scrappy; ; 9; ; Echoed Voice|Aurorus 63; Refrigerate; ; 9; ; Echoed Voice
+289|Waitress Paula|Chatot 63; Keen Eye; ; 9; ; Echoed Voice|Exploud 63; Scrappy; ; 9; ; Echoed Voice|Aurorus 63; Refrigerate; ; 9; ; Echoed Voice
+291|Garçon Morris|Wobbuffet 63; ; ; 9; ; Counter, Mirror Coat, Safeguard, Destiny Bond|Milotic 63; ; ; 9; ; Mirror Coat, Hydro Pump, Blizzard, Dragon Pulse
+453|Owner Christophe|Audino 63; Klutz; ; 9; ; Entrainment, Pain Split, Dazzling Gleam, Protect|Alomomola 63; Healer; ; 9; ; Heal Pulse, Aqua Ring, Psychic, Scald
+292|Garçon Morris|Shieldon 63; ; ; 9; ; Metal Burst, Iron Head, Taunt, Protect|Wobbuffet 63; ; ; 9; ; Counter, Mirror Coat, Safeguard, Destiny Bond|Milotic 63; ; ; 9; ; Mirror Coat, Hydro Pump, Blizzard, Dragon Pulse
+293|Garçon Morris|Togekiss 63; ; ; 9; ; Extreme Speed, Follow Me, Protect|Floatzel 63; ; ; 9; ; Quick Attack, Aqua Jet, Protect|Lucario 63; ; ; 9; ; Extreme Speed, Me First, Bullet Punch, Protect
+507|Pokémon Trainer Malva|Pyroar 63; Rivalry; ; 24; ; Hyper Voice, Flamethrower, Wild Charge, Noble Roar
+283|Owner Christophe|Alomomola 63; Healer; ; 9; ; Heal Pulse, Aqua Ring, Psychic, Scald|Amoonguss 63; Effect Spore; ; 9; ; Giga Drain, Spore, Ingrain, Feint Attack
+452|Owner Christophe|Qwilfish 63; Poison Point; ; 9; ; Aqua Tail, Venoshock, Confide, Protect|Druddigon 63; Rough Skin; ; 9; ; Dragon Claw, Revenge, Confide, Taunt|Ferrothorn 63; Iron Barbs; ; 9; ; Gyro Ball, Payback, Confide, Curse
+512|Pokémon Trainer Essentia|Whimsicott 63; Prankster; ; 24; ; |Mawile 63; Hyper Cutter; ; 24; ; |Granbull 63; Intimidate; ; 24; ; 
+451|Garçon Morris|Togekiss 63; ; ; 9; ; Extreme Speed, Follow Me, Protect
+282|Owner Christophe|Druddigon 63; Rough Skin; ; 9; ; Dragon Claw, Revenge, Taunt, Confide|Ferrothorn 63; Iron Barbs; ; 9; ; Gyro Ball, Payback, Curse, Ingrain
+450|Garçon Morris|Shieldon 63; ; ; 9; ; Metal Burst, Iron Head, Taunt, Protect|Wobbuffet 63; ; ; 9; ; Counter, Mirror Coat, Safeguard, Destiny Bond|Milotic 63; ; ; 9; ; Mirror Coat, Hydro Pump, Blizzard, Dragon Pulse
+511|Pokémon Trainer Essentia|Jellicent 64; Water Absorb; ; 24; ; |Volcarona 66; Flame Body; ; 24; ; 
+281|Owner Kazu|Bronzong 65; ; ; 12; ; Trick Room, Extrasensory, Flash Cannon, Protect|Slowking 65; ; ; 12; ; Trick Room, Zen Headbutt, Scald, Brick Break|Cofagrigus 65; ; ; 12; ; Trick Room, Shadow Ball, Dark Pulse, Energy Ball
+296|Furisode Girl Thalassa|Politoed 65; Drizzle; ; 12; ; Hyper Voice, Scald, Protect, Ice Beam|Ludicolo 65; Rain Dish; ; 12; ; Giga Drain, Grass Knot, Protect, Rain Dance|Beartic 65; Swift Swim; ; 12; ; Icicle Crash, Rock Slide, Dive, Rain Dance
+295|Furisode Girl Cliantha|Hippowdon 65; Sand Stream; ; 12; ; Fire Fang, Thunder Fang, Protect, Crunch|Scizor 65; Technician; ; 12; ; Bullet Punch, Double Hit, X-Scissor, Sandstorm|Gliscor 65; Sand Veil; ; 12; ; Aerial Ace, Dig, Rock Slide, Sandstorm
+294|Furisode Girl Nerissa|Abomasnow 65; Snow Warning; ; 12; ; Blizzard, Energy Ball, Protect, Focus Blast|Froslass 65; Snow Cloak; ; 12; ; Blizzard, Thunderbolt, Shadow Ball, Hail|Mamoswine 65; Snow Cloak; ; 12; ; Ice Fang, Stone Edge, Earthquake, Hail
+574|Ace Trainer Anton|Weezing 65; ; ; 16; ; Sludge Bomb, Dark Pulse, Shadow Ball, Protect|Bronzong 65; Levitate; ; 16; ; Gravity, Imprison, Psychic, Grass Knot|Eelektross 66; ; ; 16; ; Gastro Acid, Thunderbolt, Flamethrower, Flash Cannon
+297|Furisode Girl Gwyneth|Ninetales 65; Drought; ; 12; ; Grudge, Heat Wave, Protect, Quick Attack|Tropius 65; Chlorophyll; ; 12; ; Tailwind, Air Slash, Solar Beam, Sunny Day|Cherrim 65; Flower Gift; ; 12; ; Seed Bomb, Return, Morning Sun, Sunny Day
+447|Furisode Girl Cliantha|Hippowdon 65; Sand Stream; ; 12; ; Fire Fang, Thunder Fang, Protect, Crunch|Scizor 65; Technician; ; 12; ; Bullet Punch, Double Hit, X-Scissor, Sandstorm|Gliscor 65; Sand Veil; ; 12; ; Aerial Ace, Dig, Rock Slide, Sandstorm
+441|Owner Kazu|Bronzong 65; ; ; 12; ; Trick Room, Extrasensory, Flash Cannon, Protect|Slowking 65; ; ; 12; ; Trick Room, Zen Headbutt, Scald, Brick Break|Cofagrigus 65; ; ; 12; ; Trick Room, Shadow Ball, Dark Pulse, Energy Ball
+440|Owner Kazu|Bronzong 65; ; ; 12; ; Trick Room, Extrasensory, Flash Cannon, Protect|Cofagrigus 65; ; ; 12; ; Trick Room, Shadow Ball, Dark Pulse, Energy Ball
+444|Furisode Girl Nerissa|Abomasnow 65; Snow Warning; ; 12; ; Blizzard, Energy Ball, Protect, Focus Blast|Mamoswine 65; Snow Cloak; ; 12; ; Ice Fang, Stone Edge, Earthquake, Hail
+445|Furisode Girl Nerissa|Abomasnow 65; Snow Warning; ; 12; ; Blizzard, Energy Ball, Protect, Focus Blast|Froslass 65; Snow Cloak; ; 12; ; Blizzard, Thunderbolt, Shadow Ball, Hail|Mamoswine 65; Snow Cloak; ; 12; ; Ice Fang, Stone Edge, Earthquake, Hail
+446|Furisode Girl Cliantha|Hippowdon 65; Sand Stream; ; 12; ; Fire Fang, Thunder Fang, Protect, Crunch|Gliscor 65; Sand Veil; ; 12; ; Aerial Ace, Dig, Rock Slide, Sandstorm
+448|Furisode Girl Thalassa|Politoed 65; Drizzle; ; 12; ; Hyper Voice, Scald, Protect, Ice Beam|Beartic 65; Swift Swim; ; 12; ; Icicle Crash, Rock Slide, Dive, Rain Dance
+449|Furisode Girl Thalassa|Politoed 65; Drizzle; ; 12; ; Hyper Voice, Scald, Protect, Ice Beam|Ludicolo 65; Rain Dish; ; 12; ; Giga Drain, Grass Knot, Protect, Rain Dance|Beartic 65; Swift Swim; ; 12; ; Icicle Crash, Rock Slide, Dive, Rain Dance
+443|Furisode Girl Gwyneth|Ninetales 65; Drought; ; 12; ; Grudge, Heat Wave, Protect, Quick Attack|Tropius 65; Chlorophyll; ; 12; ; Tailwind, Air Slash, Solar Beam, Sunny Day|Cherrim 65; Flower Gift; ; 12; ; Seed Bomb, Return, Morning Sun, Sunny Day
+442|Furisode Girl Gwyneth|Ninetales 65; Drought; ; 12; ; Grudge, Heat Wave, Protect, Quick Attack|Tropius 65; Chlorophyll; ; 12; ; Tailwind, Air Slash, Solar Beam, Sunny Day
+513|Pokémon Trainer Essentia|Persian 66; Limber; ; 24; ; 
+600|Pokémon Trainer Serena|Meowstic 66; Keen Eye; ; 24; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Flareon 66; Flash Fire; ; 24; ; Fire Blast, Bite, Quick Attack|Altaria 67; Natural Cure; ; 24; ; Dragon Pulse, Dazzling Gleam, Confide|Clefable 68; Magic Guard; ; 24; ; Moonblast, Meteor Mash, Focus Blast, Sing|Absol 68; Super Luck; ; 24; ; Slash, Swords Dance, Quick Attack, Night Slash|Greninja 70; Torrent; ; 24; ; Hydro Pump, Dark Pulse, Ice Beam
+599|Pokémon Trainer Serena|Meowstic 66; Keen Eye; ; 24; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Jolteon 66; Volt Absorb; ; 24; ; Thunder, Double Kick, Quick Attack|Altaria 67; Natural Cure; ; 24; ; Dragon Pulse, Dazzling Gleam, Confide|Clefable 68; Magic Guard; ; 24; ; Moonblast, Meteor Mash, Focus Blast, Sing|Absol 68; Super Luck; ; 24; ; Slash, Swords Dance, Quick Attack, Night Slash|Delphox 70; Blaze; ; 24; ; Psychic, Fire Blast, Shadow Ball
+495|Driver Carter|Krookodile 66; ; ; 0; ; 
+521|Pokémon Trainer Calem|Meowstic 66; Keen Eye; ; 24; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Vaporeon 66; Water Absorb; ; 24; ; Hydro Pump, Aurora Beam, Quick Attack|Altaria 67; Natural Cure; ; 24; ; Dragon Pulse, Dazzling Gleam, Confide|Clefable 68; Magic Guard; ; 24; ; Moonblast, Meteor Mash, Focus Blast, Sing|Absol 68; Super Luck; ; 24; ; Slash, Swords Dance, Quick Attack, Night Slash|Chesnaught 70; Overgrow; ; 24; ; Wood Hammer, Brick Break, Body Slam
+520|Pokémon Trainer Calem|Meowstic 66; Keen Eye; ; 24; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Flareon 66; Flash Fire; ; 24; ; Fire Blast, Bite, Quick Attack|Altaria 67; Natural Cure; ; 24; ; Dragon Pulse, Dazzling Gleam, Confide|Clefable 68; Magic Guard; ; 24; ; Moonblast, Meteor Mash, Focus Blast, Sing|Absol 68; Super Luck; ; 24; ; Slash, Swords Dance, Quick Attack, Night Slash|Greninja 70; Torrent; ; 24; ; Hydro Pump, Dark Pulse, Ice Beam
+519|Pokémon Trainer Calem|Meowstic 66; Keen Eye; ; 24; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Jolteon 66; Volt Absorb; ; 24; ; Thunder, Double Kick, Quick Attack|Altaria 67; Natural Cure; ; 24; ; Dragon Pulse, Dazzling Gleam, Confide|Clefable 68; Magic Guard; ; 24; ; Moonblast, Meteor Mash, Focus Blast, Sing|Absol 68; Super Luck; ; 24; ; Slash, Swords Dance, Quick Attack, Night Slash|Delphox 70; Blaze; ; 24; ; Psychic, Fire Blast, Shadow Ball
+601|Pokémon Trainer Serena|Meowstic 66; Keen Eye; ; 24; ; Psychic, Fake Out, Disarming Voice, Shadow Ball|Vaporeon 66; Water Absorb; ; 24; ; Hydro Pump, Aurora Beam, Quick Attack|Altaria 67; Natural Cure; ; 24; ; Dragon Pulse, Dazzling Gleam, Confide|Clefable 68; Magic Guard; ; 24; ; Moonblast, Meteor Mash, Focus Blast, Sing|Absol 68; Super Luck; ; 24; ; Slash, Swords Dance, Quick Attack, Night Slash|Chesnaught 70; Overgrow; ; 24; ; Wood Hammer, Brick Break, Body Slam
+514|Pokémon Trainer Essentia|Crobat 68; Inner Focus; ; 24; ; |Malamar 70; Contrary; ; 24; ; 
+515|Pokémon Trainer Essentia|Crobat 73; Inner Focus; ; 24; ; |Malamar 75; Contrary; ; 24; ; 

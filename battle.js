@@ -1,10 +1,10 @@
 /* The team overlay (bottom right, every page): your six Pokémon and their moves per generation, saved in localStorage["livingdex:team"],
    and who to use against each of a trainer's Pokémon. Shows up in the trainer pop-ups (popup(), called by openTeam() in walkthrough.js),
    in the walkthrough's boss tables ([data-boss]) and for any trainer or Pokémon typed into the overlay's search.
-   Data: builder-gen{N}.js (stats, types, moves) and trainers-gen{3,4,5}.js (tools/battle/make.py). */
+   Data: builder-gen{N}.js (stats, types, moves) and trainers-gen{3..6}.js (tools/battle: make.py, and xy.py for X and Y). */
 (function () {
   "use strict";
-  var KEY = "livingdex:team", VER = "?v=2", HAS = { 3: 1, 4: 1, 5: 1 };   // raise VER when the trainer data changes
+  var KEY = "livingdex:team", VER = "?v=2", HAS = { 3: 1, 4: 1, 5: 1, 6: 1 };   // raise VER when the trainer data changes
   var SPR = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/";
   // Natures in the games' own order: n / 5 is the raised stat, n % 5 the lowered one
   var NATURE = "Hardy Lonely Brave Adamant Naughty Bold Docile Relaxed Impish Lax Timid Hasty Serious Jolly Naive Modest Mild Quiet Bashful Rash Calm Gentle Sassy Careful Quirky".split(" ");
@@ -113,11 +113,20 @@
     var g = G(), i = idx(x.i); if (i == null) return null; var m = D.mon[i];
     return { n: m[2], id: m[0], y: m[3], w: m[6], a: m[5][x.a || 0] || m[5][0] || "", l: x.l, s: window.Builder.stats(m, x.l, "Hardy", 15, g.vg === 24), m: x.v.map(function (n) { return n && mv(g, n); }).filter(Boolean), e: x };
   }
-  function mode() { return +gen < 6 ? T().it || 0 : 0; }   // 0: healing items allowed, 1: none during battles, 2: none in the League either
-  function mine() { return T().m.filter(Boolean).map(fighter).filter(function (x) { return x && x.m.length; }); }
-  function foe(g, i, level, iv, nat, slotNo, moves) {
-    var m = D.mon[i], ab = m[5][slotNo === 3 ? m[5].length - 1 : slotNo === 2 ? 1 : 0] || m[5][0] || "";
-    return { n: m[2], id: m[0], y: m[3], w: m[6], a: ab, l: level, s: window.Builder.stats(m, level, NATURE[nat] || "Hardy", iv, g.vg === 24), names: moves || natural(g, i, level), get m() { return this.names.map(function (n) { return mv(g, n); }).filter(Boolean); } };
+  function mode() { return +gen < 7 ? T().it || 0 : 0; }   // 0: healing items allowed, 1: none during battles, 2: none in the League either
+  function free() { return +gen === 5 || +gen === 6; }   // the Elite Four can be fought in any order
+  // Sky Battles (X and Y): only Pokémon that fly or float, minus the ones the games leave out, and no moves that need the ground
+  var sky = false, GROUNDED = "|Archen|Chatot|Delibird|Dodrio|Doduo|Ducklett|Farfetch’d|Fletchling|Gengar|Hawlucha|Hoothoot|Murkrow|Natu|Pidgey|Pidove|Rufflet|Shaymin (Sky)|Spearow|Starly|Taillow|Vullaby|",
+    LOWMOVES = "|Body Slam|Bulldoze|Dig|Dive|Earth Power|Earthquake|Fire Pledge|Fissure|Flying Press|Frenzy Plant|Geomancy|Grass Knot|Grass Pledge|Heat Crash|Heavy Slam|Land's Wrath|Magnitude|Muddy Water|Seismic Toss|Slam|Smack Down|Stomp|Surf|Thousand Arrows|Thousand Waves|Water Pledge|";
+  function mine() {
+    var L = T().m.filter(Boolean).map(fighter).filter(Boolean);
+    if (sky) L = L.filter(function (x) { x.m = x.m.filter(function (m) { return LOWMOVES.indexOf("|" + m[0] + "|") < 0; }); return (x.y.indexOf(2) >= 0 || x.a === "levitate") && GROUNDED.indexOf("|" + x.n + "|") < 0; });
+    return L.filter(function (x) { return x.m.length; });
+  }
+  function foe(g, i, level, iv, nat, slotNo, moves, mega) {   // mega: [name, sprite id, types, base stats, ability], used from the start
+    var m = D.mon[i]; if (mega) { m = m.slice(); m[2] = mega[0]; m[0] = mega[1]; m[3] = mega[2]; m[4] = mega[3]; m[5] = [mega[4]]; slotNo = 1; }
+    var ab = m[5][slotNo === 3 ? m[5].length - 1 : slotNo === 2 ? 1 : 0] || m[5][0] || "";
+    return { n: m[2], id: m[0], y: m[3], w: m[6], a: ab, l: level, s: window.Builder.stats(m, level, NATURE[nat] || "Hardy", iv, g.vg === 24), base: i, mega: !!mega, names: moves || natural(g, i, level), get m() { return this.names.map(function (n) { return mv(g, n); }).filter(Boolean); } };
   }
   // The trainer's Pokémon as fighters. "Class Name (double battle): Species Lv, ..." is how the walkthrough's maps name a trainer.
   function party(text, X) {
@@ -128,7 +137,7 @@
   function levels(text) { return text.slice(text.indexOf(": ") + 2).split(", ").map(function (s) { return +/(\d+)$/.exec(s)[1]; }); }
   function team(t, name, X) {
     var g = game(name), lv = levels(t[0]);
-    var P = t[3].map(function (p, k) { return foe(g, byId(p[0]), lv[k], p[1], p[2], p[3], p[4] && p[4].map(function (n) { return X.moves[n]; })); });
+    var P = t[3].map(function (p, k) { return foe(g, byId(p[0]), lv[k], p[1], p[2], p[3], p[4] && p[4].map(function (n) { return X.moves[n]; }), p[5]); });
     P.shop = shop(name, t[4]); P.badges = t[4]; P.game = name; return P;
   }
   function strong(f) {   // types its attacks hit for double damage
@@ -157,7 +166,7 @@
   function fill() {
     if (!shown || !shown.party) return;
     var X = (window.TRAINERS || {})[gen], me = shown, L = mine().length && mode() === 2 && X && !shown.own ? group(shown.text, X) : null;
-    if (!L) return paint(mine().length ? fight(shown.party, false) : null);
+    if (!L) { sky = /^Sky Trainer/.test(shown.text); try { paint(mine().length ? fight(shown.party, false) : null); } finally { sky = false; } return; }
     var b = shown.el.querySelector(".bt-note"); if (b) b.textContent = "Working out the whole League without items…";
     league(L, X, function (Rn) { if (shown !== me || !me.el.isConnected) return; var q = Rn.order.indexOf(L.indexOf(me.text)); paint(q >= 0 ? Rn.fights[q] : { lost: true, S: [], items: [], P: me.party }, Rn, q); });
   }
@@ -171,8 +180,10 @@
     });
     var n = el.querySelector(".bt-note"); if (!n) { n = document.createElement("p"); n.className = "bt-note"; el.appendChild(n); }
     var fx = el.querySelector(".bt-fix"); if (fx) fx.remove();
-    if (Rn ? Rn.lost : F && hard(F)) advise(el, Rn ? every(Rn) : shown.party, false, Rn || F, null, Rn);
-    n.innerHTML = have ? (Rn ? (Rn.lost ? runLost(Rn) + " " : +gen === 5 ? "<b>Best order for the League:</b> " + inOrder(Rn, Rn.order) + ". " : "") + (q > 0 ? "This is fight " + (q + 1) + ": HP and PP carry over from the ones before. " : "") + (q >= 0 ? line(F) : "") : "") + (Rn ? "" : F.lost ? lostText(F) + " " : F.items.length ? "Healing items to use: " + say(F.items) + ". " : "") + (Rn || F.lost ? "" : line(F)) + (shown.party.length > 1 && !F.lost ? +gen > 5 ? "The order its Pokémon come out is a guess from Black 2's rules: nobody has read the later games' code. " : "The order its Pokémon come out follows the game's own rules and depends on who you have on the field, so it can change if you fight differently. " : "") + (q > 0 ? "" : "Starts from full HP and PP. ") + "Estimates for average IVs, no EVs, a neutral Nature and no PP Ups." : '<button type="button" class="way-btn" data-bt="open">Add your team</button> to see who to use.';
+    if (!sky && (Rn ? Rn.lost : F && hard(F))) advise(el, Rn ? every(Rn) : shown.party, false, Rn || F, null, Rn);
+    n.innerHTML = have ? (Rn ? (Rn.lost ? runLost(Rn) + " " : free() ? "<b>Best order for the League:</b> " + inOrder(Rn, Rn.order) + ". " : "") + (q > 0 ? "This is fight " + (q + 1) + ": HP and PP carry over from the ones before. " : "") + (q >= 0 ? line(F) : "") : "") + (Rn ? "" : F.lost ? lostText(F) + " " : F.items.length ? "Healing items to use: " + say(F.items) + ". " : "") + (Rn || F.lost ? "" : line(F)) + (shown.party.length > 1 && !F.lost ? +gen > 5 ? "The order its Pokémon come out is a guess from Black 2's rules: nobody has read the later games' code. " : "The order its Pokémon come out follows the game's own rules and depends on who you have on the field, so it can change if you fight differently. " : "") + (q > 0 ? "" : "Starts from full HP and PP. ") + "Estimates for average IVs, no EVs, a neutral Nature and no PP Ups." : '<button type="button" class="way-btn" data-bt="open">Add your team</button> to see who to use.';
+    if (sky) n.innerHTML = "<b>Sky Battle:</b> only Pokémon that fly or float can take part, and moves like Surf or Earthquake can't be used. It's optional. " + (have || !T().m.some(Boolean) ? n.innerHTML : "Nobody in your team can.");
+    if (+gen === 6 && !shown.own) n.innerHTML += ' Trainer data: the community\u2019s <a href="https://docs.google.com/spreadsheets/d/1flpjsAVSKy-x4SPxu8eRNA0ssFxvW7LihTYhw2Xu76g/" target="_blank" rel="noopener">X/Y Sheets</a>; a few Natures and movesets are missing there, so those use a neutral Nature or the last moves learned by leveling up.';
     var sf = el.querySelector(".bt-state"); if (sf) sf.remove(); if (Rn && q >= 0 && q < 4) { sf = document.createElement("div"); sf.className = "bt-state bt-heal"; sf.innerHTML = state(F); el.insertBefore(sf, n); }
     window.dispatchEvent(new Event("resize"));   // the pop-up places itself again
   }
@@ -198,7 +209,7 @@
   // Healing items on sale by then, by badges: [name, HP it restores (Revive: half), price, badges]. Read from the games' shop lists; the
   // six stock levels of Platinum and Black 2 open at 0, 1, 3, 5, 7 and 8 badges, Hoenn's and Kanto's shops with the towns they are in.
   function stock(sup, hyp, max, rev) { return [["Potion", 20, 300, 0], ["Super Potion", 50, 700, sup], ["Hyper Potion", 200, 1200, hyp], ["Max Potion", 9999, 2500, max], ["Revive", 0, 1500, rev]]; }
-  var SHOPS = { "Emerald": stock(0, 5, 5, 3), "Ruby, Sapphire": stock(0, 5, 5, 3), "FireRed": stock(1, 4, 8, 3), "Platinum": stock(1, 5, 7, 3), "Black 2, White 2": stock(1, 3, 7, 3) };
+  var SHOPS = { "Emerald": stock(0, 5, 5, 3), "Ruby, Sapphire": stock(0, 5, 5, 3), "FireRed": stock(1, 4, 8, 3), "Platinum": stock(1, 5, 7, 3), "Black 2, White 2": stock(1, 3, 7, 3), "X, Y": stock(1, 2, 4, 2) };
   function shop(name, badges) { return badges >= 0 && SHOPS[name] ? SHOPS[name].filter(function (x) { return x[3] <= badges; }) : []; }
   function worth(x) { return 1 + x[2] / 3000; }   // what using one item counts for: fewer items first, then cheaper ones
   function heals(S, need) { var h = S.filter(function (x) { return x[1]; }); return h.filter(function (x) { return x[1] >= need; })[0] || h[h.length - 1]; }
@@ -245,6 +256,7 @@ var late = t === 14 ? 9 : t === 7 ? 7 : -1;   // listed last for Ice and Ghost a
   // The next Pokémon after a knockout. L: who's left, in party order; me: my Pokémon on the field; F: the one that fainted; mv: the move that did it.
   function sendOut(P, L, me, F, mv) {
     var g = +gen, bad = {}, pick, top;
+    if (L.length > 1) L = L.filter(function (k) { return !P[k].mega; });   // the one that Mega Evolves is kept for last
     if (L.length < 2) return L[0];
     if (g > 4) return byPower(P, L, me)[0];
     for (;;) {   // the best match-up that also has a super effective move
@@ -455,7 +467,7 @@ var late = t === 14 ? 9 : t === 7 ? 7 : -1;   // listed last for Ice and Ghost a
   var runs = {};   // finished runs by team and opponents
   function league(texts, X, cb) {
     var key = gen + JSON.stringify(T().m) + texts.join("|"), g = gen; if (runs[key]) return cb(runs[key]);
-    var Ps = texts.map(function (t) { return party(t, X); }), J = journey(Ps, mine(), { free: +gen === 5, keep: 3, wide: 90 });
+    var Ps = texts.map(function (t) { return party(t, X); }), J = journey(Ps, mine(), { free: free(), keep: 3, wide: 90 });
     (function go() {
       if (g !== gen || key !== gen + JSON.stringify(T().m) + texts.join("|")) return;   // changed meanwhile
       var t0 = Date.now(); while (Date.now() - t0 < 25) if (J.step()) { var r = J.out; r.texts = texts; r.Ps = Ps; runs = {}; runs[key] = r; return cb(r); }
@@ -553,7 +565,7 @@ var late = t === 14 ? 9 : t === 7 ? 7 : -1;   // listed last for Ice and Ghost a
             "<h4>Battle plan: " + who + ", fight " + (q + 1) + " of 5</h4>" + (line(F) ? "<p>" + line(F) + "</p>" : "") + (q < 4 ? state(F) : "");
         });
         var up = Rn.lost ? 0 : Rn.fights[4].hp.filter(function (x) { return x > 0; }).length;
-        top.innerHTML = "<h4>The whole League without items</h4><p>" + (Rn.lost ? runLost(Rn) : "Your team should make it, with " + up + " of " + Rn.team.length + " Pokémon still standing at the end.") + (+gen === 5 && !Rn.lost ? " <b>Best order:</b> " + inOrder(Rn, Rn.order) + "." : "") +
+        top.innerHTML = "<h4>The whole League without items</h4><p>" + (Rn.lost ? runLost(Rn) : "Your team should make it, with " + up + " of " + Rn.team.length + " Pokémon still standing at the end.") + (free() && !Rn.lost ? " <b>Best order:</b> " + inOrder(Rn, Rn.order) + "." : "") +
           '</p><p class="small muted">HP, fainted Pokémon and PP carry over from fight to fight. Estimates at average damage, average IVs, no EVs and no PP Ups. Critical hits, status problems and the opponents\' own healing aren\'t counted, so aim for some room to spare.</p>';
         if (Rn.lost) advise(top, every(Rn), false, Rn, null, Rn);
       });
@@ -736,7 +748,7 @@ var late = t === 14 ? 9 : t === 7 ? 7 : -1;   // listed last for Ice and Ghost a
       var n = {}, L = res.slice().sort(function (a, b) { return a.min - b.min; }).filter(function (r) { n[r.t] = (n[r.t] || 0) + 1; return n[r.t] <= (r.t === "swap" ? 3 : 2) || r.keep; });
       var more = B ? B.filter(function (b) { return !b.seen || !res.some(function (r) { return r.b === b; }); }) : [];
       el.innerHTML = "<h4>Quickest ways to fix it</h4>" + (L.length ? "<ol>" + L.map(function (r) {
-        return "<li><p>" + r.html + ' <span class="bt-min">' + mins(r.min) + '</span></p><p class="small">' + r.how + "</p>" + (r.once ? '<p class="small bt-once">' + r.once + "</p>" : "") + '<p class="small muted">Then you should ' + (Rn ? "get through the whole League" + (+gen === 5 ? " (" + inOrder(Rn, r.F.order) + ")" : "") + " " : "win ") + (r.F.items.length ? "with " + say(r.F.items) + " in the battle" : "without items") + ".</p></li>";
+        return "<li><p>" + r.html + ' <span class="bt-min">' + mins(r.min) + '</span></p><p class="small">' + r.how + "</p>" + (r.once ? '<p class="small bt-once">' + r.once + "</p>" : "") + '<p class="small muted">Then you should ' + (Rn ? "get through the whole League" + (free() ? " (" + inOrder(Rn, r.F.order) + ")" : "") + " " : "win ") + (r.F.items.length ? "with " + say(r.F.items) + " in the battle" : "without items") + ".</p></li>";
       }).join("") + "</ol>" : done ? "<p>Nothing I tried is enough on its own" + (F0.lost ? "" : ", so bring the items") + ".</p>" : "") + (done ? "" : '<p class="muted">Still looking…</p>') +
         (done && B ? B.length ? more.length ? '<p class="small"><label>Try another one you\'ve collected: <select data-try="1"><option value="">Pick one</option>' + more.slice().sort(function (a, b) { return D.mon[a.i][2] < D.mon[b.i][2] ? -1 : 1; }).map(function (b) { return '<option value="' + b.slug + '">' + esc(D.mon[b.i][2]) + "</option>"; }).join("") + '</select></label> <span class="bt-say"></span></p>' : "" : '<p class="small muted">Mark Pokémon as collected in the <a href="#gen' + gen + '/tracker">Tracker</a> to get swap ideas too.</p>' : "") +
         (done ? '<p class="small muted">Times are rough: 0.6 min a wild battle, no Exp. Share or Lucky Egg. Type the real level of a boxed Pokémon and the order updates. If you evolve one from your living dex, its slot is empty again.</p>' : "");
@@ -773,7 +785,7 @@ var late = t === 14 ? 9 : t === 7 ? 7 : -1;   // listed last for Ice and Ghost a
   }
   function show(text, P) {
     var def = []; P.forEach(function (f) { def.push(f.s[2], f.s[4]); });
-    window.Walkthrough.openTeam(text, P.map(function (f) { return [String(f.id), f.y.map(function (y) { return D.types[y]; }).join("/"), weak(f), evs(f, byId(f.id))]; }), def, document.documentElement);
+    window.Walkthrough.openTeam(text, P.map(function (f) { return [String(f.id), f.y.map(function (y) { return D.types[y]; }).join("/"), weak(f), evs(f, f.base)]; }), def, document.documentElement);
     popup(document.querySelector(".wm-team[open]"), text, P);
   }
   function own(q) {   // "Garchomp 62, Togekiss 60": any Pokémon and its level
@@ -822,7 +834,7 @@ var late = t === 14 ? 9 : t === 7 ? 7 : -1;   // listed last for Ice and Ghost a
   }
   function page() {
     var t = T(), g = G(), x = t.m[slot], i = x ? idx(x.i) : null, s = "", k, q = (box.querySelector(".mt-find") || {}).value || "";
-    s += '<div class="mt-h"><b>My team</b>' + (D.games.length > 1 ? '<select data-bt="game" aria-label="Game">' + D.games.map(function (y, n) { return '<option value="' + n + '"' + (y === g ? " selected" : "") + ">" + esc(y.n) + "</option>"; }).join("") + "</select>" : "<span>" + esc(g.n) + "</span>") + '<button type="button" class="iconbtn" data-bt="close" aria-label="Close my team">✕</button></div>' + (+gen < 6 ? '<label class="mt-it">Healing items <select data-bt="items">' + ["Allowed", "None in battles", "None, League too"].map(function (n, k) { return '<option value="' + k + '"' + (k === (t.it || 0) ? " selected" : "") + ">" + n + "</option>"; }).join("") + "</select></label>" : "") + '<div class="mt-row">';
+    s += '<div class="mt-h"><b>My team</b>' + (D.games.length > 1 ? '<select data-bt="game" aria-label="Game">' + D.games.map(function (y, n) { return '<option value="' + n + '"' + (y === g ? " selected" : "") + ">" + esc(y.n) + "</option>"; }).join("") + "</select>" : "<span>" + esc(g.n) + "</span>") + '<button type="button" class="iconbtn" data-bt="close" aria-label="Close my team">✕</button></div>' + (+gen < 7 ? '<label class="mt-it">Healing items <select data-bt="items">' + ["Allowed", "None in battles", "None, League too"].map(function (n, k) { return '<option value="' + k + '"' + (k === (t.it || 0) ? " selected" : "") + ">" + n + "</option>"; }).join("") + "</select></label>" : "") + '<div class="mt-row">';
     for (k = 0; k < 6; k++) { var y = t.m[k]; s += '<button type="button" class="mt-slot" data-slot="' + k + '" aria-pressed="' + (k === slot) + '" aria-label="Slot ' + (k + 1) + ": " + (y ? esc(D.mon[idx(y.i)][2]) + ", level " + y.l : "empty") + '">' + (y ? img(D.mon[idx(y.i)][0], 44) + "<small>" + y.l + "</small>" : "+") + "</button>"; }
     s += '</div><div class="mt-ed"><div class="mt-l1"><input type="search" class="mt-name" placeholder="Pokémon" aria-label="Pokémon in this slot" autocomplete="off" spellcheck="false" value="' + (x ? esc(D.mon[i][2]) : "") + '"><input type="number" class="mt-lv" min="1" max="100" inputmode="numeric" aria-label="Level" value="' + (x ? x.l : 50) + '"' + (x ? "" : " disabled") + '></div><ul class="mt-names"></ul>';
     if (x) {

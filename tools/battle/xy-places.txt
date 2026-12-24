@@ -1,0 +1,70 @@
+# X and Y: where each trainer is, and the badges you hold by then. Names from Bulbapedia's location pages; "#id" = one trainer by its number in xy-trainers.txt. "note" after the second bar.
+# "skip" = your partner in a Multi Battle, never an opponent.
+0 | Aquacorde Town | | #137, #138, #139
+0 | Route 2 | | Austin
+0 | Santalune Forest | | Joey, Anna, Lise
+0 | Route 3 | | Oliver, Ella, Bridget, Brighton
+0 | Route 22 | | Louise, Elin, Loic, Rabbie, Mackenzie, Elsa, Emily
+0 | Santalune City | | Rinka
+0 | Santalune Gym | | David, Zachary, Charlotte, Leader Viola
+1 | Route 4 | | Wheaton, Roland, Calida, Agnes, Mia, Adrian, Gabe, Fabian, Grover
+1 | Lumiose City, Sycamore Pokémon Lab | | #327
+1 | Lumiose City, Restaurant Le Nah | | Roger
+1 | Route 5 | | Faith & Joy, Hamish, Winnie, Florin, Tyson, Heike, Keita, Anthony, #573
+1 | Route 6 | | Hiroko, Eriko, Jan & Erin, Brigitte, Tyler, Roderick, Jerome, Mari, Jacob, Takemi
+1 | Route 7 | Multi Battle, your rival helps | #438, #439
+1 | Route 7 | | Pierre, Georgia, Mona & Paolo
+1 | Route 8 | | Rhys, Cadoc, Howe, Genevieve, Marissa, Wharton, Shad, Aveza
+1 | Route 9 | | Orion
+1 | Glittering Cave | | #107, #108, #109, #110, #111, #112
+1 | Cyllage Gym | | Didier, Manon, Craig, Bernard, Leader Grant
+2 | Route 10 | | Fumiko, Sayid, Tomoko, #129, #307
+2 | Geosenge Town | | #613
+2 | Route 11 | | Emanuel, Gerardine, Frank & Sly, Yvette
+2 | Reflection Cave | | Lane, Hedvig, Monique, Dunstan, Monami, Igor, Franz, Haruto, Yuu & Ami, Emil
+2 | Shalour City, Tower of Mastery | | #329, #330, #331, #581, #582, #583
+2 | Shalour Gym | | Shun, Dash, Rolanda, Kate, #21
+3 | Shalour City, Tower of Mastery | after the Gym | #188
+3 | Route 12 | | Alessandro, Joren, Amala, Aidan, Foster, Murray
+3 | Route 8 | | Colm, Estaban, Ramses, Kai & Lani
+3 | Azure Bay | | Kieran, Romy, Ewan, Indra, Isla, Elata
+3 | Route 22 | | Adelbert, Hilde
+3 | Coumarine City | | #184, #185, #186, #578, #579, #580
+3 | Coumarine Gym | | Chaise, Maurice, Brooke, Twiggy, Leader Ramos
+4 | Kalos Power Plant | | #308, #183, #182, #176, #177, #178, #179, #180, #181, #174, #175
+4 | Lumiose City | | Faust, Killian, Anais, Lillian, Aimee, Kamaboko, Paget, Cassandra, Toro, Jacopo
+4 | Lumiose City, by taxi | if you can't pay | Clarence, Wheeler, Hansom, Hackney, Coupe
+4 | Lumiose City, Restaurant Le Yeah | | Yannick, Albern, Georges, Talia
+4 | Lumiose Gym | | Arno, Sherlock, Finnian, Estel, Nelly, Helene, Mathis, Maxim, Rico, Abigail, Lydie, Tara, Leader Clemont
+5 | Route 14 | | Melina, Nash, Anina, Reed, Alannah, Imogen, #332, #333, #334, #584, #585, #586
+5 | Laverre Gym | | Blossom, Katherine, Kali, Linnea, Leader Valerie
+6 | Poké Ball Factory | | #305, #315, #316, #306, #304
+6 | Poké Ball Factory | Multi Battle, your rival helps | #348, #350
+6 | Route 15 | | Silas, Dean, Luna, Keith, Pedro, Rune & Rime, Mahalyn, Carrie
+6 | Lost Hotel | | Sid, Jeanne, Zoya & Asa, Slater, Jacques, Cecile
+6 | Route 16 | | Clara, Jet, Olle, Gavin, Lee, Osanna, Bjorn, Achlys & Eos, Alice, Wade, Seward, Finn
+6 | Frost Cavern | | Neil, Delmon, Alonzo, Kinsey, Alain, Kenji, Gabrielle, Lorenzo, Mason, Ross, Brent, Celso, Era, Salvador, Cordelia, Eoin & Wolf, #312, #320, #317, #346
+6 | Route 17 | | Anila
+6 | Anistar City | | #335, #336, #337, #587, #588, #589
+6 | Anistar Gym | | Paschal, Arthur, Johannes, Harry, Melanie, Arachna, Archibald, Andrew, Ernest, Leader Olympia
+7 | Lumiose City, Lysandre Café | | #326, #352
+7 | Lumiose City, Lysandre Labs | | #303, #318, #344, #309, #319, #311, #550, #551, #310, #313, #553, #347, #345, #349, #351
+7 | Geosenge Town, Team Flare Secret HQ | | #525, #526, #470, #471, #472, #473, #474, #475, #476, #477, #478, #479, #610, #611, #612, #314
+7 | Route 18 | | Jayden, Justine, Orestes, Jeremy, Yanis, Sara
+7 | Terminus Cave | | Narek, Aaron, Bergin, Dimitri, Yusif, Andrea, Gunnar, Hailey, Ricardo, Fern & Lee
+7 | Couriway Town | | #328
+7 | Route 19 | | Josette, Ivy & Orrick, Coral, Clementine, Ambre, Shinobu, Sera, Lovelyn, #321, #322, #323, #324, #325
+7 | Route 20 | | Nana & Nina, Roisin, Corey, Wynne, Desdemona
+7 | Snowbelle Gym | | Imelda, Viktor, Shannon, Theo, Leader Wulfric
+8 | Route 21 | | Mireille, Elina & Sean, Evan, Trisha, Louis, Guy
+8 | Victory Road | | Robbie, Alanza, Bence, Markus, Veronique, Farid, Sigrid, William, Ander, Arman & Hugo, Corinne, Raziah, Petra, Inga, Ralf, Gerard, Vincent, Michele, Corwin, Timeo, Catrina, Gilles, #341, #342, #343, #593, #594, #595
+8 | Pokémon League | | Elite Four Malva, Elite Four Wikstrom, Elite Four Drasna, Elite Four Siebold, Champion Diantha
+9 | Lumiose City | after the parade | AZ
+9 | Kiloude City | | #519, #520, #521, #599, #600, #601
+9 | Kiloude City, Battle Maison | | Dana, Evelyn, Morgan, Nita
+9 | Lumiose City, by taxi | if you can't pay | Weaver, Schaffer, Wayne, Cormick, Cabot, Carter
+9 | Lumiose City, Restaurant Le Wow | | Christophe, Paula, Morris
+9 | Lumiose City, Sushi High Roller | | Kazu, Thalassa, Cliantha, Nerissa, Gwyneth
+9 | Lumiose City, Looker's cases | | Eris, Nix, Sedna, Callie, Natalie, Lily, Macon, Chalmers, Ernst, Justus, Sonia, Trainer Malva, Essentia, “???”
+-1 | Place not confirmed | | Javier, Nysa, Ashton, Barclay, #73, Mercy, Boden, Anton
+skip | | | #131, #132, #435, #436, #437, #575, #576, #577, #596, #597, #598, #338, #339, #340, #590, #591, #592, #604, #605, #606, #607, #608, #609
