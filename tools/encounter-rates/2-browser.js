@@ -52,7 +52,7 @@
     return [txt, vars];
   }
   const fix = s => s.replace(/\(before hall of fame (\d+)%; hall of fame (\d+)%\)/g, (m, a, b) => a === b ? a + "%" : "before Hall of Fame " + a + "%, after " + b + "%")
-    .replace(/\b(\d+) (\d+) different unown caught/g, "$1–$2 Unown caught")
+    .replace(/\b(\d+) (\d+) different unown caught/g, "$1–$2 Unown seen")
     .replace(/\b([Bb]?)(\d+)f(small)?\b/g, (m, b, n, sm) => b.toUpperCase() + n + "F" + (sm ? " small" : ""))
     .replace(/Pwt/g, "PWT").replace(/pokemon/g, "Pokémon").replace(/ · Walking/g, " · Main — Walking");
 

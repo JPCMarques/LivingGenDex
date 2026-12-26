@@ -14,7 +14,7 @@
     if (+gen === 3) window.WALK[3] = window.WALK[3] || { html: '<h2>Special Pokémon of Hoenn</h2><p>Gen 3 has no full walkthrough here. These are the Pokémon that take more than a walk through the grass, step by step.</p><h3>Contents</h3><ol class="toc"></ol>', maps: {} };
     if (window.WALK[gen]) return cb(window.WALK[gen]);
     var s = document.createElement("script");
-    s.src = "walkthrough-gen" + gen + ".js?v=6";   // raise when the data format changes, so a cached old file isn't used
+    s.src = "walkthrough-gen" + gen + ".js?v=7";   // raise when the data format changes, so a cached old file isn't used
     s.onload = function () { cb(window.WALK[gen]); };
     s.onerror = function () { cb(null); };
     document.head.appendChild(s);

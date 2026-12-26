@@ -59,7 +59,7 @@ GR=re.search(r'GENDER_RATE = "([^"]+)"',open(ROOT+'/app.js').read())[1]
 def ident(l): return re.sub(r'^(hoenn|sinnoh|unova|kalos|kanto|johto|alola|galar)-','',l)
 def placename(l,g):
     n=LN.get(l) or ident(LOC[l]).replace('-',' ').title(); n=re.sub(r'^Pokemon','Pokémon',n); return n.replace('Mt Coronet','Mt. Coronet')
-FIX={'1Fsmall room':'1F small room','1fsmall room':'1F small room','backsmall room':'back, small room','neacro bike':'north-east (Acro Bike)','nwmach bike':'north-west (Mach Bike)','se':'south-east','sw':'south-west','26 plus different unown caught':'with 26 Unown forms caught','pwt entrance':'PWT entrance','1 east':'east (Area 1)','2 north':'north (Area 2)','3 west':'west (Area 3)','middle':'middle'}
+FIX={'1Fsmall room':'1F small room','1fsmall room':'1F small room','backsmall room':'back, small room','neacro bike':'north-east (Acro Bike)','nwmach bike':'north-west (Mach Bike)','se':'south-east','sw':'south-west','26 plus different unown caught':'with 26 Unown forms seen','0 9 different unown caught':'With 0 to 9 Unown forms seen','10 25 different unown caught':'With 10 to 25 Unown forms seen','pwt entrance':'PWT entrance','1 east':'east (Area 1)','2 north':'north (Area 2)','3 west':'west (Area 3)','middle':'middle'}
 def areaname(a,g):
     i=re.sub(r'^unknown-area-\d+$','',AREA[a]['identifier'] or ''); n=re.sub(r'\b(b?\d+)(f|r)\b',lambda m:(m[1]+m[2]).upper(),i.replace('-',' ')); n=re.sub(r'\b(area|unknown area)\b','',n).strip() if i not in('area','unknown-area') else ''
     n='Part '+n if n.isdigit() else n

@@ -80,7 +80,7 @@ Roark isn't in his gym at first: find him at the bottom of the mine, then go bac
 @ sol ruins1
 1. **Barry** battles you as you leave Hearthome to the east (starter at Lv. 27, three more at Lv. 23–25).
 2. **Route 209.** A fisherman near the start gives you the **Good Rod**. The **Lost Tower** beside the route is optional.
-3. **Solaceon Town.** The **Day Care** is here. In the Solaceon Ruins, east of town, take the stairs from the first room: **HM05 Defog** is in the very next room, so you don't need the whole maze.
+3. **Solaceon Town.** The **Day Care** is here. **HM05 Defog** is in the last room of the Solaceon Ruins, east of town. Take these stairs: **top right, bottom left, top right, top left, top left, bottom left**. The Unown section has a map of every room.
 4. **Route 210 (south).** Go north through the very tall grass. A group of Psyduck blocks the way further north, so turn east.
 @ veil gym4
 5. **Route 215.** It always rains here: Water moves are stronger and Fire moves weaker.
@@ -337,7 +337,7 @@ It's dark, so bring **Flash** and the Bicycle. **Mira** is lost inside: walk her
 Five floors of Ghost Pokémon and trainers. The top two are foggy, and the two old ladies on **5F** only talk to you once you use **Defog**: one gives you a **Spell Tag**, the other a **Cleanse Tag**. **TM27 Return** is on 4F, and an **Oval Stone** (for Happiny) is on 2F.
 @ oL1 oL2 oL3 oL4
 ### Solaceon Town: the rest of the ruins
-Unown live here, one shape per dead end. From the first room, take the stairs in this order: **top right, bottom left, top right, top left, top left, bottom left**. The last room has HM05 Defog, the Mind Plate, the Odd Incense and a Nugget.
+The six rooms on the way hold one Unown letter each (F, R, I, E, N, D), and any dead end has the other 20. The **Unown** section below has the full guide. From the first room, take the stairs in this order: **top right, bottom left, top right, top left, top left, bottom left**. The last room has HM05 Defog, the Mind Plate, the Odd Incense and a Nugget.
 - Hidden in the dead ends: a **Fire Stone** (first room, top left), a **Water Stone** (third room, bottom left) and a **Thunder Stone** (fifth room, bottom right).
 ### Route 214: Ruin Maniac Cave
 A digger here is after Unown. The more shapes you've **seen**, the longer his tunnel gets.
@@ -366,3 +366,51 @@ The guard lets you in once you've beaten the League and have the National Pokéd
 @ oS1 oS2 oS3 oS4 oS5
 **Regigigas** (Lv. 1) is on the bottom floor. It only wakes with Regirock, Regice and Registeel in your party.
 Sources for this section: the game data below, and Bulbapedia for the Turnback Cave and Solaceon Ruins rules.
+# Unown: all 28 forms
+You can catch every form in Platinum, Diamond or Pearl alone. **F, R, I, E, N and D** have a room each, the other **20 letters** share the dead ends, and **!** and **?** wait behind a tunnel that opens once you've seen all 26 letters. Unown has no slot in the Tracker, because it isn't a Sinnoh species, so tick your forms here:
+!unown
+### What to bring
+- **28 Dusk Balls**, plus a few spares, from the Poké Mart in Solaceon Town (1,000 each). The ruins count as a cave, so a Dusk Ball **never fails** on an Unown, even at full HP. A Quick Ball on the first turn never fails either.
+- Short on money? A plain Poké Ball works 29% of the time at full HP, a Great Ball 44% and an Ultra Ball 59%.
+- **A lead with No Guard, Illuminate or Arena Trap.** It doubles the encounter rate. **Machop** from Route 207 can have No Guard: check its summary, as half of them have Guts.
+- **The Bicycle.** You can ride it in the ruins, and wild Pokémon come sooner on a bike.
+- **An empty box.** All 28 fit in one. Unown can't breed, so every copy has to be caught.
+| How you look | Steps per Unown, on average
+| Walking | 32
+| Bicycle | 21
+| Walking, with No Guard in the lead | 18
+| Bicycle, with No Guard in the lead | 13
+**Sweet Scent** also works: every use brings one straight away. No HM or Flash is needed anywhere in the ruins.
+### Step 1: F, R, I, E, N, D
+1. **Fly to Solaceon Town**, buy the Dusk Balls and go up to the ruins. The first room has no wild Pokémon.
+@ un0
+2. **Follow the red line through rooms 2 to 7** and catch **one Unown in each room**. The letter is always the same: F, R, I, E, N, D, in that order. The stairs are top right, bottom left, top right, top left, top left, bottom left.
+@ un1
+3. **Pick up the last room's items:** HM05 Defog, the Nugget, the Mind Plate and the Odd Incense. Then use an **Escape Rope**, or walk back.
+### Step 2: the other 20 letters
+These are **A, B, C, G, H, J, K, L, M, O, P, Q, S, T, U, V, W, X, Y and Z**.
+1. **Go into the first room and take the stairs at the bottom right**, right next to the entrance. Every dead end has the same 20 letters with the same odds, so there's no reason to go deeper.
+2. **Ride round the block in the middle of the room** until an Unown appears. The letter is what you see in battle, so compare it with your ticks above.
+3. **New letter?** Throw a Dusk Ball. **Already have it?** Run. They only know Hidden Power, so they're harmless.
+4. **Expect about 72 encounters** for all 20, and up to about 100 if you're unlucky. The first ten go fast. The last letter alone takes 20 on average.
+Seeing a letter is enough for the tunnel, but you still have to catch it for your collection. The Pokédex entry for Unown lists the forms you've **seen**, not the ones you've caught.
+### Step 3: ! and ?
+1. **See all 26 letters.** Nothing tells you when it's done, so count them in the Pokédex.
+2. **Fly to Veilstone City**, leave by the south gate and go down Route 214 to the Ruin Maniac Cave on the west side: 82 steps, no HM needed. If you were already on Route 214, leave and come back.
+@ un2
+3. **Walk west to the end of the tunnel.** With fewer than 26 letters, the cave stops short. Geodude and Hippopotas live here, so use a Repel, and **let it run out before the last door**.
+@ oMl
+4. **The room at the end has only ! and ?**, half and half. Three encounters on average give you both.
+### Diamond and Pearl
+The rooms, the letters and the tunnel are the same. The Unown are Lv. 14–25 instead of 20–30, and HM05 isn't in the ruins.
+### HeartGold and SoulSilver
+Here Unown live in the **Ruins of Alph**, west of Violet City, at Lv. 5. Each sliding puzzle you solve adds letters to the underground hall:
+| Puzzle chamber | Letters | How to get in
+| North-east | A to J | On foot, from the Route 36 side
+| South-west | K to Q | Through Union Cave's basement, with Surf and Strength
+| South-east | R to V | Surf across the pond
+| North-west | W to Z | Through Union Cave's basement, with Surf
+1. **Tune the Pokégear radio to 13.5** in the ruins. Half of the Unown you meet are then forms you don't have yet.
+2. **For ! and ?**, catch all 26 letters, solve the four puzzles and open the **four secret rooms**. They then appear in the entrance hall.
+3. **To open the secret rooms**, stand at the far wall: use an Escape Rope (A to J), a Water Stone from the Bag (K to Q), Flash (R to V), and have Ho-Oh in your party (W to Z). The rope and the stone aren't used up.
+Sources: the Platinum game data for rooms, odds and catch chances; [Bulbapedia on the Solaceon Ruins](https://bulbapedia.bulbagarden.net/wiki/Solaceon_Ruins) and the [Ruins of Alph](https://bulbapedia.bulbagarden.net/wiki/Ruins_of_Alph) for the other games.

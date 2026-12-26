@@ -1,5 +1,22 @@
 import build
 from build import *
+def ruins(g):
+    """The seven rooms of the Solaceon Ruins side by side, with the way from each door to the next."""
+    R='solaceon_ruins_room_'; N=['entrance','F','R','I','E','N','D']; W,H=42,30; G=[['#']*W for _ in range(H)]; rt=[]; lab=[]; pin=[]; at={}
+    for n in range(1,8):
+        z=R+str(n); S=g.space(g.space_id(z)); ox,oy=((n-1)%4)*10+1,((n-1)//4)*15+2
+        for y in range(2,13):
+            for x in range(1,10):
+                if S.g[y][x]!='#': G[oy+y-1][ox+x-1]=S.g[y][x]
+        w={t[0]:(t[1],t[2]) for t in g.warps(z)}; at[n]=lambda p,ox=ox,oy=oy:(ox+p[0]-1,oy+p[1]-1)
+        a=w['solaceon_town' if n==1 else R+str(n-1)]; b=w[R+str(n+1)] if n<7 else (6,8)
+        q=path(S,a,b,set()); assert q,n; k=[q[0]]+[q[i] for i in range(1,len(q)-1) if (q[i][0]-q[i-1][0],q[i][1]-q[i-1][1])!=(q[i+1][0]-q[i][0],q[i+1][1]-q[i][1])]+[q[-1]]
+        rt.append([v for p in k for v in at[n](p)]); lab.append([ox+(4 if n in (5,7) else 3),oy-1,'Room %d%s'%(n,'' if n==1 else ': '+N[n-1])])
+        for d,t in {'1_southeast_dead_end':'Closest dead end: the 20 other letters','1_northwest_dead_end':'Dead end: Fire Stone (hidden)','3_southwest_dead_end':'Dead end: Water Stone (hidden)','5_southeast_deadend':'Dead end: Thunder Stone (hidden)'}.items():
+            if d[0]==str(n): pin.append(list(at[n](w[R+d]))+[t])
+        if n==1: pin.insert(0,list(at[1](a))+['Entrance'])
+        if n==7: pin.append(list(at[7]((6,7)))+['HM05 Defog, Nugget, Mind Plate, Odd Incense'])
+    return dict(id='un1',t='Solaceon Ruins, all seven rooms',w=W,h=H,g=rle(''.join(map(''.join,G))),m=[],p=pin,r=rt,l=lab)
 def make():
     g=Plat(); build._G=g; C=Ctx(g); D={}
     build.NAMES.update({'verity_lakefront':'Lake Verity','eterna_forest_outside':'Eterna Forest','mt_coronet_outside_north':'','stark_mountain_outside':'Stark Mountain'})
@@ -118,6 +135,10 @@ def make():
         P(f'oL{i}',f'Lost Tower {i}F',f'route_209_lost_tower_{i}f',[[a,b]],[(a,'In'),(b,f'Up to {i+1}F')]+([('@6,12','TM27 Return')] if i==4 else [('@8,7','Oval Stone')] if i==2 else []),ab=no)
     O('oMc','Ruin Maniac Cave, short','ruin_maniac_cave_short',[],[('route_214','Entrance'),('@4,3','TM28 Dig')])
     O('oMl','Maniac Tunnel','maniac_tunnel',[['route_214','solaceon_ruins_maniac_tunnel_room']],[('route_214','Route 214'),('solaceon_ruins_maniac_tunnel_room','Room of ! and ?')])
+    # Unown section: both walks and all seven rooms of the ruins on one map
+    P('un0','Solaceon Town to the ruins','solaceon_town',[['solaceon_town_pokecenter_1f','solaceon_town_mart','solaceon_ruins_room_1']],[('solaceon_town_pokecenter_1f','Pokémon Center'),('solaceon_town_mart','Poké Mart: Dusk Balls'),('solaceon_ruins_room_1','Solaceon Ruins')],ab=no,fit=4)
+    P('un2','Veilstone City to the Maniac Tunnel','veilstone_city route_214',[['veilstone_city_pokecenter_1f','veilstone_city>route_214_gate_to_veilstone_city'],['route_214>route_214_gate_to_veilstone_city','maniac_tunnel']],[('veilstone_city_pokecenter_1f','Veilstone Pokémon Center'),('veilstone_city>route_214_gate_to_veilstone_city','South gate'),('maniac_tunnel','Ruin Maniac Cave, later the Maniac Tunnel')],ab=no,fit=4)
+    D['un1']=ruins(g)
     O('oFo','Fuego Ironworks, outside','floaroma_town route_205_south valley_windworks_outside fuego_ironworks_outside',[['floaroma_town_pokecenter_1f','fuego_ironworks_building']],[('floaroma_town_pokecenter_1f','Floaroma Pokémon Center'),('fuego_ironworks_building','Fuego Ironworks')],ab=('surf',))
     O('oFi','Fuego Ironworks, inside','fuego_ironworks_building',[],[('fuego_ironworks_outside','Entrance'),('@21,21','TM35 Flamethrower'),('@51,6','Fire Stone'),('@46,20','Rock Incense')])
     O('oI1','Iron Island B1F (left)','iron_island_b1f_left_room',[['iron_island_1f','@5,6']],[('iron_island_1f','From 1F'),('@5,6','Protector')])

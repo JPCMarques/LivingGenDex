@@ -352,9 +352,29 @@
         });
         if (groups[n].length) addGuideSprites(li, groups);
       });
+      unownList(root);
       refreshMarks();
       if (state.view === "walkthrough" && !jumpTo()) restoreScroll(g + "/walkthrough");
     });
+  }
+  // Checklist of the 28 Unown forms (Gen 4 walkthrough). Saved as "phase:unown-a", so ticks travel with exports but don't count as slots.
+  function unownList(root) {
+    var box = root.querySelector("[data-unown]"); if (!box) return;
+    var h = '<p class="un-n" aria-live="polite"></p>';
+    [["One room each", "friend"], ["Dead ends", "abcghjklmopqstuvwxyz"], ["Maniac Tunnel", "!?"]].forEach(function (g) {
+      h += '<div class="un-g"><h4>' + g[0] + "</h4><div>" + g[1].split("").map(function (c) {
+        var f = c === "!" ? "exclamation" : c === "?" ? "question" : c;
+        return '<button type="button" data-un="phase:unown-' + f + '" aria-label="Unown ' + c.toUpperCase() + '"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/201' + (f === "a" ? "" : "-" + f) + '.png" alt="" loading="lazy"><b>' + c.toUpperCase() + "</b></button>";
+      }).join("") + "</div></div>";
+    });
+    box.innerHTML = h;
+    box.querySelectorAll("img").forEach(function (i) { i.addEventListener("error", function () { i.style.visibility = "hidden"; }); });
+    box.addEventListener("click", function (e) { var b = e.target.closest("[data-un]"); if (b) setDone(b.dataset.un, b.getAttribute("aria-pressed") !== "true"); });
+  }
+  function updateUnown(done) {
+    var L = document.querySelectorAll("[data-un]"), n = 0; if (!L.length) return;
+    L.forEach(function (b) { var on = !!done[b.dataset.un]; if (on) n++; b.setAttribute("aria-pressed", on); });
+    document.querySelector(".un-n").textContent = n === 28 ? "All 28 forms caught." : n + " of 28 caught. Tap a form to tick it.";
   }
   // #gen4/walkthrough/honey opens at that section.
   function jumpTo() {
@@ -612,6 +632,7 @@
     });
     updateSteps(done);
     updateGuideSprites(done);
+    updateUnown(done);
     updateTime(done);
     updateProgress();
   }

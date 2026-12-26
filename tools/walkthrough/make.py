@@ -109,7 +109,7 @@ Z4=[('route_201 verity_lakefront lake_verity route_202 route_203','old'),('orebu
 ('route_210_north route_211_east route_218 fuego_ironworks_outside iron_island_1f iron_island_b2f_left_room route_219 route_221','rod surf'),
 ('mt_coronet_1f_north_room_1 mt_coronet_b1f mt_coronet_1f_north_room_2 route_216 route_217 acuity_lakefront','rod surf'),('mt_coronet_2f mt_coronet_3f mt_coronet_5f lake_acuity','rod surf'),('route_222','rod surf'),('route_223 victory_road_1f victory_road_2f','rod surf'),('maniac_tunnel route_224 route_225 route_226 route_228 stark_mountain_room_1 snowpoint_temple_b1f','rod surf')]
 X4={0:[('Turtwig','your starter, or from Diamond or Pearl'),('Chimchar','your starter, or from Diamond or Pearl'),('Piplup','your starter, or from Diamond or Pearl')],
-2:[('Burmy','Honey Trees (full route in the last section). The cloak depends on where it last battled'),('Combee','Honey Trees; females are 1 in 8'),('Cherubi','Honey Trees'),('Aipom','Honey Trees'),('Munchlax','only on your 4 special Honey Trees'),('Drifloon','outside Valley Windworks on Fridays, after beating Mars')],
+2:[('Burmy','Honey Trees (full route in the Honey Tree section). The cloak depends on where it last battled'),('Combee','Honey Trees; females are 1 in 8'),('Cherubi','Honey Trees'),('Aipom','Honey Trees'),('Munchlax','only on your 4 special Honey Trees'),('Drifloon','outside Valley Windworks on Fridays, after beating Mars')],
 3:[('Rotom','the TV in the Old Chateau at night (one; breed the rest)'),('Togepi','Cynthia’s Egg in Eterna City'),('Eevee','Bebe in Hearthome City (one; breed the second)')],
 4:[('Porygon','a gift in the house behind Veilstone’s Pokémon Center')],
 5:[('Skorupi','Great Marsh, daily species: check the lookout’s binoculars'),('Croagunk','Great Marsh, daily species, or Route 212 (10%)'),('Carnivine','Great Marsh, daily species: check the lookout’s binoculars')],
@@ -233,7 +233,7 @@ def make(gen):
             else: o.append('<tr>'+''.join(f'<td>{x}</td>' for x in c)+'</tr>')
             continue
         close()
-        if ln.startswith('# '): sec+=1; toc.append(ln[2:]); o.append(f'<h2 id="w{gen}-{"honey" if ln.startswith("# Honey") else sec}">{inl(ln[2:])}</h2>')
+        if ln.startswith('# '): sec+=1; toc.append(ln[2:]); o.append(f'<h2 id="w{gen}-{"honey" if ln.startswith("# Honey") else "unown" if ln.startswith("# Unown") else sec}">{inl(ln[2:])}</h2>')
         elif ln.startswith('### '): o.append(f'<h3>{inl(ln[4:])}</h3>')
         elif ln.startswith('> '): o.append(boss(ln[2:].strip()))
         elif ln.startswith('@ '):
@@ -241,13 +241,14 @@ def make(gen):
             for k in ids: assert k in maps,k
             fs=''.join(f'<figure data-map="{k}"></figure>' for k in ids); o.append(fs if len(ids)==1 else f'<div class="wm-row">{fs}</div>')
         elif ln=='!honey': o.append('<div class="honey" data-honey="'+H.escape(json.dumps([[t[0],i+1,t[1]] for i,t in enumerate(maps_gen4.TREES)],ensure_ascii=False))+'"></div>')
+        elif ln=='!unown': o.append('<div class="unown" data-unown></div>')
         elif ln=='!catch': o.append(catch_html(C[sec]))
         elif re.match(r'\[(Bulb|Part)',ln): o.append(f'<p class="muted small">More detail: {inl(ln)}</p>')
         else: o.append(f'<p>{inl(ln)}</p>')
     close()
     print('sections',len(toc),len(C),'unused maps',set(maps)-used)
     name='Pokémon Platinum' if gen==4 else 'Pokémon Black 2'
-    intro=f'<h2>{name} walkthrough</h2><p>The whole story in order: one section per badge, then the League and the postgame. Every map is drawn from the game’s own tile data, so one square is one step and north is up'+(' (four steps on the Honey Tree overview)' if gen==4 else '')+'. The red line is a route you can really walk.</p><p>Tap a map to zoom in, tap a blue dot to see that trainer’s team (Def and Sp. Def are the real stats at that level), and tap any other dot to see what it is. Green boxes list what your living dex needs from that part of the game; tap a sprite to mark it collected.</p><div data-switches></div><h3>Contents</h3><ol class="toc">'+''.join(f'<li><a href="#w{gen}-{i}" data-to="w{gen}-{i}">{inl(t)}</a></li>' for i,t in (("honey" if t.startswith("Honey") else i,t) for i,t in enumerate(toc)))+'</ol>'
+    intro=f'<h2>{name} walkthrough</h2><p>The whole story in order: one section per badge, then the League and the postgame. Every map is drawn from the game’s own tile data, so one square is one step and north is up'+(' (four steps on the Honey Tree overview)' if gen==4 else '')+'. The red line is a route you can really walk.</p><p>Tap a map to zoom in, tap a blue dot to see that trainer’s team (Def and Sp. Def are the real stats at that level), and tap any other dot to see what it is. Green boxes list what your living dex needs from that part of the game; tap a sprite to mark it collected.</p><div data-switches></div><h3>Contents</h3><ol class="toc">'+''.join(f'<li><a href="#w{gen}-{i}" data-to="w{gen}-{i}">{inl(t)}</a></li>' for i,t in (("honey" if t.startswith("Honey") else "unown" if t.startswith("Unown") else i,t) for i,t in enumerate(toc)))+'</ol>'
     src_='<h3>Sources</h3><p class="muted small">Maps, items, trainers, levels and encounter rates come from the community decompilation projects '+('<a href="https://github.com/pret/pokeplatinum" target="_blank" rel="noopener">pret/pokeplatinum</a>' if gen==4 else '<a href="https://github.com/fuddlesworth/pokebw2" target="_blank" rel="noopener">pokebw2</a>')+'. Story order was checked against Bulbapedia’s walkthrough.</p>'
     d={'html':intro+''.join(o)+src_,'maps':{k:v for k,v in maps.items() if k in used}}
     ids={}; mons=[]   # what the team pop-up shows: [sprite, types, weaknesses ("Water4" is 4x)]
