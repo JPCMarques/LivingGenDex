@@ -73,6 +73,9 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
   While a modal dialog is open the overlay lives inside it (`home()`), otherwise it couldn't be clicked. Uses `Builder.data/learn/stats/abil`.
 - `trainers-gen{3,4,5}.js`: **generated** by `tools/battle/make.py` (format in its docstring): every trainer of Emerald, Ruby/Sapphire, FireRed, Platinum and Black 2/White 2 with IVs, Nature, Ability slot, moves and the badges you hold by then (from `tools/builder/progress.txt`; -1 unknown). Raise `VER` in battle.js when it changes. No data for Diamond/Pearl, Black/White, OR/AS and Gens 7–9.
 - `trainers-gen6.js` (X and Y): **generated** by `tools/battle/xy.py` from `xy-trainers.txt` (transcribed from the community spreadsheet "X/Y Sheets"; Gym Leaders and the League checked against Serebii and Bulbapedia) and `xy-places.txt` (place and badges per trainer; `skip` = Multi Battle partner). A 6th value on a Pokémon = its Mega form, used from the start and sent out last. Sky Trainers use only Pokémon allowed in Sky Battles (`sky`, `GROUNDED`, `LOWMOVES` in battle.js).
+- `seen.js`: the Seen tab (Gen 4 only, `Seen.has()`): mark missing Sinnoh Dex numbers (text box or grid), get the quickest trip (`plan()`: least time per new Pokémon), story sightings, and every way per Pokémon.
+  `seen-gen4.js` (trainers, wild rates, one-offs; Platinum) and `routes-seen-gen4.js` (drawn routes, keys `seen:<spot>` in `spotBtn()`) are **generated** by `tools/seen/make.py`, which reuses `tools/tms/routes.py`. Story battles' badges, the rest of the hand-written facts (`STORY`, `SPECIAL`, partners) are in that file.
+  Rule behind it: a missing Pokémon means its trainers weren't beaten; Leaders and Gym trainers are gone after the badge; places that need the National Dex are left out; Vs. Seeker rematch levels open with the story (`UN`).
 - `sidebar.js`: the collapsible index (left column from 1100px, drawer with an "Index" button below that), built from h2/h3 or, in the Tracker, from the boxes. Only on pages longer than three screens.
 - Sprites load from PokeAPI at runtime (nothing stored in the repo).
 
@@ -82,6 +85,7 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - `livingdex:walkmap` = `{i, h, t}`: which map markers show (items, hidden items, trainers).
 - `livingdex:builder`: the Builder tab's choices (Pokémon per gen, level, nature, goal, sources).
 - `livingdex:team` = `{gen: {g: game index, m: [{i: slug, l: level, a: ability index, v: [move names], auto}], it: items setting 0/1/2}}`: the team overlay. `livingdex:index` = "0" when the index is hidden on wide screens.
+- `livingdex:seen` = `{miss: [National Dex ids], b: badges, st: starter, story, grid}`: the Seen tab.
 - `livingdex:honeyid`: Trainer ID typed into the Munchlax tree finder (`honey()` in walkthrough.js).
 - `livingdex:scroll` = `{last: "gen/view", pos: {"gen/view": {y, a, o}}}`: scroll spot per gen and view, restored on
   reload. `a` anchors to the tracker row (`r:rowId`) or guide block (`g:index`) at the top of the screen, `o` its
@@ -89,7 +93,7 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - Export / Import dialog: file or `LDX1:` base64 text code, merge or replace, per gen or all.
 
 ## Features in app.js
-- Hash routing `#gen{N}[/tracker|/walkthrough[/honey]|/places|/money|/moves[/target]|/builder]` (`/honey` opens the Gen 4 Honey Tree section, `jumpTo()`). Guide, Tracker and Walkthrough keep separate scroll positions (saved, see above).
+- Hash routing `#gen{N}[/tracker|/walkthrough[/honey]|/places|/seen|/money|/moves[/target]|/builder]` (`/honey` opens the Gen 4 Honey Tree section, `jumpTo()`). Guide, Tracker and Walkthrough keep separate scroll positions (saved, see above).
 - Tracker search (`#q` + scope `#qin`: name or place / Pokémon / place): accent-, case- and punctuation-insensitive
   (`fold()`), every word must match, Dex numbers work, matches get `<mark>` (`hl()`), box slots that don't match
   are dimmed (`.slot.miss`). "/" or the Search button by the boxes jumps to it. Sticky under the header (`--top-h`, kept in step by a

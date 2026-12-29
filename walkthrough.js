@@ -338,7 +338,7 @@
   function hasRoute(gen, text) { var s = (window.ROUTE_IDS || {})[gen]; return !!s && (" " + s + " ").indexOf(" " + hid(text) + " ") >= 0; }
   var rdlg = null;
   // Routes to TMs and EV training places (routes-tm.js, routes-tm-gen{N}.js; made by tools/tms/routes.py). key: list_TM_place or game_ev:place.
-  function hasSpot(gen, key) { return ("|" + ((window.TM_ROUTE_IDS || {})[gen] || "") + "|").indexOf("|" + key + "|") >= 0; }
+  function hasSpot(gen, key) { return key.slice(0, 5) === "seen:" || ("|" + ((window.TM_ROUTE_IDS || {})[gen] || "") + "|").indexOf("|" + key + "|") >= 0; }
   function spotBtn(gen, key, title, place, label) {
     var q = function (s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); };
     return hasSpot(gen, key) ? '<button type="button" class="way-btn" data-spot="' + q(key) + '" data-title="' + q(title) + '" data-place="' + q(place) + '" aria-label="' + q("Show the route: " + title + ", " + place) + '">' + (label || "Show route") + "</button>" : "";
@@ -371,7 +371,7 @@
       rdlg.addEventListener("click", function (e) { if (e.target === rdlg) rdlg.close(); });
       document.body.appendChild(rdlg);
     }
-    var body = rdlg.querySelector(".rt-body"), key = spot || hid(text), STORE = spot ? "TMROUTES" : "ROUTES";
+    var body = rdlg.querySelector(".rt-body"), key = spot || hid(text), SEEN = !!spot && spot.slice(0, 5) === "seen:", STORE = SEEN ? "SEENROUTES" : spot ? "TMROUTES" : "ROUTES";   // seen:<n>: the Seen tab's routes (tools/seen)
     rdlg.querySelector(".wm-dt").textContent = title; rdlg.setAttribute("aria-label", title);
     body.innerHTML = ""; body.appendChild(el("p", "rt-text", text + "." + (foot ? " " + foot : "")));
     var wait = el("p", "small", "Loading the map…"); body.appendChild(wait);
@@ -379,7 +379,7 @@
     function fail() { wait.textContent = "The map didn't load. Check your connection and try again."; }
     function show() {
       if (rdlg._key !== key) return;
-      var R = window[STORE][gen], ids = R.way[key], maps;
+      var R = window[STORE][gen], ids = R.way[SEEN ? key.slice(5) : key], maps;
       if (spot) {   // [Fly spot, steps, maps, note]
         body.firstChild.textContent = "Fly to " + ids[0] + ". Goal: " + text + "." + (ids[1] >= 10 ? " About " + Math.round(ids[1] / 5) * 5 + " steps." : "") + (ids[3] ? " " + ids[3] : ""); ids = ids[2];
       }
@@ -409,7 +409,7 @@
       if (ids.some(function (i) { return typeof i === "string"; })) load(gen, function (w) { if (!w) return fail(); dex = w.mon || []; put(); }); else put();
     }
     if (window[STORE] && window[STORE][gen]) return show();
-    var s = document.createElement("script"); s.src = (spot ? "routes-tm-gen" : "routes-gen") + gen + ".js?v=4";   // raise when the maps change
+    var s = document.createElement("script"); s.src = (SEEN ? "routes-seen-gen" : spot ? "routes-tm-gen" : "routes-gen") + gen + ".js?v=4";   // raise when the maps change
     s.onload = show; s.onerror = fail; document.head.appendChild(s);
   }
   window.Walkthrough = { openTeam: openTeam, figure: figure, switches: function (r, s) { setMode(r); return switches(r, s); }, spotBtn: spotBtn, special: special, hasRoute: hasRoute, openRoute: openRoute, has: function (g) { return !!HAS[g]; }, load: load, build: build };
