@@ -1,4 +1,4 @@
-import build
+import build,core
 from build import *
 def ruins(g):
     """The seven rooms of the Solaceon Ruins side by side, with the way from each door to the next."""
@@ -17,6 +17,45 @@ def ruins(g):
         if n==1: pin.insert(0,list(at[1](a))+['Entrance'])
         if n==7: pin.append(list(at[7]((6,7)))+['HM05 Defog, Nugget, Mind Plate, Odd Incense'])
     return dict(id='un1',t='Solaceon Ruins, all seven rooms',w=W,h=H,g=rle(''.join(map(''.join,G))),m=[],p=pin,r=rt,l=lab)
+def marsh(g,C):
+    """Great Marsh section: one lap past every item (`gm1`), and from each Quick Tram stop to its closest grass with the 36 spots the binoculars show (`gm2`)."""
+    Z=['great_marsh_%d'%i for i in range(1,7)]; S=g.space(g.space_id(Z[0])); D={}
+    ST={1:(62,39),2:(69,39),3:(62,81),4:(69,81),5:(62,107),6:(69,107)}; T={1:'Areas 1 and 2',2:'Areas 1 and 2',3:'Areas 3 and 4',4:'Areas 3 and 4',5:'Areas 5 and 6',6:'Areas 5 and 6'}
+    LAP=[((68,116),'Entrance'),'S6','S3',((49,75),'Leaf Stone (hidden)'),'S3','S1',((49,54),'Poké Ball'),((48,38),'Yellow Shard'),((33,37),'Rare Candy (hidden)'),((76,36),'Blue Shard'),((90,39),'Toxic Plate (hidden)'),((74,76),'Hyper Potion (hidden)'),((80,78),'Green Shard'),((83,86),'Poké Ball'),((91,105),'Red Shard'),((91,113),'Max Repel (hidden)'),((74,115),'Man with a Shard, once a day'),((47,120),'Big Mushroom (hidden)'),((47,112),'Great Ball'),((38,79),'Great Ball')]
+    X0,Y0,X1,Y1=30,30,99,122
+    def rows(): return rle(''.join(S.g[y][x] for y in range(Y0,Y1+1) for x in range(X0,X1+1)))
+    def poly(q):
+        k=[q[0]]+[q[i] for i in range(1,len(q)-1) if (q[i][0]-q[i-1][0],q[i][1]-q[i-1][1])!=(q[i+1][0]-q[i][0],q[i+1][1]-q[i][1])]+[q[-1]]
+        return [v for a,b in k for v in (a-X0,b-Y0)]
+    lab=[[x-X0,y-Y0,'Area %d'%i] for i,(x,y) in enumerate([(47,34),(78,31),(55,74),(92,72),(53,98),(88,120)],1)]
+    pin=[]; rt=[]; n=0; cur=None
+    for i,e in enumerate(LAP):
+        p=ST[int(e[1])] if isinstance(e,str) else e[0]
+        if i and not (isinstance(e,str) and isinstance(LAP[i-1],str)):   # stop to stop is the tram: no steps
+            q=path(S,cur,p,set()); assert q,(cur,p); n+=len(q)-1; rt.append(poly(q))
+        if not isinstance(e,str): pin.append([p[0]-X0,p[1]-Y0,e[1]])
+        cur=p
+    print('Great Marsh lap:',n,'steps'); assert n<500
+    seen=set(); mk=[]
+    for z in Z:
+        for k,x,y,t in g.marks(z):
+            if (x,y) not in seen: seen.add((x,y)); mk.append([k,x-X0,y-Y0,t])
+    base=dict(w=X1-X0+1,h=Y1-Y0+1,g=rows(),l=lab)
+    D['gm1']=dict(base,id='gm1',t='Every item in one visit',m=mk,p=pin,r=rt)
+    pin=[]; rt=[]; st=[]
+    for a in ST:
+        b=None
+        for y in range(Y0,Y1):
+            for x in range(X0,X1):
+                if S.zone[y][x]==Z[a-1] and S.g[y][x]=='g' and abs(x-ST[a][0])+abs(y-ST[a][1])<30:
+                    q=path(S,ST[a],(x,y),set())
+                    if q and (not b or len(q)<len(b)): b=q
+        rt.append(poly(b)); st.append(len(b)-1); pin.append([b[-1][0]-X0,b[-1][1]-Y0,'Area %d: closest grass, %d steps from the tram'%(a,len(b)-1),a])
+    print('tram to grass',st)
+    import json
+    d=json.load(open(core.P+'res/field/maps/encounters_great_marsh_lookout.json')) ['binocular_coords']
+    D['gm2']=dict(base,id='gm2',t='Closest grass to each tram stop',m=[['b',c['x']-X0,c['y']-Y0,'Area %d'%(1+(c['x']>=64)+2*(c['y']//32-1))] for c in d],p=pin,r=rt)
+    return D
 def make():
     g=Plat(); build._G=g; C=Ctx(g); D={}
     build.NAMES.update({'verity_lakefront':'Lake Verity','eterna_forest_outside':'Eterna Forest','mt_coronet_outside_north':'','stark_mountain_outside':'Stark Mountain'})
@@ -139,6 +178,8 @@ def make():
     P('un0','Solaceon Town to the ruins','solaceon_town',[['solaceon_town_pokecenter_1f','solaceon_town_mart','solaceon_ruins_room_1']],[('solaceon_town_pokecenter_1f','Pokémon Center'),('solaceon_town_mart','Poké Mart: Dusk Balls'),('solaceon_ruins_room_1','Solaceon Ruins')],ab=no,fit=4)
     P('un2','Veilstone City to the Maniac Tunnel','veilstone_city route_214',[['veilstone_city_pokecenter_1f','veilstone_city>route_214_gate_to_veilstone_city'],['route_214>route_214_gate_to_veilstone_city','maniac_tunnel']],[('veilstone_city_pokecenter_1f','Veilstone Pokémon Center'),('veilstone_city>route_214_gate_to_veilstone_city','South gate'),('maniac_tunnel','Ruin Maniac Cave, later the Maniac Tunnel')],ab=no,fit=4)
     D['un1']=ruins(g)
+    P('gm0','Pastoria City: the marsh and Route 212','pastoria_city route_212_south',[['pastoria_city_pokecenter_1f','pastoria_city_observatory_gate_1f'],['pastoria_city_pokecenter_1f','@553,855']],[('pastoria_city_pokecenter_1f','Pokémon Center'),('pastoria_city_observatory_gate_1f','Great Marsh gate and lookout'),('@553,855','First grass on Route 212: Croagunk')],ab=no,fit=4)
+    D.update(marsh(g,C))
     O('oFo','Fuego Ironworks, outside','floaroma_town route_205_south valley_windworks_outside fuego_ironworks_outside',[['floaroma_town_pokecenter_1f','fuego_ironworks_building']],[('floaroma_town_pokecenter_1f','Floaroma Pokémon Center'),('fuego_ironworks_building','Fuego Ironworks')],ab=('surf',))
     O('oFi','Fuego Ironworks, inside','fuego_ironworks_building',[],[('fuego_ironworks_outside','Entrance'),('@21,21','TM35 Flamethrower'),('@51,6','Fire Stone'),('@46,20','Rock Incense')])
     O('oI1','Iron Island B1F (left)','iron_island_b1f_left_room',[['iron_island_1f','@5,6']],[('iron_island_1f','From 1F'),('@5,6','Protector')])

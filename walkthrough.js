@@ -5,7 +5,7 @@
   window.WALK = window.WALK || {};
   var HAS = { 3: 1, 4: 1, 5: 1, 6: 1 };   // Gen 3 has only the "Special Pokémon" section (special.js)
   var NS = "http://www.w3.org/2000/svg";
-  var KINDS = { i: "Item", h: "Hidden item", t: "Trainer", r: "Rock Smash rock", c: "Cut tree", o: "Strength boulder", P: "Pokémon Center", M: "Poké Mart", G: "Gym" };
+  var KINDS = { i: "Item", h: "Hidden item", t: "Trainer", r: "Rock Smash rock", c: "Cut tree", o: "Strength boulder", P: "Pokémon Center", M: "Poké Mart", G: "Gym", b: "Binocular spot" };
   var CLASS = { "#": "x", B: "b", g: "g", d: "d", w: "w", s: "s", n: "n", m: "m", i: "i", b: "br", D: "dr", F: "wf", C: "rc", S: "sl", O: "ho", v: "lg", "^": "lg", "<": "lg", ">": "lg" };
   var prefs = { i: 1, h: 0, t: 1 };
   try { Object.assign(prefs, JSON.parse(localStorage.getItem("livingdex:walkmap") || "{}")); } catch (e) { /* ignore */ }
@@ -14,7 +14,7 @@
     if (+gen === 3) window.WALK[3] = window.WALK[3] || { html: '<h2>Special Pokémon of Hoenn</h2><p>Gen 3 has no full walkthrough here. These are the Pokémon that take more than a walk through the grass, step by step.</p><h3>Contents</h3><ol class="toc"></ol>', maps: {} };
     if (window.WALK[gen]) return cb(window.WALK[gen]);
     var s = document.createElement("script");
-    s.src = "walkthrough-gen" + gen + ".js?v=7";   // raise when the data format changes, so a cached old file isn't used
+    s.src = "walkthrough-gen" + gen + ".js?v=8";   // raise when the data format changes, so a cached old file isn't used
     s.onload = function () { cb(window.WALK[gen]); };
     s.onerror = function () { cb(null); };
     document.head.appendChild(s);
@@ -246,6 +246,29 @@
     inp.addEventListener("input", show); show();
   }
 
+  // Great Marsh, Area 1: the day's number is x * 1812433253 + 1, and Area 1 only uses its lowest 5 bits, so its special Pokémon repeat every 32 days in this order.
+  var CAL = {
+    1: "Toxicroak,Kecleon,Quagsire,Tangela,Skorupi,Drapion,Kecleon,Kangaskhan,Gulpin,Tropius,Croagunk,Kangaskhan,Yanma,Croagunk,Gulpin,Carnivine,Skorupi,Croagunk,Paras,Exeggcute,Paras,Carnivine,Skorupi,Shroomish,Skorupi,Croagunk,Exeggcute,Drapion,Skorupi,Shroomish,Quagsire,Carnivine".split(","),
+    0: "Wooper,Wooper,Quagsire,Tangela,Skorupi,Wooper,Wooper,Wooper,Wooper,Tropius,Croagunk,Wooper,Yanma,Croagunk,Wooper,Carnivine,Skorupi,Croagunk,Wooper,Wooper,Wooper,Carnivine,Skorupi,Wooper,Skorupi,Croagunk,Wooper,Wooper,Skorupi,Wooper,Quagsire,Carnivine".split(",")
+  };
+  function marshCal(box) {
+    box.innerHTML = '<strong>Area 1 calendar</strong><label>National Dex <select data-n><option value="1">I have it</option><option value="0">Not yet</option></select></label> <label>Special in Area 1 today <select data-t></select></label><div class="mc-out" aria-live="polite"></div>';
+    var n = box.querySelector("[data-n]"), t = box.querySelector("[data-t]"), out = box.querySelector(".mc-out"), WANT = ["Skorupi", "Croagunk", "Carnivine"];
+    function fill() {
+      t.innerHTML = '<option value="">Choose…</option>' + CAL[n.value].filter(function (x, i, a) { return a.indexOf(x) === i; }).sort().map(function (x) { return "<option>" + x + "</option>"; }).join("");
+      show();
+    }
+    function days(L, i, mon) { for (var r = [], d = 0; d < 32; d++) if (L[(i + d) % 32] === mon) r.push(d || "today"); return r.slice(0, 3).join(", "); }
+    function show() {
+      var L = CAL[n.value], at = []; if (!t.value) { out.innerHTML = '<p class="small">Pick what you saw there today.</p>'; return; }
+      L.forEach(function (x, i) { if (x === t.value) at.push(i); });
+      out.innerHTML = (at.length > 1 ? '<p class="small">It comes ' + at.length + " times in the 32 days. The day before or after tells you which row is yours.</p>" : "") + '<p class="small">The numbers are the days until it comes.</p>' +
+        '<div class="tablewrap"><table><tr><th>Yesterday, then tomorrow</th>' + WANT.map(function (w) { return "<th>" + w + "</th>"; }).join("") + "</tr>" +
+        at.map(function (i) { return "<tr><td>" + L[(i + 31) % 32] + ", then " + L[(i + 1) % 32] + "</td>" + WANT.map(function (w) { return "<td>" + days(L, i, w) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table></div>";
+    }
+    n.addEventListener("change", fill); t.addEventListener("change", show); fill();
+  }
+
   // ---------- special Pokémon (special.js) ----------
   function rich(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>"); }
   // The entry for a tracker row, or null.
@@ -280,7 +303,7 @@
     }
     var slot = root.querySelector("[data-switches]");
     if (slot) slot.appendChild(switches(root));
-    root.querySelectorAll("[data-honey]").forEach(honey);
+    root.querySelectorAll("[data-honey]").forEach(honey); root.querySelectorAll("[data-marshcal]").forEach(marshCal);
     setMode(root);
     var jobs = [];
     root.querySelectorAll("figure[data-map]").forEach(function (f) {

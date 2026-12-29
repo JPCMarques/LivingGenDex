@@ -112,7 +112,7 @@ Roark isn't in his gym at first: find him at the bottom of the mine, then go bac
 @ marsh r212
 1. **Follow the grunt.** He runs from the Great Marsh gate to Route 213 and on to Valor Lakefront. Catch up with him there, and Cynthia gives you the **SecretPotion**.
 2. **Route 210.** Use the SecretPotion on the Psyduck north of Solaceon. Cynthia then gives you the **Old Charm** for her grandmother in Celestic Town.
-3. **Optional:** the Great Marsh (Pastoria's Safari Zone), and Route 212 past the Pokémon Mansion to Hearthome.
+3. **Optional:** the Great Marsh (Pastoria's Safari Zone; the **Great Marsh** section near the end has a full guide), and Route 212 past the Pokémon Mansion to Hearthome.
 **Level target:** Lv. 36–38.
 !catch
 [Bulbapedia Part 9](B9) · [Part 10](B10)
@@ -414,3 +414,54 @@ Here Unown live in the **Ruins of Alph**, west of Violet City, at Lv. 5. Each sl
 2. **For ! and ?**, catch all 26 letters, solve the four puzzles and open the **four secret rooms**. They then appear in the entrance hall.
 3. **To open the secret rooms**, stand at the far wall: use an Escape Rope (A to J), a Water Stone from the Bag (K to Q), Flash (R to V), and have Ho-Oh in your party (W to Z). The rope and the stone aren't used up.
 Sources: the Platinum game data for rooms, odds and catch chances; [Bulbapedia on the Solaceon Ruins](https://bulbapedia.bulbagarden.net/wiki/Solaceon_Ruins) and the [Ruins of Alph](https://bulbapedia.bulbagarden.net/wiki/Ruins_of_Alph) for the other games.
+# Great Marsh: full guide
+Pastoria City's Safari Zone. Your living dex needs **Skorupi**, **Carnivine**, **Yanma** and **Tangela** from here. Skorupi and Carnivine appear **only on certain days**, so this section is mostly about catching them on the right one.
+### How it works
+- **₽500 buys 30 Safari Balls and 500 steps.** The game ends when either runs out. You can't use your own balls, and your Pokémon don't fight.
+- **Six areas**, joined by the free **Quick Tram**. Riding it costs no steps. You start in Area 6.
+- **Each area has one special Pokémon, and it changes every day.** It's 10% of the encounters there, all day.
+- **Croagunk doesn't need the marsh.** In Platinum it's 10% on **Route 212**, right outside Pastoria, every day. There you can use your own balls and False Swipe.
+@ gm0
+### What to bring
+- **A Pokémon with Sweet Scent.** This is the most important tip: it brings a wild Pokémon at once and **uses no steps**, so only your 30 balls limit the visit. **Combee** knows it at any level, and you need Combee for the dex anyway.
+- **A free party slot or box space**, and a few hundred extra for the binoculars.
+- **Cute Charm** in the lead helps with genders: two out of three encounters are then the opposite gender of your lead.
+### Step 1: find today's special Pokémon
+1. **Save, then go upstairs** in the gate building and use the binoculars (₽100).
+2. **Each look shows five spots** and one Pokémon that lives at each. The spots are picked at random from the 36 purple dots on the map below: tap a dot for its area.
+3. **Ignore the residents:** Wooper, Quagsire, Bibarel, Hoothoot, Noctowl, Tropius (Areas 1 and 2), Yanma and Tangela. **Anything else is that area's special Pokémon.**
+4. **Keep looking a few times.** If the one you want is in one area today, you see it within 5 looks half of the time and within 8 looks two times out of three. After 13 looks without it (84%), it probably isn't there.
+5. **Want the money back?** Reset without saving. Today's special Pokémon stay the same.
+| Pokémon | Chance that at least one area has it today
+| Skorupi | 64%
+| Croagunk | 55%
+| Carnivine | 45%
+**Before the National Dex** the other specials are only Wooper, Quagsire, Yanma, Tangela and Tropius. **After it** you can also meet Drapion, Toxicroak, Kecleon, Kangaskhan, Paras, Exeggcute, Shroomish and Gulpin. The chances in the table stay the same.
+### Area 1's calendar
+Area 1 isn't random: it goes through the same list of 32 days over and over, in a fixed order. In every 32 days it has Skorupi 5 times, Croagunk 4 times and Carnivine 3 times. Tell the calendar what Area 1 has today:
+!marshcal
+### Step 2: catch it
+1. **Pay, take the tram** to the area and walk to the closest grass: 10 to 24 steps, on the red lines.
+@ gm2
+2. **Use Sweet Scent** until it appears. That takes 10 tries on average.
+3. **Only throw Safari Balls.** Bait makes a Pokémon easier to catch but also likelier to flee, and mud does the opposite. Checked turn by turn, neither beats throwing a ball, for any Pokémon here.
+4. **Run from everything else**, so you keep your balls.
+| Pokémon | One ball works | It flees each turn | Caught per encounter | Balls per catch
+| Carnivine | 41% | 24% | 74% | 2.4
+| Skorupi | 28% | 47% | 45% | 3.6
+| Croagunk | 28% | 59% | 40% | 3.6
+| Yanma | 17% | 47% | 30% | 6
+| Tangela | 9% | 36% | 22% | 11
+### Yanma and Tangela: any day
+| Pokémon | Best areas | Rate
+| Yanma | 5 and 6 | 25% by day, 15% at night
+| Tangela | 3 and 4 | 25% by day, 15% at night
+- **Tangela is the hard one:** 11 balls each, so expect two or three per visit. You need one ♂ and one ♀.
+- **One of each is enough** if you have a Day Care pair to spare: breed the rest with Ditto.
+### Every item in one visit
+This lap picks up all 14 items and today's Shard in **427 steps**, with 73 to spare. Take the tram from Area 6 to 3, and from 3 to 1. The rest is on foot, and the ledges between the areas only go down. In the brown bog you can get stuck: turn around a few times to get out.
+@ gm1
+- The man in **Area 6** gives you a random Shard **every day**.
+- Catch **five Pokémon in one visit** and the cowgirl by the counter gives you the **Matchup Checker** for your Pokétch.
+### Diamond and Pearl
+The price, the balls and the daily specials work the same way, and Skorupi, Croagunk and Carnivine are there from the start. The residents are different: Tangela doesn't live there, and Yanma is only a daily special after the National Dex. The calendar and the items above are Platinum's.
