@@ -609,6 +609,69 @@
   });
 
 
+  // ---------- long press: how to get it ----------
+  // Hold a box slot or a guide sprite (or right-click it) to see its tracker row in a pop-up, without ticking it.
+  var HOLD = ".slot[data-id],.gsprite", mdlg = null, hold = null, swallow = false;
+  function inner(td) { return td.replace(/^<td[^>]*>|<\/td>$/g, ""); }
+  function monEntry(r, multi) {
+    var id = rowId(r), done = !!load(state.gen)[id], map = placeLink(r[4] || "", r[5]);
+    function item(k, v) { return v ? "<dt>" + k + "</dt><dd>" + v + "</dd>" : ""; }
+    var where = r[4] ? esc(r[4]) + (map ? ' <a class="map" href="' + map + '" target="_blank" rel="noopener" title="Location page on Serebii PokéArth">map ↗</a>' : "") : "";
+    return '<section class="md-entry">' + (multi ? "<h3>" + esc(r[1] + (r[2] === "—" ? "" : ", " + r[2])) + "</h3>" : "") + "<dl>" +
+      item("Where", where + howLine(r) + wayLine(r)) + item("Encounter rate", inner(encCell(id))) + item("Evolution", inner(evoCell(r))) +
+      item("What to box", esc(r[3])) + item("Game", esc(r[5])) + item("Notes", esc(r[6] || "")) + "</dl>" +
+      '<button type="button" class="iconbtn md-done" data-done="' + esc(id) + '" aria-pressed="' + done + '">' + (done ? "Collected ✓ (tap to undo)" : "Mark collected") + "</button></section>";
+  }
+  function openMon(el) {
+    var ids = el.dataset.id ? [el.dataset.id] : el.dataset.ids.split("\n");
+    var rows = DEX[state.gen].rows.filter(function (r) { return ids.indexOf(rowId(r)) >= 0; });
+    if (!rows.length) return;
+    if (!mdlg) {
+      mdlg = document.createElement("dialog"); mdlg.className = "wm-dlg rt-dlg md-dlg";
+      mdlg.innerHTML = '<div class="wm-bar"><img alt="" width="56" height="56"><strong class="wm-dt"></strong><button type="button" class="iconbtn md-x" aria-label="Close">✕</button></div><div class="rt-body"></div>';
+      mdlg.addEventListener("click", function (e) {
+        var t = e.target, b = t.closest("[data-route]"), c = t.closest("[data-done]");
+        if (t === mdlg || t.closest(".md-x") || t.closest("a.how")) return mdlg.close();
+        if (b) return showRoute(DEX[state.gen].rows.filter(function (x) { return rowId(x) === b.dataset.route; })[0]);
+        if (c) {
+          var on = c.getAttribute("aria-pressed") !== "true"; setDone(c.dataset.done, on);
+          c.setAttribute("aria-pressed", on); c.textContent = on ? "Collected ✓ (tap to undo)" : "Mark collected";
+        }
+      });
+      document.body.appendChild(mdlg);
+    }
+    var one = rows.length === 1, r = rows[0], name = one ? r[1] : el.dataset.name || r[1];
+    var old = mdlg.querySelector("img"), img = document.createElement("img"); img.alt = ""; img.width = img.height = 56; old.parentNode.replaceChild(img, old); setSprite(img, r);
+    mdlg.querySelector(".wm-dt").textContent = (one || name === r[1] ? "#" + dexNo(r[0]) + " " : "") + name + (one && r[2] !== "—" ? ", " + r[2] : "");
+    mdlg.setAttribute("aria-label", "How to get " + name);
+    var body = mdlg.querySelector(".rt-body");
+    body.innerHTML = rows.map(function (x) { return monEntry(x, !one); }).join("");
+    if (!mdlg.open) mdlg.showModal();
+    body.scrollTop = 0;
+  }
+  function dropHold() { if (hold) { clearTimeout(hold.t); hold = null; } }
+  document.addEventListener("pointerdown", function (e) {
+    swallow = false; dropHold();
+    var b = e.target.closest && e.target.closest(HOLD);
+    if (!b || e.button || !e.isPrimary) return;
+    hold = { x: e.clientX, y: e.clientY, t: setTimeout(function () {
+      hold = null; swallow = true;   // letting go must not tick the slot
+      if (navigator.vibrate) navigator.vibrate(15);
+      openMon(b);
+    }, 450) };
+  });
+  document.addEventListener("pointermove", function (e) { if (hold && Math.abs(e.clientX - hold.x) + Math.abs(e.clientY - hold.y) > 12) dropHold(); });
+  ["pointerup", "pointercancel"].forEach(function (t) { document.addEventListener(t, dropHold); });
+  window.addEventListener("scroll", dropHold, { passive: true });
+  document.addEventListener("keydown", function () { swallow = false; }, true);
+  document.addEventListener("click", function (e) { if (swallow) { swallow = false; e.preventDefault(); e.stopPropagation(); } }, true);
+  document.addEventListener("contextmenu", function (e) {   // right-click, the menu key, and Android's own long press
+    var b = e.target.closest && e.target.closest(HOLD);
+    if (!b) { if (swallow) e.preventDefault(); return; }
+    e.preventDefault(); if (hold && e.pointerType !== "mouse") return;   // the timer opens it
+    dropHold(); if (!mdlg || !mdlg.open) openMon(b);
+  });
+
   // ---------- shared toggle ----------
   function setDone(id, on) {
     var done = load(state.gen);

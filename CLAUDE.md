@@ -102,6 +102,7 @@ Live site: https://jpcmarques.github.io/LivingGenDex/
 - Tracker "Gender ratio" column: `GENDER_RATE` in app.js (PokeAPI gender_rate per Dex number, female eighths,
   x = genderless; #916 hand-fixed). Also shows the boxed species' ratio when it differs (Ralts for Gallade).
 - Tracker "EVs given" column (`evYieldCell()`): EVs for defeating the row's Pokémon, and the boxed one when that differs. `yields.js` is **generated** by `tools/yields/make.py` (also has catch rates); Gens 3–5 differences come from the decompilations. Legends: Arceus rows stay blank.
+- Long press (450 ms), right-click or the menu key on a box slot or guide sprite opens `openMon()`: the tracker row(s) as a pop-up (where, route, rate, evolution, notes, Mark collected). `swallow` stops the release from ticking the slot.
 - Box tracker (30-slot boxes), tracker table, step badges (`buildSteps`), guide sprites that tick slots.
 - Time left (`TIME` table in app.js): one entry per row of each guide's speed-plan time table. Rows with
   Pokémon shrink as slots are ticked; rows without Pokémon only clear via their Done tick.

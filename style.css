@@ -587,3 +587,18 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 .sn-one{border-top:1px solid var(--line)}
 .sn-one li{margin-bottom:8px}
 @media (max-width:600px){.sn-trip{padding-left:0;list-style-position:inside}.sn-trip>li::marker{content:""}}
+
+/* Long press on a Pokémon: how to get it */
+.slot,.gsprite{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.slot img,.gsprite img{pointer-events:none}
+.wm-dlg.md-dlg{--rw:560px;height:fit-content;padding-bottom:64px}
+.md-dlg .wm-bar img{flex:none;object-fit:contain;image-rendering:pixelated}
+.md-dlg .rt-body{overflow:auto}
+.md-entry+.md-entry{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}
+.md-entry h3{margin:8px 0 4px;font-size:1rem}
+.md-entry dl{margin:0 0 12px}
+.md-entry dt{color:var(--muted);font-size:.82rem;font-weight:600;margin-top:10px}
+.md-entry dd{margin:2px 0 0}
+.md-entry .way,.md-entry .how{display:block;margin-top:6px}
+.md-entry .enc-line{display:block}
+.md-done[aria-pressed="true"]{background:var(--done);border-color:var(--done-ink)}
